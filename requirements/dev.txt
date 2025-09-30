@@ -1,0 +1,4 @@
+-r prod.txt
+black
+flake8
+pep8-naming
