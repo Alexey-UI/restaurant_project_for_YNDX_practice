@@ -3,7 +3,7 @@ stages:
 
 black:
   stage: lint
-  image: python:3.11
+  image: registry.gitlab.com/pipeline-components/black:latest
   script:
     - pip install -r requirements/dev.txt
     - black --check --diff .
