@@ -2,7 +2,7 @@
 
 
 1. Склонируйте репозиторий:
-    git clone *ссылка*
+    git clone *ссылка на репозиторий*
 
 2. Создайте виртуальное окружение:
     python -m venv venv
@@ -12,13 +12,18 @@
     На линукс: source venv/bin/activate
 
 4. Установите зависимости:
-    pip install -r requirements.txt
+    pip install -r requirements/prod.txt
+
+    Для разработки:
+        pip install -r requirements/dev.txt
+
+    Для тестов:
+        pip install -r requirements/test.txt
 
 5. Переменные окружения:
-    Скопируйте файл template.env в .env и при необходимости измените значения
-
+    Создайте файл .env в корне проекта.
+    Скопируйте файл template.env в .env
+    При необходимости измените значения
+    
 6. Запустите сервер разработки:
     python manage.py runserver
-
-Важно: в setting.py должно быть DEBUG = True
-
