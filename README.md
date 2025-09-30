@@ -1,3 +1,6 @@
+[![pipeline status](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/badges/main/pipeline.svg)](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/-/commits/main)
+
+
 Инструкция по запуску проекта в dev-режиме.
 
 

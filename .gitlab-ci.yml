@@ -3,9 +3,14 @@ image: python:3.11
 stages:
   - lint
 
+black:
+  image: python:3.11
+  stage: lint
+  script:
+    - black --check --diff .
+
 flake8:
   stage: lint
   image: registry.gitlab.com/pipeline-components/flake8:latest
   script:
-    - pip install pep8-naming
-    - flake8 --verbose
+    - flake8 .
