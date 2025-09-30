@@ -6,7 +6,7 @@ stages:
 black:
   stage: lint
   script:
-    - pip install -r requirements-dev.txt
+    - pip install -r requirements/dev.txt
     - black --check --diff .
 
 flake8:
