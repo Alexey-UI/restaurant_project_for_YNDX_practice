@@ -9,7 +9,8 @@ black:
 
 flake8:
   stage: lint
-  image: python:3.11
+  image: registry.gitlab.com/pipeline-components/flake8:latest
   script:
     - pip install -r requirements/dev.txt
+    - pip install flake8-bugbear flake8-import-order flake8-isort pep8-naming flake8-quotes
     - flake8 .
