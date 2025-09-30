@@ -1,4 +1,4 @@
 -r prod.txt
-flake8==7.3.0
 black==25.9.0
+flake8==7.3.0
 pep8-naming==0.15.1
