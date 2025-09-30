@@ -4,9 +4,9 @@ stages:
   - lint
 
 black:
-  image: python:3.11
   stage: lint
   script:
+    - pip install -r requirements-dev.txt
     - black --check --diff .
 
 flake8:
