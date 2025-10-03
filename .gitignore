@@ -6,8 +6,8 @@ db.sqlite3
 .vscode/
 .idea/
 
-__init__.py
-admin.py
-models.py
-tests.py
-views.py
+**/__init__.py
+**/admin.py
+**/models.py
+**/tests.py
+**/views.py
