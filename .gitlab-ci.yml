@@ -18,7 +18,7 @@ flake8:
 
 django_tests:
   stage: test
-  image: python:3.11.4
+  image: python:3.12
   script:
     - pip install -r requirements/dev.txt
     - cd lyceum
