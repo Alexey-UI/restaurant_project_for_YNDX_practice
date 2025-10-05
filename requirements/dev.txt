@@ -6,3 +6,4 @@ flake8-import-order==0.19.2
 flake8-isort==6.1.2
 flake8-quotes==3.4.0
 pep8-naming==0.15.1
+django-debug-toolbar==6.0.0

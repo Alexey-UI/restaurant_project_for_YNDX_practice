@@ -1,0 +1,8 @@
+{
+    "include": [
+        "."
+    ],
+    "venv": "venv",
+    "venvPath": ".",
+    "reportMissingImports": true
+}

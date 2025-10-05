@@ -1,5 +1,6 @@
 stages:
   - lint
+  - test
 
 black:
   stage: lint
@@ -10,6 +11,15 @@ black:
 flake8:
   stage: lint
   image: registry.gitlab.com/pipeline-components/flake8:latest
+  before_script:
+    - pip install -r requirements/dev.txt
+  script:
+    - flake8 .
+
+django_tests:
+  stage: test
+  image: python:3.11.4
   script:
     - pip install -r requirements/dev.txt
-    - flake8 .
+    - cd lyceum
+    - python manage.py test
