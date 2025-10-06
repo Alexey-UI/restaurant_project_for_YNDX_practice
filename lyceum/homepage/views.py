@@ -1,4 +1,5 @@
 from http import HTTPStatus
+
 from django.http import HttpResponse
 
 
@@ -7,4 +8,4 @@ def home(request):
 
 
 def coffee(request):
-    return HttpResponse("Я чайник",  status=HTTPStatus.IM_A_TEAPOT)
+    return HttpResponse("Я чайник", status=HTTPStatus.IM_A_TEAPOT)
