@@ -13,6 +13,7 @@ flake8:
   image: registry.gitlab.com/pipeline-components/flake8:latest
   before_script:
     - pip install -r requirements/dev.txt
+    - pip install flake8-bugbear flake8-import-order flake8-isort pep8-naming flake8-quotes
   script:
     - flake8 .
 
