@@ -1,8 +1,7 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse
-from django.test import override_settings, TestCase  # noqa: I101
-
+from django.test import override_settings, TestCase
 from lyceum.middleware import ReverseMiddleware
 
 
