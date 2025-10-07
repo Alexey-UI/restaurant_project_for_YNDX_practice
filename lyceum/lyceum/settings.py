@@ -33,6 +33,21 @@ ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",")
 if DEBUG:
     ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
+DJANGO_ALLOW_REVERSE = os.getenv("DJANGO_ALLOW_REVERSE")
+
+if DJANGO_ALLOW_REVERSE is None:
+    ALLOw_REVERSE = True
+else:
+    ALLOw_REVERSE = DJANGO_ALLOW_REVERSE in (
+        "",
+        "true",
+        "True",
+        "YES",
+        "yes",
+        "y",
+        "1",
+    )
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -59,6 +74,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "lyceum.middleware.ReverseMiddleware",
 ]
 
 if DEBUG:
