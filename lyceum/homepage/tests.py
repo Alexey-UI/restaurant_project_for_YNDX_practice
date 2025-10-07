@@ -1,18 +1,18 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse
-from django.test import Client, override_settings, TestCase
+from django.test import override_settings, TestCase  # noqa: I101
 
 from lyceum.middleware import ReverseMiddleware
 
 
 class HomepageURLTests(TestCase):
     def test_homepage_endpoint(self):
-        response = Client().get("/")
+        response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
 
     def test_coffee_endpoint(self):
-        response = Client().get("/coffee/")
+        response = self.client.get("/coffee/")
         self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
         self.assertEqual(response.content.decode(), "Я чайник")
 
