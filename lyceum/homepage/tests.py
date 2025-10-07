@@ -1,7 +1,7 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse
-from django.test import Client, override_settings, TestCase
+from django.test import Client, TestCase, override_settings
 
 from lyceum.middleware import ReverseMiddleware
 

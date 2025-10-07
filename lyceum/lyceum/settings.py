@@ -34,14 +34,14 @@ if DEBUG:
     ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 ALLOW_REVERSE = os.getenv("DJANGO_ALLOW_REVERSE", "True") in (
-            "",
-            "true",
-            "True",
-            "YES",
-            "yes",
-            "y",
-            "1",
-        )
+    "",
+    "true",
+    "True",
+    "YES",
+    "yes",
+    "y",
+    "1",
+)
 
 # Application definition
 
