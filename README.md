@@ -8,10 +8,12 @@
 # Настройка окружения
 
 1. Склонируйте репозиторий:
-    git clone *ссылка на репозиторий*
+    git clone <ссылка на репозиторий>
+    cd <имя-папки-проекта>
 
 2. Создайте виртуальное окружение:
-    python -m venv venv
+    На Windows: python -m venv venv
+    Linux / mac: python3 -m venv venv
 
 3. Активируйте окружение:
     На Windows: venv\Scripts\Activate
@@ -25,6 +27,7 @@
     Для тестов:
         pip install -r requirements/test.txt
 
+    Для продакшена:
     pip install -r requirements/prod.txt
 
 
