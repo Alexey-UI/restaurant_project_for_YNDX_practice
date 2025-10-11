@@ -1,10 +1,4 @@
-
-.idea/
-
-
-**/admin.py
-**/models.py
-
+# БЫЛО УКРАДЕНО +- ОТ СЮДА https://github.com/github/gitignore/blob/main/Python.gitignore
 # Django #
 *.log
 *.pot

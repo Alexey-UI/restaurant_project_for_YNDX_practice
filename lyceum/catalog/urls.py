@@ -16,16 +16,16 @@ class ConverterForInt:
 register_converter(ConverterForInt, "int_converter")
 
 urlpatterns = [
-    path("", views.item_list, name="item_list"),
-    path("<int:item_id>/", views.item_detail, name="item_detail"),
+    path("", views.item_list, name="item-list"),
+    path("<int:item_id>/", views.item_detail, name="item-detail"),
     re_path(
         r"re/(?P<item_number>0*[1-9][0-9]*)/$",
         views.item_number,
-        name="re_expr",
+        name="re-expr",
     ),
     path(
         "converter/<int_converter:item_number>/",
         views.item_number,
-        name="int_converter",
+        name="int-converter",
     ),
 ]
