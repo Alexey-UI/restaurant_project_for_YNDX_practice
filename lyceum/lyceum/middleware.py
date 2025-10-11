@@ -28,7 +28,8 @@ class ReverseMiddleware:
         def reverse_text(match):
             return match.group(0)[::-1]
 
-        reversed_text = re.sub(r"[А-Яа-я]+", reverse_text, text)
+        regex = re.compile(r"(?<![\w])([А-Яа-яЁё]+)(?![\w])", flags=re.UNICODE)
+        reversed_text = re.sub(regex, reverse_text, text)
         response.content = reversed_text.encode("utf-8")
 
         return response

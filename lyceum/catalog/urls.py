@@ -1,6 +1,6 @@
+from catalog.convertes import ConverterForInt
 from django.urls import path, re_path, register_converter
 
-from lyceum.catalog.convertes import ConverterForInt
 from . import views
 
 
