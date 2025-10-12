@@ -5,4 +5,4 @@ application-import-names = lyceum
 inline-quotes = double
 multiline-quotes = double
 docstring-quotes = double
-exclude = .git,__pycache__,venv,migrations
+exclude = .git,__pycache__,.venv,migrations

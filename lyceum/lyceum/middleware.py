@@ -6,6 +6,14 @@ from django.conf import settings
 class ReverseMiddleware:
     counter = 0
 
+    @staticmethod
+    def reverse_words(text: str):
+        def reverse_match(match):
+            return match.group(0)[::-1]
+
+        regex = r"(?<![\w])([А-Яа-яЁё]+)(?![\w])"
+        return re.sub(regex, reverse_match, text)
+
     def __init__(self, get_response):
         self.get_response = get_response
 
@@ -25,11 +33,7 @@ class ReverseMiddleware:
         except Exception:
             return response
 
-        def reverse_text(match):
-            return match.group(0)[::-1]
-
-        regex = re.compile(r"(?<![\w])([А-Яа-яЁё]+)(?![\w])", flags=re.UNICODE)
-        reversed_text = re.sub(regex, reverse_text, text)
+        reversed_text = self.reverse_words(text)
         response.content = reversed_text.encode("utf-8")
 
         return response
