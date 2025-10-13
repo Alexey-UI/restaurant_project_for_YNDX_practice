@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from django.test import override_settings, TestCase
+from django.test import override_settings, RequestFactory, TestCase
 
 from lyceum.middleware import ReverseMiddleware
 
@@ -17,7 +17,7 @@ class ReverseMiddlewareTests(TestCase):
         normal_responses = []
 
         for i in range(1, 101):
-            response = middleware(None)
+            response = middleware(RequestFactory().get("/"))
             text = response.content.decode("utf-8")
 
             if text == "Я учох йомод":
