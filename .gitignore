@@ -5,6 +5,7 @@
 *.pyc
 __pycache__
 db.sqlite3
+lyceum/db.sqlite3
 media
 
 # Backup files # 
@@ -29,6 +30,10 @@ Desktop.ini
 .idea/**/dynamic.xml
 .idea/**/uiDesigner.xml
 .idea/**/dbnavigator.xml
+
+# Django migrations (optional, if you don't want to keep them)
+*/migrations/*.py
+!*/migrations/__init__.py
 
 # Gradle
 .idea/**/gradle.xml
