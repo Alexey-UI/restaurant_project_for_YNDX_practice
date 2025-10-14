@@ -1,34 +1,26 @@
-# import logging
-
 from http import HTTPStatus
 
 from django.test import TestCase
 
 
-# logging.basicConfig(
-#     level=logging.INFO,
-#     format="%(asctime)s - %(levelname)s - %(message)s",
-# )
-
-
 class CatalogURLTests(TestCase):
-    def test_catalog_list_endpoint(self):
-        response = self.client.get("/catalog/")
-        self.assertEqual(response.status_code, 200)
+    def test_catalog_basic_endpoints(self):
+        basic_endpoints = [
+            ("/catalog/", HTTPStatus.OK, None),
+            ("/catalog/1/", HTTPStatus.OK, None),
+            ("/catalog/re/100/", HTTPStatus.OK, "100"),
+            ("/catalog/converter/100/", HTTPStatus.OK, "100"),
+        ]
 
-    def test_catalog_detail_endpoint(self):
-        response = self.client.get("/catalog/1/")
-        self.assertEqual(response.status_code, 200)
-
-    def test_catalog_re_endpoint(self):
-        response = self.client.get("/catalog/re/100/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.content.decode(), "100")
-
-    def test_catalog_converter_endpoint(self):
-        response = self.client.get("/catalog/converter/100/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.content.decode(), "100")
+        for url, expected_status_code, expected_content in basic_endpoints:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, expected_status_code)
+                if expected_content is not None:
+                    self.assertEqual(
+                        response.content.decode(),
+                        expected_content,
+                    )
 
     def test_catalog_difficult_cases(self):
         bad_cases = [
@@ -43,15 +35,22 @@ class CatalogURLTests(TestCase):
             "%50",
             "^10",
         ]
-        normal_cases = ["010", "10010", "01", "1"]
+
         for case in bad_cases:
-            response = self.client.get(f"/catalog/converter/{case}/")
-            self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+            with self.subTest(case=case):
+                response = self.client.get(f"/catalog/converter/{case}/")
+                self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+
+        normal_cases = ["010", "10010", "01", "1"]
+
         for case in normal_cases:
-            response = self.client.get(f"/catalog/converter/{case}/")
-            if case in ["010", "01"]:
-                self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.content.decode(), str(int(case)))
-            else:
-                self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.content.decode(), case)
+            with self.subTest(case=case):
+
+                response = self.client.get(f"/catalog/converter/{case}/")
+
+                if case in ["010", "01"]:
+                    self.assertEqual(response.status_code, HTTPStatus.OK)
+                    self.assertEqual(response.content.decode(), str(int(case)))
+                else:
+                    self.assertEqual(response.status_code, HTTPStatus.OK)
+                    self.assertEqual(response.content.decode(), case)
