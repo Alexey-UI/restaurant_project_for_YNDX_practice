@@ -1,7 +1,23 @@
-from catalog.validators import necessary_words_validator
-from core.models import IsPublishedAbstractModel, SlugAbstractModel
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+
+from catalog.validators import necessary_words_validator, slug_validator
+from core.models import IsPublishedAbstractModel
+
+
+class SlugAbstractModel(models.Model):
+    name = models.CharField(max_length=150, verbose_name="название")
+
+    slug = models.CharField(
+        max_length=200,
+        unique=True,
+        validators=[slug_validator],
+        verbose_name="слаг",
+        help_text="Введите уникальный идентификатор",
+    )
+
+    class Meta:
+        abstract = True
 
 
 class Category(IsPublishedAbstractModel, SlugAbstractModel):

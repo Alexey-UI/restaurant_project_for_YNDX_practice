@@ -1,29 +1,37 @@
-from catalog.models import Category, Item, Tag
 from django.contrib import admin
+
+from catalog.models import Category, Item, Tag
+
+NAME = "name"
+SLUG = "slug"
+WEIGHT = "weight"
+IS_PUBLISHED = "is_published"
+ID = "id"
+TAGS = "tags"
 
 
 @admin.register(Category)
 class CatalogCategoryAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "is_published", "weight")
-    list_editable = ("is_published", "weight")
-    search_fields = ("name", "slug")
-    list_filter = ("is_published",)
-    ordering = ("weight",)
+    list_display = (ID, NAME, IS_PUBLISHED, WEIGHT)
+    list_editable = (IS_PUBLISHED, WEIGHT)
+    search_fields = (NAME, SLUG)
+    list_filter = (IS_PUBLISHED,)
+    ordering = (WEIGHT,)
 
 
 @admin.register(Tag)
 class CatalogTagAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "is_published", "slug")
-    list_editable = ("is_published",)
-    search_fields = ("name", "slug")
-    list_filter = ("is_published",)
+    list_display = (ID, NAME, IS_PUBLISHED, SLUG)
+    list_editable = (IS_PUBLISHED,)
+    search_fields = (NAME, SLUG)
+    list_filter = (IS_PUBLISHED,)
 
 
 @admin.register(Item)
 class CatalogItemAdmin(admin.ModelAdmin):
-    list_display = ("name", "is_published")
-    list_editable = ("is_published",)
-    list_display_links = ("name",)
-    search_fields = ("name", "text")
-    list_filter = ("is_published", "category", "tags")
-    filter_horizontal = ("tags",)
+    list_display = (NAME, IS_PUBLISHED)
+    list_editable = (IS_PUBLISHED,)
+    list_display_links = (NAME,)
+    search_fields = (NAME, "text")
+    list_filter = (IS_PUBLISHED, "category", TAGS)
+    filter_horizontal = (TAGS,)

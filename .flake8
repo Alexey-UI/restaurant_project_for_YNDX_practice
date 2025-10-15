@@ -6,4 +6,4 @@ inline-quotes = double
 multiline-quotes = double
 docstring-quotes = double
 exclude = .git,__pycache__,.venv,migrations
-extend-ignore = I100, I101, I201, I202
+; extend-ignore = I100, I101, I201, I202
