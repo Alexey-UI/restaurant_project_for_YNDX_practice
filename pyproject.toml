@@ -4,4 +4,6 @@ skip-string-normalization = false
 
 [tool.isort]
 profile = "black"
+case_sensitive = false
+force_alphabetical_sort = true
 known_first_party = ["about", "catalog", "core", "homepage"]

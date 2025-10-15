@@ -1,11 +1,9 @@
-from http import HTTPStatus
-
-from django.forms import ValidationError
-from django.test import TestCase
-from parameterized import parameterized
-
 from catalog.models import Category, Item, Tag
 from catalog.validators import necessary_words_validator, slug_validator
+from django.forms import ValidationError
+from django.test import TestCase
+from http import HTTPStatus
+from parameterized import parameterized
 
 
 class CatalogURLTests(TestCase):

@@ -1,8 +1,7 @@
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
-
 from catalog.validators import necessary_words_validator
 from core.models import IsPublishedAbstractModel, SlugAbstractModel
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
 
 
 class Category(IsPublishedAbstractModel, SlugAbstractModel):
@@ -52,7 +51,7 @@ class Item(IsPublishedAbstractModel):
     tags = models.ManyToManyField(
         Tag,
         related_name="items",
-        verbose_name="тег",
+        verbose_name="теги",
         blank=True,
         help_text="Выберите теги для товара",
     )

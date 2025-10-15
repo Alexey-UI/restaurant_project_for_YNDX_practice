@@ -1,6 +1,5 @@
-from django.db import models
-
 from catalog.validators import slug_validator
+from django.db import models
 
 
 class IsPublishedAbstractModel(models.Model):

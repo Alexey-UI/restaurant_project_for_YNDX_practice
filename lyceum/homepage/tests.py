@@ -1,6 +1,5 @@
-from http import HTTPStatus
-
 from django.test import TestCase
+from http import HTTPStatus
 
 
 class HomepageURLTests(TestCase):
