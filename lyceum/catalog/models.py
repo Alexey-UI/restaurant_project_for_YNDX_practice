@@ -4,59 +4,59 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
-class CatalogCategory(IsPublishedAbstractModel, SlugAbstractModel):
+class Category(IsPublishedAbstractModel, SlugAbstractModel):
     weight = models.PositiveSmallIntegerField(
         default=100,
         validators=[
             MinValueValidator(1, message="Вес должен быть больше 0."),
             MaxValueValidator(32767, message="Вес не может превышать 32767."),
         ],
-        verbose_name="Вес",
+        verbose_name="вес",
         help_text="Тут хотелось бы видеть вес",
     )
 
-    class Meta:  # type: ignore[override]
+    class Meta:
         db_table = "catalog_category"
-        verbose_name = "Категория"
-        verbose_name_plural = "Категории"
+        verbose_name = "категория"
+        verbose_name_plural = "категории"
 
 
-class CatalogTag(IsPublishedAbstractModel, SlugAbstractModel):
-    class Meta:  # type: ignore[override]
+class Tag(IsPublishedAbstractModel, SlugAbstractModel):
+    class Meta:
         db_table = "catalog_tag"
-        verbose_name = "Тег"
-        verbose_name_plural = "Теги"
+        verbose_name = "тег"
+        verbose_name_plural = "теги"
 
 
-class CatalogItem(IsPublishedAbstractModel):
+class Item(IsPublishedAbstractModel):
     name = models.CharField(
         max_length=150,
-        verbose_name="Название",
-        help_text="Введите название тега",
+        verbose_name="название",
+        help_text="Введите название товара",
     )
     text = models.TextField(
         validators=[necessary_words_validator],
-        verbose_name="Описание",
+        verbose_name="текст",
         help_text="Текст должен содержать слово превосходно или роскошно.",
     )
 
     category = models.ForeignKey(
-        CatalogCategory,
+        Category,
         on_delete=models.CASCADE,
         related_name="items",
-        verbose_name="Категория",
+        verbose_name="категория",
         help_text="Выберите подходящую категорию для товара",
     )
 
     tags = models.ManyToManyField(
-        CatalogTag,
+        Tag,
         related_name="items",
-        verbose_name="Теги",
+        verbose_name="тег",
         blank=True,
         help_text="Выберите теги для товара",
     )
 
-    class Meta:  # type: ignore[override]
+    class Meta:
         db_table = "catalog_item"
-        verbose_name = "Товар"
-        verbose_name_plural = "Товары"
+        verbose_name = "товар"
+        verbose_name_plural = "товары"

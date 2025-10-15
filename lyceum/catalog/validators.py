@@ -10,7 +10,7 @@ luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=r
 def necessary_words_validator(text):
     if not luxury_re.search(text):
         raise ValidationError(
-            "Текст должен содержать слово превосходно или роскошно."
+            "Текст должен содержать слово превосходно или роскошно.",
         )
 
 

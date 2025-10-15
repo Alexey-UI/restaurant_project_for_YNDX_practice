@@ -1,9 +1,8 @@
+from catalog.models import Category, Item, Tag
 from django.contrib import admin
 
-from .models import CatalogCategory, CatalogItem, CatalogTag
 
-
-@admin.register(CatalogCategory)
+@admin.register(Category)
 class CatalogCategoryAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "is_published", "weight")
     list_editable = ("is_published", "weight")
@@ -12,7 +11,7 @@ class CatalogCategoryAdmin(admin.ModelAdmin):
     ordering = ("weight",)
 
 
-@admin.register(CatalogTag)
+@admin.register(Tag)
 class CatalogTagAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "is_published", "slug")
     list_editable = ("is_published",)
@@ -20,7 +19,7 @@ class CatalogTagAdmin(admin.ModelAdmin):
     list_filter = ("is_published",)
 
 
-@admin.register(CatalogItem)
+@admin.register(Item)
 class CatalogItemAdmin(admin.ModelAdmin):
     list_display = ("name", "is_published")
     list_editable = ("is_published",)

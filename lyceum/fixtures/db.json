@@ -1,0 +1,135 @@
+[
+{
+  "model": "catalog.catalogcategory",
+  "pk": 3,
+  "fields": {
+    "is_published": true,
+    "name": "фрукты",
+    "slug": "fruits",
+    "weight": 100
+  }
+},
+{
+  "model": "catalog.catalogcategory",
+  "pk": 5,
+  "fields": {
+    "is_published": true,
+    "name": "овощи",
+    "slug": "vegetables",
+    "weight": 100
+  }
+},
+{
+  "model": "catalog.catalogtag",
+  "pk": 1,
+  "fields": {
+    "is_published": true,
+    "name": "f12345",
+    "slug": "12345"
+  }
+},
+{
+  "model": "catalog.catalogtag",
+  "pk": 2,
+  "fields": {
+    "is_published": true,
+    "name": "f1234",
+    "slug": "f1234"
+  }
+},
+{
+  "model": "catalog.catalogtag",
+  "pk": 3,
+  "fields": {
+    "is_published": true,
+    "name": "f123",
+    "slug": "f123"
+  }
+},
+{
+  "model": "catalog.catalogtag",
+  "pk": 4,
+  "fields": {
+    "is_published": true,
+    "name": "f12",
+    "slug": "f12"
+  }
+},
+{
+  "model": "catalog.catalogtag",
+  "pk": 5,
+  "fields": {
+    "is_published": true,
+    "name": "f1",
+    "slug": "f1"
+  }
+},
+{
+  "model": "catalog.catalogitem",
+  "pk": 2,
+  "fields": {
+    "is_published": true,
+    "name": "банан",
+    "text": "банан, роскошно лежащий на прилавке",
+    "category": 3,
+    "tags": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.catalogitem",
+  "pk": 4,
+  "fields": {
+    "is_published": true,
+    "name": "огурец",
+    "text": "огурец, роскошно лежащий на прилавке",
+    "category": 3,
+    "tags": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.catalogitem",
+  "pk": 5,
+  "fields": {
+    "is_published": true,
+    "name": "тыква",
+    "text": "тыква, роскошно лежащий на прилавке",
+    "category": 5,
+    "tags": [
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.catalogitem",
+  "pk": 7,
+  "fields": {
+    "is_published": true,
+    "name": "дыня",
+    "text": "дыня, роскошно лежащая на столе",
+    "category": 3,
+    "tags": [
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.catalogitem",
+  "pk": 8,
+  "fields": {
+    "is_published": true,
+    "name": "морковь",
+    "text": "морковь, роскошно лежащая на столе",
+    "category": 5,
+    "tags": [
+      1,
+      5
+    ]
+  }
+}
+]

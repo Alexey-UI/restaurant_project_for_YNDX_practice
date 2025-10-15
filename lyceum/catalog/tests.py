@@ -1,6 +1,6 @@
 from http import HTTPStatus
 
-from catalog.models import CatalogCategory, CatalogItem, CatalogTag
+from catalog.models import Category, Item, Tag
 from catalog.validators import necessary_words_validator, slug_validator
 from django.forms import ValidationError
 from django.test import TestCase
@@ -66,7 +66,7 @@ class SlugValidatorTests(TestCase):
             ("correct-case",),
             ("1-more_correct-case",),
             ("12343__787"),
-        ]
+        ],
     )
     def test_validator_correct_slugs(self, slug):
         self.assertIsNone(slug_validator(slug))
@@ -76,7 +76,7 @@ class SlugValidatorTests(TestCase):
             ("не латиница",),
             ("incorrect*&^%",),
             ("s878+",),
-        ]
+        ],
     )
     def test_validator_incorrect_slugs(self, slug):
         with self.assertRaises(ValidationError):
@@ -88,7 +88,7 @@ class NecessaryWordsValidatorTests(TestCase):
         [
             ("бла бал превосходно лежит на полке.",),
             ("6 пар в понедельник это роскошно!",),
-        ]
+        ],
     )
     def test_valid_texts(self, text):
         self.assertIsNone(necessary_words_validator(text))
@@ -97,7 +97,7 @@ class NecessaryWordsValidatorTests(TestCase):
         [
             ("тут нет нужных слов",),
             ("суперпревосходно бла бла",),
-        ]
+        ],
     )
     def test_invalid_texts(self, text):
         with self.assertRaises(ValidationError):
@@ -106,7 +106,7 @@ class NecessaryWordsValidatorTests(TestCase):
 
 class CatalogCategoryTests(TestCase):
     def test_correct_category_creating(self):
-        category = CatalogCategory.objects.create(
+        category = Category.objects.create(
             name="Фрукты",
             slug="fruits",
             weight=100,
@@ -120,10 +120,10 @@ class CatalogCategoryTests(TestCase):
         [
             (0,),
             (100000),
-        ]
+        ],
     )
     def test_incorrect_weights(self, weight):
-        category = CatalogCategory(
+        category = Category(
             name="Некорректные веса",
             slug=f"testing_of_{weight}",
             weight=weight,
@@ -136,17 +136,20 @@ class CatalogCategoryTests(TestCase):
             (1,),
             (32767,),
             (1234,),
-        ]
+        ],
     )
     def test_correct_weights(self, weight):
-        category = CatalogCategory(
-            name="Корректные веса", slug=f"testing_of_{weight}", weight=weight
+        category = Category(
+            name="Корректные веса",
+            slug=f"testing_of_{weight}",
+            weight=weight,
         )
         category.full_clean()
 
     def test_is_published_default_and_toggle(self):
-        catalog_item = CatalogCategory.objects.create(
-            name="публикация", slug="publication"
+        catalog_item = Category.objects.create(
+            name="публикация",
+            slug="publication",
         )
         self.assertTrue(catalog_item.is_published)
         catalog_item.is_published = False
@@ -157,11 +160,11 @@ class CatalogCategoryTests(TestCase):
 
 class CatalogItemTest(TestCase):
     def setUp(self):
-        self.category = CatalogCategory.objects.create(name="Еда", slug="pie")
-        self.tag = CatalogTag.objects.create(name="готовое", slug="cooked")
+        self.category = Category.objects.create(name="Еда", slug="pie")
+        self.tag = Tag.objects.create(name="готовое", slug="cooked")
 
     def test_correct_item_creating(self):
-        item = CatalogItem.objects.create(
+        item = Item.objects.create(
             name="куртка",
             text="Описание превосходно",
             category=self.category,
