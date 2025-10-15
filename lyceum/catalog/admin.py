@@ -8,6 +8,8 @@ WEIGHT = "weight"
 IS_PUBLISHED = "is_published"
 ID = "id"
 TAGS = "tags"
+CATEGORY = "category"
+TEXT = "text"
 
 
 @admin.register(Category)
@@ -32,6 +34,6 @@ class CatalogItemAdmin(admin.ModelAdmin):
     list_display = (NAME, IS_PUBLISHED)
     list_editable = (IS_PUBLISHED,)
     list_display_links = (NAME,)
-    search_fields = (NAME, "text")
-    list_filter = (IS_PUBLISHED, "category", TAGS)
+    search_fields = (NAME, TEXT)
+    list_filter = (IS_PUBLISHED, CATEGORY, TAGS)
     filter_horizontal = (TAGS,)

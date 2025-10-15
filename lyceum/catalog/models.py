@@ -2,12 +2,10 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 from catalog.validators import necessary_words_validator, slug_validator
-from core.models import IsPublishedAbstractModel
+from core.models import IsPublishedAbstractModel, NameAbstractModel
 
 
-class SlugAbstractModel(models.Model):
-    name = models.CharField(max_length=150, verbose_name="название")
-
+class Category(IsPublishedAbstractModel, NameAbstractModel):
     slug = models.CharField(
         max_length=200,
         unique=True,
@@ -16,11 +14,6 @@ class SlugAbstractModel(models.Model):
         help_text="Введите уникальный идентификатор",
     )
 
-    class Meta:
-        abstract = True
-
-
-class Category(IsPublishedAbstractModel, SlugAbstractModel):
     weight = models.PositiveSmallIntegerField(
         default=100,
         validators=[
@@ -37,19 +30,22 @@ class Category(IsPublishedAbstractModel, SlugAbstractModel):
         verbose_name_plural = "категории"
 
 
-class Tag(IsPublishedAbstractModel, SlugAbstractModel):
+class Tag(IsPublishedAbstractModel, NameAbstractModel):
+    slug = models.CharField(
+        max_length=200,
+        unique=True,
+        validators=[slug_validator],
+        verbose_name="слаг",
+        help_text="Введите уникальный идентификатор",
+    )
+
     class Meta:
         db_table = "catalog_tag"
         verbose_name = "тег"
         verbose_name_plural = "теги"
 
 
-class Item(IsPublishedAbstractModel):
-    name = models.CharField(
-        max_length=150,
-        verbose_name="название",
-        help_text="Введите название товара",
-    )
+class Item(IsPublishedAbstractModel, NameAbstractModel):
     text = models.TextField(
         validators=[necessary_words_validator],
         verbose_name="текст",
