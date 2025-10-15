@@ -39,9 +39,9 @@ class ReverseMiddlewareTests(TestCase):
         self.assertEqual(len(normal_responses), 90)
 
     @override_settings(ALLOW_REVERSE=False)
-    def test_possibility_to_disable_reverse(self):
+    def test_reverse_response_disabled(self):
         ReverseMiddleware.counter = 9
-        response = self.middleware(None)
+        response = self.middleware(self.factory.get("/"))
         self.assertEqual(response.content.decode("utf-8"), "Я хочу домой")
 
     def test_reverse_functionality_on_complex_examples(self):

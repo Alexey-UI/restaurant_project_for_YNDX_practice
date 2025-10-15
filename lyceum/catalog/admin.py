@@ -13,7 +13,7 @@ TEXT = "text"
 
 
 @admin.register(Category)
-class CatalogCategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(admin.ModelAdmin):
     list_display = (ID, NAME, IS_PUBLISHED, WEIGHT)
     list_editable = (IS_PUBLISHED, WEIGHT)
     search_fields = (NAME, SLUG)
@@ -22,7 +22,7 @@ class CatalogCategoryAdmin(admin.ModelAdmin):
 
 
 @admin.register(Tag)
-class CatalogTagAdmin(admin.ModelAdmin):
+class TagAdmin(admin.ModelAdmin):
     list_display = (ID, NAME, IS_PUBLISHED, SLUG)
     list_editable = (IS_PUBLISHED,)
     search_fields = (NAME, SLUG)
@@ -30,7 +30,7 @@ class CatalogTagAdmin(admin.ModelAdmin):
 
 
 @admin.register(Item)
-class CatalogItemAdmin(admin.ModelAdmin):
+class ItemAdmin(admin.ModelAdmin):
     list_display = (NAME, IS_PUBLISHED)
     list_editable = (IS_PUBLISHED,)
     list_display_links = (NAME,)
