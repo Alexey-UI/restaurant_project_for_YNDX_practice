@@ -1,6 +1,10 @@
 from http import HTTPStatus
 
+from catalog.models import CatalogCategory, CatalogItem, CatalogTag
+from catalog.validators import necessary_words_validator, slug_validator
+from django.forms import ValidationError
 from django.test import TestCase
+from parameterized import parameterized
 
 
 class CatalogURLTests(TestCase):
@@ -54,3 +58,115 @@ class CatalogURLTests(TestCase):
                 else:
                     self.assertEqual(response.status_code, HTTPStatus.OK)
                     self.assertEqual(response.content.decode(), case)
+
+
+class SlugValidatorTests(TestCase):
+    @parameterized.expand(
+        [
+            ("correct-case",),
+            ("1-more_correct-case",),
+            ("12343__787"),
+        ]
+    )
+    def test_validator_correct_slugs(self, slug):
+        self.assertIsNone(slug_validator(slug))
+
+    @parameterized.expand(
+        [
+            ("не латиница",),
+            ("incorrect*&^%",),
+            ("s878+",),
+        ]
+    )
+    def test_validator_incorrect_slugs(self, slug):
+        with self.assertRaises(ValidationError):
+            slug_validator(slug)
+
+
+class NecessaryWordsValidatorTests(TestCase):
+    @parameterized.expand(
+        [
+            ("бла бал превосходно лежит на полке.",),
+            ("6 пар в понедельник это роскошно!",),
+        ]
+    )
+    def test_valid_texts(self, text):
+        self.assertIsNone(necessary_words_validator(text))
+
+    @parameterized.expand(
+        [
+            ("тут нет нужных слов",),
+            ("суперпревосходно бла бла",),
+        ]
+    )
+    def test_invalid_texts(self, text):
+        with self.assertRaises(ValidationError):
+            necessary_words_validator(text)
+
+
+class CatalogCategoryTests(TestCase):
+    def test_correct_category_creating(self):
+        category = CatalogCategory.objects.create(
+            name="Фрукты",
+            slug="fruits",
+            weight=100,
+        )
+        self.assertTrue(category.is_published)
+        self.assertEqual(category.name, "Фрукты")
+        self.assertEqual(category.slug, "fruits")
+        self.assertEqual(category.weight, 100)
+
+    @parameterized.expand(
+        [
+            (0,),
+            (100000),
+        ]
+    )
+    def test_incorrect_weights(self, weight):
+        category = CatalogCategory(
+            name="Некорректные веса",
+            slug=f"testing_of_{weight}",
+            weight=weight,
+        )
+        with self.assertRaises(ValidationError):
+            category.full_clean()
+
+    @parameterized.expand(
+        [
+            (1,),
+            (32767,),
+            (1234,),
+        ]
+    )
+    def test_correct_weights(self, weight):
+        category = CatalogCategory(
+            name="Корректные веса", slug=f"testing_of_{weight}", weight=weight
+        )
+        category.full_clean()
+
+    def test_is_published_default_and_toggle(self):
+        catalog_item = CatalogCategory.objects.create(
+            name="публикация", slug="publication"
+        )
+        self.assertTrue(catalog_item.is_published)
+        catalog_item.is_published = False
+        catalog_item.save()
+        catalog_item.refresh_from_db()
+        self.assertFalse(catalog_item.is_published)
+
+
+class CatalogItemTest(TestCase):
+    def setUp(self):
+        self.category = CatalogCategory.objects.create(name="Еда", slug="pie")
+        self.tag = CatalogTag.objects.create(name="готовое", slug="cooked")
+
+    def test_correct_item_creating(self):
+        item = CatalogItem.objects.create(
+            name="куртка",
+            text="Описание превосходно",
+            category=self.category,
+        )
+        item.tags.add(self.tag)
+        item.full_clean()  # валидаторы должны откатать без ошибок
+        self.assertEqual(item.tags.count(), 1)
+        self.assertEqual(item.category.name, "Еда")

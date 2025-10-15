@@ -20,8 +20,8 @@ flake8:
 django_tests:
   stage: test
   image: python:3.12
-  script:
-    - pip install -r requirements/prod.txt
-    - pip install -r requirements/dev.txt
+  before_script:
+    - pip install -r requirements/test.txt
     - cd lyceum
+  script:
     - python manage.py test

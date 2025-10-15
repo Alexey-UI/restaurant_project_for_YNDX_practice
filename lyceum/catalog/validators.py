@@ -15,6 +15,6 @@ def necessary_words_validator(text):
 
 
 slug_validator = RegexValidator(
-    regex=r"^[a-zA-Z0-9_-]+",
+    regex=r"^[a-zA-Z0-9_-]+$",
     message="Слаг может содержать только буквы латиницы, цифры, - и _.",
 )
