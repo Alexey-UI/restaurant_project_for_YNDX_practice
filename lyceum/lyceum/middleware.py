@@ -19,11 +19,9 @@ class ReverseMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-
+        ReverseMiddleware.counter += 1
         if not getattr(settings, "ALLOW_REVERSE", True):
             return response
-
-        ReverseMiddleware.counter += 1
 
         if ReverseMiddleware.counter % 10 != 0:
             return response
