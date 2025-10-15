@@ -9,6 +9,6 @@ def home(request):
 
 def coffee(request):
     return HttpResponse(
-        "Я чайникqwerty чайник3 (чайник) чайник!",
+        "Я чайник",
         status=HTTPStatus.IM_A_TEAPOT,
     )

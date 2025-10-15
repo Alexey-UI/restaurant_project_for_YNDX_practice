@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from django.test import override_settings, RequestFactory, TestCase
+from django.test import RequestFactory, TestCase, override_settings
 
 from lyceum.middleware import ReverseMiddleware
 

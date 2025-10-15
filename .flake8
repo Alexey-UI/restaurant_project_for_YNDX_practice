@@ -1,8 +1,9 @@
 [flake8]
 max-line-length = 79
 import-order-style = google
-application-import-names = lyceum
+application-import-names = about, catalog, core, homepage, lyceum
 inline-quotes = double
 multiline-quotes = double
 docstring-quotes = double
 exclude = .git,__pycache__,.venv,migrations
+extend-ignore = I100, I101, I201, I202

@@ -3,7 +3,6 @@ import re
 from django.core.validators import RegexValidator
 from django.forms import ValidationError
 
-
 luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=re.I)
 
 

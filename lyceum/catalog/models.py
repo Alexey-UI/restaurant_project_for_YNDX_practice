@@ -1,7 +1,8 @@
-from catalog.validators import necessary_words_validator
-from core.models import IsPublishedAbstractModel, SlugAbstractModel
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+
+from catalog.validators import necessary_words_validator
+from core.models import IsPublishedAbstractModel, SlugAbstractModel
 
 
 class Category(IsPublishedAbstractModel, SlugAbstractModel):

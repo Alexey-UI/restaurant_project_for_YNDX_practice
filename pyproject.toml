@@ -4,4 +4,4 @@ skip-string-normalization = false
 
 [tool.isort]
 profile = "black"
-known_first_party = ["about", "catalog", "homepage"]
+known_first_party = ["about", "catalog", "core", "homepage"]

@@ -14,7 +14,7 @@ class HomepageURLTests(TestCase):
             {
                 "url": "/coffee/",
                 "expected_status": HTTPStatus.IM_A_TEAPOT,
-                "expected_text": "Я чайникqwerty чайник3 (чайник) чайник!",
+                "expected_text": "Я чайник",
             },
         ]
 

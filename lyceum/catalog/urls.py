@@ -1,8 +1,8 @@
-from catalog.convertes import ConverterForInt
 from django.urls import path, re_path, register_converter
 
-from . import views
+from catalog.convertes import ConverterForInt
 
+from . import views
 
 register_converter(ConverterForInt, "int_converter")
 
