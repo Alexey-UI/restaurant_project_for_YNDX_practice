@@ -3,8 +3,8 @@
   "model": "catalog.category",
   "pk": 1,
   "fields": {
-    "is_published": true,
     "name": "фрукты",
+    "is_published": true,
     "slug": "fruits",
     "weight": 100
   }
@@ -13,8 +13,8 @@
   "model": "catalog.category",
   "pk": 2,
   "fields": {
-    "is_published": true,
     "name": "овощи",
+    "is_published": true,
     "slug": "vegetables",
     "weight": 100
   }
@@ -23,8 +23,8 @@
   "model": "catalog.tag",
   "pk": 1,
   "fields": {
+    "name": "f1",
     "is_published": true,
-    "name": "teg1",
     "slug": "1"
   }
 },
@@ -32,8 +32,8 @@
   "model": "catalog.tag",
   "pk": 2,
   "fields": {
+    "name": "f2",
     "is_published": true,
-    "name": "teg2",
     "slug": "2"
   }
 },
@@ -41,8 +41,8 @@
   "model": "catalog.tag",
   "pk": 3,
   "fields": {
+    "name": "f3",
     "is_published": true,
-    "name": "teg3",
     "slug": "3"
   }
 },
@@ -50,8 +50,8 @@
   "model": "catalog.tag",
   "pk": 4,
   "fields": {
+    "name": "f4",
     "is_published": true,
-    "name": "teg4",
     "slug": "4"
   }
 },
@@ -59,8 +59,8 @@
   "model": "catalog.tag",
   "pk": 5,
   "fields": {
+    "name": "f5",
     "is_published": true,
-    "name": "teg5",
     "slug": "5"
   }
 },
@@ -68,9 +68,9 @@
   "model": "catalog.item",
   "pk": 1,
   "fields": {
+    "name": "клубника",
     "is_published": true,
-    "name": "банан",
-    "text": "роскошно лежащий на прилавке",
+    "text": "роскошно бла бла",
     "category": 1,
     "tags": [
       1,
@@ -82,13 +82,13 @@
   "model": "catalog.item",
   "pk": 2,
   "fields": {
+    "name": "банан",
     "is_published": true,
-    "name": "клубника",
-    "text": "роскошно лежащая на прилавке",
+    "text": "роскошно бла бла",
     "category": 1,
     "tags": [
-      4,
-      5
+      3,
+      4
     ]
   }
 },
@@ -96,14 +96,13 @@
   "model": "catalog.item",
   "pk": 3,
   "fields": {
-    "is_published": true,
     "name": "морковь",
-    "text": "роскошно лежащая на прилавке",
+    "is_published": true,
+    "text": "роскошно бла бла",
     "category": 2,
     "tags": [
-      1,
-      2,
-      3
+      3,
+      5
     ]
   }
 },
@@ -111,9 +110,9 @@
   "model": "catalog.item",
   "pk": 4,
   "fields": {
-    "is_published": true,
     "name": "огурец",
-    "text": "роскошно лежащий на прилавке",
+    "is_published": true,
+    "text": "роскошно бла бла",
     "category": 2,
     "tags": [
       4,
@@ -125,13 +124,14 @@
   "model": "catalog.item",
   "pk": 5,
   "fields": {
-    "is_published": true,
     "name": "помидор",
-    "text": "роскошно лежащий на прилавке",
+    "is_published": true,
+    "text": "роскошно бла бла",
     "category": 2,
     "tags": [
+      1,
       2,
-      3
+      4
     ]
   }
 }
