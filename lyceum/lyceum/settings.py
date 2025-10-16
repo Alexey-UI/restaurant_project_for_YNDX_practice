@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "debug_toolbar.models.HistoryEntry",
+    "debug_toolbar"
     # Custom apps
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",
@@ -48,8 +48,8 @@ INSTALLED_APPS = [
     "homepage.apps.HomepageConfig",
 ]
 
-if DEBUG:
-    INSTALLED_APPS += ["debug_toolbar"]
+# if DEBUG:
+#     INSTALLED_APPS += ["debug_toolbar"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
