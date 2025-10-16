@@ -12,5 +12,6 @@ urlpatterns = [
 
 if settings.DEBUG:
     import debug_toolbar
-
-    urlpatterns = urlpatterns + debug_toolbar.toolbar.debug_toolbar_urls()
+    urlpatterns += [
+        path("__debug__/", include(debug_toolbar.urls)),
+    ]

@@ -58,12 +58,11 @@ MIDDLEWARE = [
     "lyceum.middleware.ReverseMiddleware",
 ]
 
-INTERNAL_IPS = []
 
 if DEBUG:
     INSTALLED_APPS += ["debug_toolbar"]
-    MIDDLEWARE += ["debug_toolbar.middleware.DebugToolbarMiddleware"]
-    INTERNAL_IPS += ["127.0.0.1"]
+    MIDDLEWARE.insert(7, "debug_toolbar.middleware.DebugToolbarMiddleware")
+    INTERNAL_IPS = ["127.0.0.1"]
 
 ROOT_URLCONF = "lyceum.urls"
 
