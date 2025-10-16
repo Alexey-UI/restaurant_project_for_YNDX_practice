@@ -4,51 +4,48 @@
 
 ## Требования к окружению
 
-```text
 Python: 3.10 или выше
 Django: автоматически установится из зависимостей
 pip: актуальная версия
 ОС: Linux / macOS (рекомендуется), Windows поддерживается
 
 ## Настройка окружения
+
 1. Склонируйте репозиторий
+
 git clone <ссылка-на-репозиторий>
 
 cd <имя-папки-проекта>
 
-2. Создайте виртуальное окружение
+1. Создайте виртуальное окружение
 
 На Windows:
 
 python -m venv venv
 
-
 На Linux / macOS:
 
 python3 -m venv venv
 
-3. Активируйте окружение
+1. Активируйте окружение
 
 На Windows:
 
 venv\Scripts\Activate
 
-
 На Linux / macOS:
 
 source venv/bin/activate
 
-4. Установите зависимости
+1. Установите зависимости
 
 Для разработки:
 
 pip install -r requirements/dev.txt
 
-
 Для тестов:
 
 pip install -r requirements/test.txt
-
 
 Для продакшена:
 
@@ -60,10 +57,10 @@ pip install -r requirements/prod.txt
 
 cp template.env .env
 
-
 Отредактируйте .env при необходимости.
 
 ## Запуск сервера разработки
+
 python manage.py runserver
 
 После запуска проект будет доступен по адресу http://127.0.0.1:8000/
