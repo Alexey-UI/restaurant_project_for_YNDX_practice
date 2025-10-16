@@ -1,7 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-from catalog.validators import necessary_words_validator, slug_validator
+from catalog.validators import slug_validator, ValidateMustContain
 from core.models import IsPublishedAbstractModel, NameAbstractModel
 
 
@@ -47,7 +47,9 @@ class Tag(IsPublishedAbstractModel, NameAbstractModel):
 
 class Item(IsPublishedAbstractModel, NameAbstractModel):
     text = models.TextField(
-        validators=[necessary_words_validator],
+        validators=[
+            ValidateMustContain("превосходно", "роскошно"),
+        ],
         verbose_name="текст",
         help_text="Текст должен содержать слово превосходно или роскошно.",
     )

@@ -5,7 +5,7 @@ from django.test import TestCase
 from parameterized import parameterized
 
 from catalog.models import Category, Item, Tag
-from catalog.validators import necessary_words_validator, slug_validator
+from catalog.validators import slug_validator, ValidateMustContain
 
 
 class CatalogURLTests(TestCase):
@@ -85,6 +85,9 @@ class SlugValidatorTests(TestCase):
 
 
 class NecessaryWordsValidatorTests(TestCase):
+    def setUp(self):
+        self.validator = ValidateMustContain("превосходно", "роскошно")
+
     @parameterized.expand(
         [
             ("бла бал превосходно лежит на полке.",),
@@ -92,7 +95,7 @@ class NecessaryWordsValidatorTests(TestCase):
         ],
     )
     def test_valid_texts(self, text):
-        self.assertIsNone(necessary_words_validator(text))
+        self.assertIsNone(self.validator(text))
 
     @parameterized.expand(
         [
@@ -102,7 +105,7 @@ class NecessaryWordsValidatorTests(TestCase):
     )
     def test_invalid_texts(self, text):
         with self.assertRaises(ValidationError):
-            necessary_words_validator(text)
+            self.validator(text)
 
 
 class CatalogCategoryTests(TestCase):
