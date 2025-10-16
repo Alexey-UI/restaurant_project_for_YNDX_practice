@@ -108,7 +108,7 @@ class NecessaryWordsValidatorTests(TestCase):
             self.validator(text)
 
 
-class CatalogCategoryTests(TestCase):
+class CategoryTests(TestCase):
     def test_correct_category_creating(self):
         category = Category.objects.create(
             name="Фрукты",
@@ -162,7 +162,7 @@ class CatalogCategoryTests(TestCase):
         self.assertFalse(catalog_item.is_published)
 
 
-class CatalogItemTest(TestCase):
+class ItemTest(TestCase):
     def setUp(self):
         self.category = Category.objects.create(name="Еда", slug="pie")
         self.tag = Tag.objects.create(name="готовое", slug="cooked")

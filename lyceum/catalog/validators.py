@@ -8,7 +8,9 @@ class ValidateMustContain:
     def __init__(self, *required_words):
         self.required_words = required_words
         self.luxury_regex = re.compile(
-            r"\b" + "|".join(required_words) + r"\b",
+            r"(?<![\wа-яА-ЯёЁ])("
+            + "|".join(required_words)
+            + r")(?![\wа-яА-ЯёЁ])",
             flags=re.I,
         )
 
@@ -16,7 +18,7 @@ class ValidateMustContain:
         if not self.luxury_regex.search(text):
             musthave_words = ",".join(self.required_words)
             raise ValidationError(
-                f"Необходимо хотя бы 1 слово из: {musthave_words}"
+                f"Необходимо хотя бы 1 слово из: {musthave_words}",
             )
 
     def deconstruct(self):
@@ -38,5 +40,5 @@ luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=r
 def necessary_words_validator(text):
     if not luxury_re.search(text):
         raise ValidationError(
-            "Текст должен содержать слово превосходно или роскошно."
+            "Текст должен содержать слово превосходно или роскошно.",
         )
