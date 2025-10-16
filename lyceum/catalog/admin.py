@@ -1,64 +1,60 @@
 from django.contrib import admin
 
-from catalog.models import Category, Item, Tag
+import catalog.models
 
 
-def h(model, field):
-    return model._meta.get_field(field).name
-
-
-@admin.register(Category)
+@admin.register(catalog.models.Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        h(Category, "name"),
-        h(Category, "is_published"),
-        h(Category, "weight"),
+        catalog.models.Category.name.field.name,
+        catalog.models.Category.is_published.field.name,
+        catalog.models.Category.weight.field.name,
     )
     list_editable = (
-        h(Category, "is_published"),
-        h(Category, "weight"),
+        catalog.models.Category.is_published.field.name,
+        catalog.models.Category.weight.field.name,
     )
     search_fields = (
-        h(Category, "name"),
-        h(Category, "slug"),
+        catalog.models.Category.name.field.name,
+        catalog.models.Category.slug.field.name,
     )
-    list_filter = (h(Category, "is_published"),)
-    ordering = (h(Category, "weight"),)
+    list_filter = (catalog.models.Category.is_published.field.name,)
+    ordering = (catalog.models.Category.weight.field.name,)
 
 
-@admin.register(Tag)
+@admin.register(catalog.models.Tag)
 class TagAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        h(Tag, "name"),
-        h(Tag, "is_published"),
-        h(Tag, "slug"),
+        catalog.models.Tag.name.field.name,
+        catalog.models.Tag.is_published.field.name,
+        catalog.models.Tag.slug.field.name,
     )
-    list_editable = (h(Tag, "is_published"),)
+    list_editable = (catalog.models.Tag.is_published.field.name,)
     search_fields = (
-        h(Tag, "name"),
-        h(Tag, "slug"),
+        catalog.models.Tag.name.field.name,
+        catalog.models.Tag.slug.field.name,
     )
-    list_filter = (h(Tag, "is_published"),)
+    list_filter = (catalog.models.Tag.is_published.field.name,)
 
 
-@admin.register(Item)
+@admin.register(catalog.models.Item)
 class ItemAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        h(Item, "name"),
-        h(Item, "is_published"),
+        catalog.models.Item.name.field.name,
+        catalog.models.Item.is_published.field.name,
     )
-    list_editable = (h(Item, "is_published"),)
-    list_display_links = (h(Item, "name"),)
+    list_editable = (catalog.models.Item.is_published.field.name,)
+    list_display_links = (catalog.models.Item.name.field.name,)
     search_fields = (
-        h(Item, "name"),
-        h(Item, "text"),
+        catalog.models.Item.name.field.name,
+        catalog.models.Item.text.field.name,
     )
     list_filter = (
-        h(Item, "is_published"),
-        h(Item, "category"),
-        h(Item, "tags"),
+        catalog.models.Item.is_published.field.name,
+        catalog.models.Item.category.field.name,
+        catalog.models.Item.tags.field.name,
     )
-    filter_horizontal = (h(Item, "tags"),)
+    filter_horizontal = (catalog.models.Item.tags.field.name,)
