@@ -15,54 +15,74 @@ pip: актуальная версия
 
 ### Склонируйте репозиторий
 
+```bash
 git clone <ссылка-на-репозиторий>
 
 cd <имя-папки-проекта>
+```
 
 ### Создайте виртуальное окружение
 
 На Windows:
 
+```bash
 python -m venv venv
+```
 
 На Linux / macOS:
 
+```bash
 python3 -m venv venv
+```
 
 ### Активируйте окружение
 
 На Windows:
 
+```bash
 venv\Scripts\Activate
+```
 
 На Linux / macOS:
 
+```bash
 source venv/bin/activate
+```
 
 ### Установите зависимости
 
 Для разработки:
 
+```bash
 pip install -r requirements/dev.txt
+```
 
 Для тестов:
 
+```bash
 pip install -r requirements/test.txt
+```
 
 Для продакшена:
 
+```bash
 pip install -r requirements/prod.txt
+```
 
 ## Конфигурация
 
 Скопируйте шаблон файла окружения:
 
+```bash
 cp template.env .env
+```
 
 Отредактируйте .env при необходимости.
 
 ## Запуск сервера разработки
 
+```bash
 python manage.py runserver
+```
 
 После запуска проект будет доступен по адресу <http://127.0.0.1:8000/>
