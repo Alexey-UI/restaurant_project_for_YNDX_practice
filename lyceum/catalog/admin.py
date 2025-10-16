@@ -2,38 +2,63 @@ from django.contrib import admin
 
 from catalog.models import Category, Item, Tag
 
-NAME = "name"
-SLUG = "slug"
-WEIGHT = "weight"
-IS_PUBLISHED = "is_published"
-ID = "id"
-TAGS = "tags"
-CATEGORY = "category"
-TEXT = "text"
+
+def h(model, field):
+    return model._meta.get_field(field).name
 
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = (ID, NAME, IS_PUBLISHED, WEIGHT)
-    list_editable = (IS_PUBLISHED, WEIGHT)
-    search_fields = (NAME, SLUG)
-    list_filter = (IS_PUBLISHED,)
-    ordering = (WEIGHT,)
+    list_display = (
+        "id",
+        h(Category, "name"),
+        h(Category, "is_published"),
+        h(Category, "weight"),
+    )
+    list_editable = (
+        h(Category, "is_published"),
+        h(Category, "weight"),
+    )
+    search_fields = (
+        h(Category, "name"),
+        h(Category, "slug"),
+    )
+    list_filter = (h(Category, "is_published"),)
+    ordering = (h(Category, "weight"),)
 
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
-    list_display = (ID, NAME, IS_PUBLISHED, SLUG)
-    list_editable = (IS_PUBLISHED,)
-    search_fields = (NAME, SLUG)
-    list_filter = (IS_PUBLISHED,)
+    list_display = (
+        "id",
+        h(Tag, "name"),
+        h(Tag, "is_published"),
+        h(Tag, "slug"),
+    )
+    list_editable = (h(Tag, "is_published"),)
+    search_fields = (
+        h(Tag, "name"),
+        h(Tag, "slug"),
+    )
+    list_filter = (h(Tag, "is_published"),)
 
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = (NAME, IS_PUBLISHED)
-    list_editable = (IS_PUBLISHED,)
-    list_display_links = (NAME,)
-    search_fields = (NAME, TEXT)
-    list_filter = (IS_PUBLISHED, CATEGORY, TAGS)
-    filter_horizontal = (TAGS,)
+    list_display = (
+        "id",
+        h(Item, "name"),
+        h(Item, "is_published"),
+    )
+    list_editable = (h(Item, "is_published"),)
+    list_display_links = (h(Item, "name"),)
+    search_fields = (
+        h(Item, "name"),
+        h(Item, "text"),
+    )
+    list_filter = (
+        h(Item, "is_published"),
+        h(Item, "category"),
+        h(Item, "tags"),
+    )
+    filter_horizontal = (h(Item, "tags"),)
