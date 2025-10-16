@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "debug_toolbar"
+    "debug_toolbar",
     # Custom apps
     "about.apps.AboutConfig",
     "catalog.apps.CatalogConfig",
