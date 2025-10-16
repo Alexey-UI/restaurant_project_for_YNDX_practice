@@ -1,9 +1,10 @@
 # Учебный джанго-проект на Яндекс специализации
 
-[![CI pipeline](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/badges/main/pipeline.svg)](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/-/commits/main)
+[![CI pipeline](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/badges/main/pipeline.svg?key_text=CI%20Pipeline&style=flat-square)](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/-/commits/main)
 
 ## Требования к окружению
 
+```text
 Python: 3.10 или выше
 Django: автоматически установится из зависимостей
 pip: актуальная версия
