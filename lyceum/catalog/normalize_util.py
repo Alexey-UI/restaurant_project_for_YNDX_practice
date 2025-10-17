@@ -4,7 +4,7 @@ import re
 def normalize_name(name):
 
     name = name.lower().strip()
-    name = re.sub(r"[^a-zа-я0-9]", "", name)
+    name = re.sub(r"[^a-zа-я0-9ё]", "", name)
 
     possible_replaces = {
         "а": "a",
@@ -14,6 +14,7 @@ def normalize_name(name):
         "р": "p",
         "х": "x",
         "у": "y",
+        "к": "k",
     }
 
     for item in possible_replaces.items():
