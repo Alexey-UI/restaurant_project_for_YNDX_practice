@@ -37,7 +37,7 @@ class Category(IsPublishedAbstractModel, NameAbstractModel):
         super().clean()
         self.normalized_name = normalize_name(self.name)
         possible_coincidences = Category.objects.filter(
-            normalized_name=self.normalized_name
+            normalized_name=self.normalized_name,
         )
 
         if self.pk:
@@ -76,7 +76,7 @@ class Tag(IsPublishedAbstractModel, NameAbstractModel):
         super().clean()
         self.normalized_name = normalize_name(self.name)
         possible_coincidences = Tag.objects.filter(
-            normalized_name=self.normalized_name
+            normalized_name=self.normalized_name,
         )
 
         if self.pk:

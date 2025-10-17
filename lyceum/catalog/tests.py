@@ -190,7 +190,7 @@ class NormalizedNameTest(TestCase):
             ("Сосиски.", "Cocиски!?"),
             ("Aкт", "Акт"),
             ("морковь 123", "морковь-123"),
-        ]
+        ],
     )
     def test_similar_names_error_raising(self, name1, name2):
         Category.objects.create(name=name1, slug="smt1")
@@ -209,7 +209,7 @@ class NormalizedNameTest(TestCase):
             ("Сосиски.", "Cocиски!?"),
             ("yes", "уеs"),
             ("морковь 123", "морковь-123"),
-        ]
+        ],
     )
     def test_tag_similar_names_error_raising(self, name1, name2):
         Tag.objects.create(name=name1, slug="smt1")
@@ -224,7 +224,7 @@ class NormalizedNameTest(TestCase):
             ("пупу", "пупу"),
             ("БАРА", "БАра"),
             ("Бeрe", "Бере"),
-        ]
+        ],
     )
     def test_the_same_category_and_tag_names(self, category_name, tag_name):
 
