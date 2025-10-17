@@ -64,8 +64,8 @@ class CatalogURLTests(TestCase):
 class SlugValidatorTests(TestCase):
     @parameterized.expand(
         [
-            ("correct-case",),
-            ("1-more_correct-case",),
+            ("correct-case"),
+            ("1-more_correct-case"),
             ("12343__787"),
         ],
     )
@@ -74,9 +74,9 @@ class SlugValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("не латиница",),
-            ("incorrect*&^%",),
-            ("s878+",),
+            ("не латиница"),
+            ("incorrect*&^%"),
+            ("s878+"),
         ],
     )
     def test_validator_incorrect_slugs(self, slug):
@@ -90,8 +90,8 @@ class NecessaryWordsValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("бла бал превосходно лежит на полке.",),
-            ("6 пар в понедельник это роскошно!",),
+            ("бла бал превосходно лежит на полке."),
+            ("6 пар в понедельник это роскошно!"),
         ],
     )
     def test_valid_texts(self, text):
@@ -99,8 +99,8 @@ class NecessaryWordsValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("тут нет нужных слов",),
-            ("суперпревосходно бла бла",),
+            ("тут нет нужных слов"),
+            ("суперпревосходно бла бла"),
         ],
     )
     def test_invalid_texts(self, text):
@@ -122,7 +122,7 @@ class CategoryTests(TestCase):
 
     @parameterized.expand(
         [
-            (0,),
+            (0),
             (100000),
         ],
     )
@@ -137,9 +137,9 @@ class CategoryTests(TestCase):
 
     @parameterized.expand(
         [
-            (1,),
-            (32767,),
-            (1234,),
+            (1),
+            (32767),
+            (1234),
         ],
     )
     def test_correct_weights(self, weight):
@@ -177,3 +177,57 @@ class ItemTest(TestCase):
         item.full_clean()  # валидаторы должны откатать без ошибок
         self.assertEqual(item.tags.count(), 1)
         self.assertEqual(item.category.name, "Еда")
+
+
+class NormalizedNameTest(TestCase):
+    @parameterized.expand(
+        [
+            ("Фрукты", "фрукты"),
+            ("  Фрукты  ", "фрукты"),
+            ("ябЛОКО", "Яблоко"),
+            ("Апельсин", " Апельсин "),
+            ("!!!Яблоко!!!", ",Яблоко,,"),
+            ("Сосиски.", "Cocиски!?"),
+            ("Aкт", "Акт"),
+            ("морковь 123", "морковь-123"),
+        ]
+    )
+    def test_similar_names_error_raising(self, name1, name2):
+        Category.objects.create(name=name1, slug="smt1")
+
+        duplicated_category = Category(name=name2, slug="smt2")
+
+        with self.assertRaises(ValidationError):
+            duplicated_category.full_clean()
+
+    @parameterized.expand(
+        [
+            ("Фрук   ты", "фрукты"),
+            ("  фру кт ы  ", "фр  укты"),
+            ("ябЛОКО", "Яблоко"),
+            ("Банан", " Бaнaн "),
+            ("Сосиски.", "Cocиски!?"),
+            ("yes", "уеs"),
+            ("морковь 123", "морковь-123"),
+        ]
+    )
+    def test_tag_similar_names_error_raising(self, name1, name2):
+        Tag.objects.create(name=name1, slug="smt1")
+
+        duplicate = Tag(name=name2, slug="smt2")
+
+        with self.assertRaises(ValidationError):
+            duplicate.full_clean()
+
+    @parameterized.expand(
+        [
+            ("пупу", "пупу"),
+            ("БАРА", "БАра"),
+            ("Бeрe", "Бере"),
+        ]
+    )
+    def test_the_same_category_and_tag_names(self, category_name, tag_name):
+
+        Category.objects.create(name=category_name, slug="categoryyy")
+        tag = Tag(name=tag_name, slug="taggg")
+        tag.full_clean()
