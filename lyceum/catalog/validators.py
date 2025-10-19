@@ -34,11 +34,11 @@ class ValidateMustContain:
 #     message="Слаг может содержать только буквы латиницы, цифры, - и _.",
 # )
 
-# luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=re.I)
+luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=re.I)
 
 
-# def necessary_words_validator(text):
-#     if not luxury_re.search(text):
-#         raise ValidationError(
-#             "Текст должен содержать слово превосходно или роскошно.",
-#         )
+def necessary_words_validator(text):
+    if not luxury_re.search(text):
+        raise ValidationError(
+            "Текст должен содержать слово превосходно или роскошно.",
+        )
