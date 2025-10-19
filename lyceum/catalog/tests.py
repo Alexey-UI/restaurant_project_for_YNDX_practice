@@ -5,7 +5,7 @@ from django.test import TestCase
 from parameterized import parameterized
 
 from catalog.models import Category, Item, Tag
-from catalog.validators import slug_validator, ValidateMustContain
+from catalog.validators import ValidateMustContain
 
 
 class CatalogURLTests(TestCase):
@@ -61,32 +61,34 @@ class CatalogURLTests(TestCase):
                     self.assertEqual(response.content.decode(), case)
 
 
-class SlugValidatorTests(TestCase):
-    @parameterized.expand(
-        [
-            ("correct-case"),
-            ("1-more_correct-case"),
-            ("12343__787"),
-        ],
-    )
-    def test_validator_correct_slugs(self, slug):
-        self.assertIsNone(slug_validator(slug))
+# class SlugValidatorTests(TestCase):
+#     @parameterized.expand(
+#         [
+#             ("correct-case"),
+#             ("1-more_correct-case"),
+#             ("12343__787"),
+#         ],
+#     )
+#     def test_validator_correct_slugs(self, slug):
+#         self.assertIsNone(slug_validator(slug))
 
-    @parameterized.expand(
-        [
-            ("не латиница"),
-            ("incorrect*&^%"),
-            ("s878+"),
-        ],
-    )
-    def test_validator_incorrect_slugs(self, slug):
-        with self.assertRaises(ValidationError):
-            slug_validator(slug)
+#     @parameterized.expand(
+#         [
+#             ("не латиница"),
+#             ("incorrect*&^%"),
+#             ("s878+"),
+#         ],
+#     )
+#     def test_validator_incorrect_slugs(self, slug):
+#         with self.assertRaises(ValidationError):
+#             slug_validator(slug)
 
 
 class NecessaryWordsValidatorTests(TestCase):
     def setUp(self):
         self.validator = ValidateMustContain("превосходно", "роскошно")
+
+        super(NecessaryWordsValidatorTests, self).setUp()
 
     @parameterized.expand(
         [
@@ -109,6 +111,11 @@ class NecessaryWordsValidatorTests(TestCase):
 
 
 class CategoryTests(TestCase):
+    def tearDown(self):
+        Category.objects.all().delete()
+
+        super(CategoryTests, self).tearDown()
+
     def test_correct_category_creating(self):
         category = Category.objects.create(
             name="Фрукты",
@@ -167,6 +174,15 @@ class ItemTest(TestCase):
         self.category = Category.objects.create(name="Еда", slug="pie")
         self.tag = Tag.objects.create(name="готовое", slug="cooked")
 
+        super(ItemTest, self).setUp()
+
+    def tearDown(self):
+        Item.objects.all().delete()
+        Category.objects.all().delete()
+        Tag.objects.all().delete()
+
+        super(ItemTest, self).tearDown()
+
     def test_correct_item_creating(self):
         item = Item.objects.create(
             name="куртка",
@@ -180,6 +196,12 @@ class ItemTest(TestCase):
 
 
 class NormalizedNameTest(TestCase):
+    def tearDown(self):
+        Category.objects.all().delete()
+        Tag.objects.all().delete()
+
+        super(NormalizedNameTest, self).tearDown()
+
     @parameterized.expand(
         [
             ("Фрукты", "фрукты"),

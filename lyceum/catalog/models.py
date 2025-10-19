@@ -3,17 +3,19 @@ from django.db import models
 from django.forms import ValidationError
 
 from catalog.normalize_util import normalize_name
-from catalog.validators import slug_validator, ValidateMustContain
+from catalog.validators import ValidateMustContain
 from core.models import IsPublishedAbstractModel, NameAbstractModel
 
 
 class Category(IsPublishedAbstractModel, NameAbstractModel):
-    slug = models.CharField(
+    slug = models.SlugField(
         max_length=200,
         unique=True,
-        validators=[slug_validator],
         verbose_name="слаг",
-        help_text="Введите уникальный идентификатор",
+        help_text=(
+            "Введите уникальный идентификатор "
+            "(только латинские буквы, цифры, дефис и подчёркивание)"
+        ),
     )
 
     normalized_name = models.CharField(
@@ -57,12 +59,14 @@ class Category(IsPublishedAbstractModel, NameAbstractModel):
 
 
 class Tag(IsPublishedAbstractModel, NameAbstractModel):
-    slug = models.CharField(
+    slug = models.SlugField(
         max_length=200,
         unique=True,
-        validators=[slug_validator],
         verbose_name="слаг",
-        help_text="Введите уникальный идентификатор",
+        help_text=(
+            "Введите уникальный идентификатор "
+            "(только латинские буквы, цифры, дефис и подчёркивание)"
+        ),
     )
 
     normalized_name = models.CharField(
@@ -75,14 +79,14 @@ class Tag(IsPublishedAbstractModel, NameAbstractModel):
     def clean(self):
         super().clean()
         self.normalized_name = normalize_name(self.name)
-        possible_coincidences = Tag.objects.filter(
+        possible_matches = Tag.objects.filter(
             normalized_name=self.normalized_name,
         )
 
         if self.pk:
-            possible_coincidences = possible_coincidences.exclude(pk=self.pk)
+            possible_matches = possible_matches.exclude(pk=self.pk)
 
-        if possible_coincidences.exists():
+        if possible_matches.exists():
             raise ValidationError(f"{self.normalized_name}:Уже есть такое имя")
 
     def save(self, *args, **kwargs):
