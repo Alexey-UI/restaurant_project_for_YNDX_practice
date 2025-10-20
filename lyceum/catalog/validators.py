@@ -27,18 +27,3 @@ class ValidateMustContain:
             self.required_words,
             {},
         )
-
-
-# slug_validator = RegexValidator(
-#     regex=r"^[a-zA-Z0-9_-]+$",
-#     message="Слаг может содержать только буквы латиницы, цифры, - и _.",
-# )
-
-luxury_re = re.compile(r"\b(превосходно|роскошно)\b", flags=re.I)
-
-
-def necessary_words_validator(text):
-    if not luxury_re.search(text):
-        raise ValidationError(
-            "Текст должен содержать слово превосходно или роскошно.",
-        )
