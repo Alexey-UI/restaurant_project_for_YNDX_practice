@@ -2,10 +2,17 @@
 
 [![CI pipeline](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/badges/main/pipeline.svg?key_text=CI%20Pipeline&style=flat-square)](https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474/-/commits/main)
 
+## Описание
+
+```text
+Магазин продуктов, в перспективе лучший магазин грузинских сладостей
+```
+
 ## Требования к окружению
 
 ```text
-Python: 3.10 или выше
+[Python](https://www.python.org/downloads/): 3.10 или выше
+[Git](https://git-scm.com/downloads)
 Django: автоматически установится из зависимостей
 pip: актуальная версия
 ОС: Linux / macOS (рекомендуется), Windows поддерживается
@@ -16,7 +23,7 @@ pip: актуальная версия
 ### Склонируйте репозиторий
 
 ```bash
-git clone <ссылка-на-репозиторий>
+git clone <https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474.git>
 
 cd <имя-папки-проекта>
 ```
@@ -79,23 +86,29 @@ cp template.env .env
 
 Отредактируйте .env при необходимости.
 
-## Запуск сервера разработки
+## Миграции + фикстуры
+
+### Примените миграции
 
 ```bash
-python manage.py runserver
+python manage.py migrate
 ```
 
-После запуска проект будет доступен по адресу <http://127.0.0.1:8000/>
+### Загрузка фикстур (опционально)
+
+```bash
+python manage.py loaddata fixtures/data.json
+```
 
 ## Создание суперпользователя и работа с админкой
 
-### Создайте суперпользователя:
+### Создайте суперпользователя
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### Запустите сервер разработки (если ещё не запущен):
+### Запустите сервер разработки
 
 ```bash
 python manage.py runserver
