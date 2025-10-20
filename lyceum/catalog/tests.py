@@ -9,23 +9,21 @@ from catalog.validators import ValidateMustContain
 
 
 class CatalogURLTests(TestCase):
-    def test_catalog_basic_endpoints(self):
-        basic_endpoints = [
+    @parameterized.expand(
+        [
             ("/catalog/", HTTPStatus.OK, None),
             ("/catalog/1/", HTTPStatus.OK, None),
             ("/catalog/re/100/", HTTPStatus.OK, "100"),
             ("/catalog/converter/100/", HTTPStatus.OK, "100"),
         ]
-
-        for url, expected_status_code, expected_content in basic_endpoints:
-            with self.subTest(url=url):
-                response = self.client.get(url)
-                self.assertEqual(response.status_code, expected_status_code)
-                if expected_content is not None:
-                    self.assertEqual(
-                        response.content.decode(),
-                        expected_content,
-                    )
+    )
+    def test_catalog_basic_endpoints(
+        self, url, expected_status_code, expected_content
+    ):
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, expected_status_code)
+        if expected_content is not None:
+            self.assertEqual(response.content.decode(), expected_content)
 
     def test_catalog_difficult_cases(self):
         bad_cases = [
@@ -61,29 +59,6 @@ class CatalogURLTests(TestCase):
                     self.assertEqual(response.content.decode(), case)
 
 
-# class SlugValidatorTests(TestCase):
-#     @parameterized.expand(
-#         [
-#             ("correct-case"),
-#             ("1-more_correct-case"),
-#             ("12343__787"),
-#         ],
-#     )
-#     def test_validator_correct_slugs(self, slug):
-#         self.assertIsNone(slug_validator(slug))
-
-#     @parameterized.expand(
-#         [
-#             ("не латиница"),
-#             ("incorrect*&^%"),
-#             ("s878+"),
-#         ],
-#     )
-#     def test_validator_incorrect_slugs(self, slug):
-#         with self.assertRaises(ValidationError):
-#             slug_validator(slug)
-
-
 class NecessaryWordsValidatorTests(TestCase):
     def setUp(self):
         self.validator = ValidateMustContain("превосходно", "роскошно")
@@ -92,8 +67,8 @@ class NecessaryWordsValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("бла бал превосходно лежит на полке."),
-            ("6 пар в понедельник это роскошно!"),
+            ("бла бал превосходно лежит на полке.",),
+            ("6 пар в понедельник это роскошно!",),
         ],
     )
     def test_valid_texts(self, text):
@@ -101,8 +76,8 @@ class NecessaryWordsValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("тут нет нужных слов"),
-            ("суперпревосходно бла бла"),
+            ("тут нет нужных слов",),
+            ("суперпревосходно бла бла",),
         ],
     )
     def test_invalid_texts(self, text):
@@ -129,8 +104,8 @@ class CategoryTests(TestCase):
 
     @parameterized.expand(
         [
-            (0),
-            (100000),
+            (0,),
+            (100000,),
         ],
     )
     def test_incorrect_weights(self, weight):
@@ -144,9 +119,9 @@ class CategoryTests(TestCase):
 
     @parameterized.expand(
         [
-            (1),
-            (32767),
-            (1234),
+            (1,),
+            ,(32767,),
+            (1234,),
         ],
     )
     def test_correct_weights(self, weight):

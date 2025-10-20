@@ -1,4 +1,13 @@
 # БЫЛО УКРАДЕНО +- ОТ СЮДА https://github.com/github/gitignore/blob/main/Python.gitignore
+
+lyceum/about/admin.py
+lyceum/about/models.py
+lyceum/core/admin.py
+lyceum/core/tests.py
+lyceum/core/views.py
+lyceum/homepage/admin.py
+lyceum/homepage/models.py
+
 # Django #
 *.log
 *.pot

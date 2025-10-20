@@ -1,36 +1,28 @@
 from http import HTTPStatus
 
 from django.test import TestCase
+from parameterized import parameterized
 
 
 class HomepageURLTests(TestCase):
-    def test_homepage_endpoints(self):
-        endpoints = [
-            {
-                "url": "/",
-                "expected_status": HTTPStatus.OK,
-                "expected_text": None,
-            },
-            {
-                "url": "/coffee/",
-                "expected_status": HTTPStatus.IM_A_TEAPOT,
-                "expected_text": "Я чайник",
-            },
+    @parameterized.expand(
+        [
+            ("/", HTTPStatus.OK, None),
+            ("/coffee/", HTTPStatus.IM_A_TEAPOT, "Я чайник"),
         ]
+    )
+    def test_homepage_endpoints(self, url, expected_status, expected_text):
+        response = self.client.get(url)
 
-        for case in endpoints:
-            with self.subTest(url=case["url"]):
-                response = self.client.get(case["url"])
+        self.assertEqual(
+            response.status_code,
+            expected_status,
+            msg=f"вернулся неверный статус для {url}",
+        )
 
-                self.assertEqual(
-                    response.status_code,
-                    case["expected_status"],
-                    msg=f"вернулся неверный статус для {case['url']}",
-                )
-
-                if case["expected_text"] is not None:
-                    self.assertEqual(
-                        response.content.decode(),
-                        case["expected_text"],
-                        msg=f"в ответе {case['url']} неверное содержимое",
-                    )
+        if expected_text is not None:
+            self.assertEqual(
+                response.content.decode(),
+                expected_text,
+                msg=f"в ответе {url} неверное содержимое",
+            )
