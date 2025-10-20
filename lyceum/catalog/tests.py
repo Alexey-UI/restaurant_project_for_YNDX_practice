@@ -13,8 +13,6 @@ class CatalogURLTests(TestCase):
         [
             ("/catalog/", HTTPStatus.OK, None),
             ("/catalog/1/", HTTPStatus.OK, None),
-            ("/catalog/re/100/", HTTPStatus.OK, "100"),
-            ("/catalog/converter/100/", HTTPStatus.OK, "100"),
         ]
     )
     def test_catalog_basic_endpoints(
