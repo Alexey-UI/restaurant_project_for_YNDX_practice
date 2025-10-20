@@ -10,13 +10,11 @@
 
 ## Требования к окружению
 
-```text
-[Python](https://www.python.org/downloads/): 3.10 или выше
-[Git](https://git-scm.com/downloads)
-Django: автоматически установится из зависимостей
-pip: актуальная версия
-ОС: Linux / macOS (рекомендуется), Windows поддерживается
-```
+- [Python](https://www.python.org/downloads/) — версия 3.10 или выше  
+- [Git](https://git-scm.com/downloads)  
+- Django — автоматически установится из зависимостей  
+- pip — актуальная версия  
+- ОС — Linux / macOS (рекомендуется), Windows поддерживается
 
 ## Настройка окружения
 
