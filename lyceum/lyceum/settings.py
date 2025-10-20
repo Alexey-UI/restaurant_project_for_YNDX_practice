@@ -15,27 +15,12 @@ load_dotenv(BASE_DIR / ".env")
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "fake-key")
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() in (
-    "true",
-    "1",
-    "True",
-    "YES",
-    "yes",
-)
+TRUTHY_VALUES = {"", "true", "1", "True", "YES", "yes", "y", "Y"}
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() in TRUTHY_VALUES
 
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
-if DEBUG:
-    ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
-ALLOW_REVERSE = os.getenv("DJANGO_ALLOW_REVERSE", "True") in (
-    "",
-    "true",
-    "True",
-    "YES",
-    "yes",
-    "y",
-    "1",
-)
+ALLOW_REVERSE = os.getenv("DJANGO_ALLOW_REVERSE", "True") in TRUTHY_VALUES
 
 # Application definition
 
@@ -64,13 +49,12 @@ MIDDLEWARE = [
     "lyceum.middleware.ReverseMiddleware",
 ]
 
-
-INTERNAL_IPS = []
-
 if DEBUG:
     INSTALLED_APPS += ["debug_toolbar"]
-    MIDDLEWARE += ["debug_toolbar.middleware.DebugToolbarMiddleware"]
-    INTERNAL_IPS += ["127.0.0.1"]
+    MIDDLEWARE = [
+        "debug_toolbar.middleware.DebugToolbarMiddleware"
+    ] + MIDDLEWARE
+    INTERNAL_IPS = ["127.0.0.1"]
 
 ROOT_URLCONF = "lyceum.urls"
 
@@ -136,7 +120,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = "ru"
+LANGUAGE_CODE = "ru-RU"
 
 TIME_ZONE = "UTC"
 
