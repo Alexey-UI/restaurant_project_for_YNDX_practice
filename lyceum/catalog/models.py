@@ -1,5 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from sorl.thumbnail import ImageField
 
 from catalog.validators import ValidateMustContain
 from core.models import (
@@ -62,7 +63,29 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         help_text="Выберите теги для товара",
     )
 
+    main_image = ImageField(
+        upload_to="items/main/",
+        verbose_name="главная картинка",
+        blank=True,
+        null=True,
+    )
+
     class Meta:
         db_table = "catalog_item"
         verbose_name = "товар"
         verbose_name_plural = "товары"
+
+
+class ItemImages(models.Model):
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="images"
+    )
+
+    image = ImageField(upload_to="items/gallery/", verbose_name="изображение")
+
+    def __str__(self):
+        return f"Изображение для {self.item.name}"
+
+    class Meta:
+        verbose_name = "ещё изображение"
+        verbose_name_plural = "ещё изображения"

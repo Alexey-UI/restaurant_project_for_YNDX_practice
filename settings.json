@@ -4,5 +4,25 @@
     "python.languageServer": "Pylance",
     "python.analysis.diagnosticSeverityOverrides": {
         "reportIncompatibleVariableOverride": "none"
+    },
+    "emmet.includeLanguages": {
+        "django-html": "html",
+        "jinja-html": "html"
+    },
+    "[django-html]": {
+        "editor.quickSuggestions": {
+            "comments": true,
+            "other": true,
+            "strings": true
+        },
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2
+    },
+    "emmet.triggerExpansionOnTab": true,
+    "emmet.showSuggestionsAsSnippets": true,
+    "editor.snippetSuggestions": "top",
+    "[python]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
     }
 }

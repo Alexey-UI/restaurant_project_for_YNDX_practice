@@ -1,10 +1,21 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse
+from django.shortcuts import render
 
 
-def home(request):
-    return HttpResponse("Главная")
+ITEMS = [
+    {
+        "id": 1,
+        "name": "Хачапури по-аджарски",
+        "price": 350,
+        "image": "khachapuri.jpg",
+    },
+]
+
+
+def main(request):
+    return render(request, "main.html", {"items": ITEMS})
 
 
 def coffee(request):

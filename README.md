@@ -21,9 +21,9 @@
 ### Склонируйте репозиторий
 
 ```bash
-git clone <https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474.git>
+git clone https://gitlab.crja72.ru/django/2025/autumn/course/students/347014-alexey-sdvizhkov-course-1474.git
 
-cd <имя-папки-проекта>
+cd 347014-alexey-sdvizhkov-course-1474
 ```
 
 ### Создайте виртуальное окружение
@@ -85,6 +85,12 @@ cp template.env .env
 Отредактируйте .env при необходимости.
 
 ## Миграции + фикстуры
+
+### Перейдите в lyceum
+
+```bash
+cd lyceum
+```
 
 ### Примените миграции
 

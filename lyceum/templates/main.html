@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-container">
+    <aside class="contact-card">
+      <h2>Где нас найти</h2>
+      <p>г. Москва, ул. Пушкина, д. Колотушкина</p>
+      <p>+7 (999) 999-99-99</p>
+      <p>Ежедневно с 11:00 до 23:01</p>
+    </aside>
+
+    <div class="hero-text">
+      <h1>Ресторан грузинской кухни</h1>
+      <p>Открой для себя невероятный вкус Грузии</p>
+      <p>Готовим с любовью из натуральных продуктов! У нас лучший хинкали из фермерского мяса.</p>
+    </div>
+  </div>
+</section>
+
+<section class="weekly-offer">
+  <div class="container">
+    <h2>Предложение недели</h2>
+
+    <div class="carousel" aria-roledescription="carousel" aria-label="Предложение недели — каруселька">
+      <button class="carousel-btn prev" aria-label="Previous slide">&#10094;</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          {% for item in items %}
+            <div class="carousel-slide">
+              <a href="{% url 'catalog:item-detail' item.id %}">
+                <img src="{% static 'img/images/'|add:item.image %}" alt="{{ item.name }}">
+                <h3>{{ item.name }}</h3>
+                <p class="price">{{ item.price }} ₽</p>
+              </a>
+            </div>
+          {% empty %}
+            <p>Товаров пока нет</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="carousel-btn next" aria-label="Next slide">&#10095;</button>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+:root {
+  --main-color: #ffffff;
+  --accent-color: rgb(208, 187, 145);
+  --overlay-color: rgba(0, 0, 0, 0.55);
+
+  --transition-duration: 0.2s;
+}

@@ -1,0 +1,8 @@
+{% load static %}
+<div class="item-card">
+  <a href="{% url "catalog:item-detail" item.id %}">
+    <img src="{% static "img/"|add:item.image %}" alt="{{ item.name }}">
+    <h3>{{ item.name }}</h3>
+    <p class="price">{{ item.price }} ₽</p>
+  </a>
+</div>

@@ -1,6 +1,5 @@
 import re
 
-# from django.core.validators import RegexValidator
 from django.forms import ValidationError
 
 
