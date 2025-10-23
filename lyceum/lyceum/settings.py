@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'catalog.apps.CatalogConfig',
     'core.apps.CoreConfig',
     'homepage.apps.HomepageConfig',
+    # допы
+    'django_ckeditor_5',
 ]
 
 MIDDLEWARE = [
@@ -142,6 +144,49 @@ STATIC_ROOT = BASE_DIR / 'lyceum' / 'staticfiles'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'lyceum' / 'media'
+
+CKEDITOR_5_CONFIGS = {
+    'default': {
+        'toolbar': [
+            'heading',
+            '|',
+            'bold',
+            'italic',
+            'underline',
+            '|',
+            'alignment',
+            '|',
+            'bulletedList',
+            'numberedList',
+            '|',
+            'link',
+            'blockQuote',
+            '|',
+            'undo',
+            'redo',
+        ],
+        'height': 300,
+        'width': '100%',
+        'image': {
+            'toolbar': [
+                'imageTextAlternative',
+                'toggleImageCaption',
+                'imageStyle:alignLeft',
+                'imageStyle:full',
+                'imageStyle:alignRight',
+            ],
+        },
+        'table': {
+            'contentToolbar': [
+                'tableColumn',
+                'tableRow',
+                'mergeTableCells',
+            ],
+        },
+    }
+}
+
+CKEDITOR_UPLOAD_PATH = 'uploads/'
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
