@@ -164,15 +164,6 @@ CKEDITOR_5_CONFIGS = {
         ],
         'height': 300,
         'width': '100%',
-        'image': {
-            'toolbar': [
-                'imageTextAlternative',
-                'toggleImageCaption',
-                'imageStyle:alignLeft',
-                'imageStyle:full',
-                'imageStyle:alignRight',
-            ],
-        },
         'table': {
             'contentToolbar': [
                 'tableColumn',
