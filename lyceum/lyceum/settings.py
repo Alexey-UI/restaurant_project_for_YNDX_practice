@@ -135,7 +135,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'lyceum' / 'static']
+static_path = BASE_DIR / 'lyceum' / 'static'
+STATICFILES_DIRS = []
+if static_path.exists():
+    STATICFILES_DIRS.append(static_path)
+
 STATIC_ROOT = BASE_DIR / 'lyceum' / 'staticfiles'
 
 MEDIA_URL = '/media/'
