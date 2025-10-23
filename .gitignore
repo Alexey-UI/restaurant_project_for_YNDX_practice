@@ -8,6 +8,9 @@ lyceum/core/views.py
 lyceum/homepage/admin.py
 lyceum/homepage/models.py
 .ruff_cache
+staticfiles/
+/static_root/
+static/
 
 # Django #
 *.log
