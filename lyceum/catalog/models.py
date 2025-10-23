@@ -21,8 +21,8 @@ class Category(
     weight = models.PositiveSmallIntegerField(
         default=100,
         validators=[
-            MinValueValidator(1, message='Вес должен быть больше 0'),
-            MaxValueValidator(32767, message='Вес не может превышать 32767'),
+            MinValueValidator(1, message='Вес должен быть больше 0.'),
+            MaxValueValidator(32767, message='Вес не может превышать 32767.'),
         ],
         verbose_name='вес',
         help_text='Тут хотелось бы видеть вес',

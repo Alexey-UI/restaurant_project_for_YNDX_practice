@@ -156,9 +156,6 @@ CKEDITOR_5_CONFIGS = {
             '|',
             'alignment',
             '|',
-            'bulletedList',
-            'numberedList',
-            '|',
             'link',
             'blockQuote',
             '|',
@@ -183,7 +180,7 @@ CKEDITOR_5_CONFIGS = {
                 'mergeTableCells',
             ],
         },
-    }
+    },
 }
 
 CKEDITOR_UPLOAD_PATH = 'uploads/'
