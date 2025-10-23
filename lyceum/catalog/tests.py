@@ -21,7 +21,11 @@ class CatalogURLTests(TestCase):
     @parameterized.expand(
         [
             (lambda: reverse('catalog:item-list'), HTTPStatus.OK, None),
-            (lambda: reverse('catalog:item-detail', args=[1]), HTTPStatus.OK, None),
+            (
+                lambda: reverse('catalog:item-detail', args=[1]),
+                HTTPStatus.OK,
+                None,
+            ),
         ],
     )
     def test_catalog_basic_endpoints(
