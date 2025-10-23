@@ -3,6 +3,7 @@ __all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.safestring import mark_safe
+from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
 from catalog.validators import ValidateMustContain
@@ -46,7 +47,8 @@ class Tag(
 
 
 class Item(IsPublishedAbstractModel, NameAbstractModel):
-    text = models.TextField(
+    text = CKEditor5Field(
+        config_name='default',
         validators=[
             ValidateMustContain('превосходно', 'роскошно'),
         ],

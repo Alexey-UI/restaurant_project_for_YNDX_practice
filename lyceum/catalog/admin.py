@@ -72,17 +72,8 @@ class ItemImageInline(admin.TabularInline):
         return obj.preview()
 
 
-class ItemAdminForm(forms.ModelForm):
-    text = forms.CharField(widget=CKEditor5Widget(config_name='default'))
-
-    class Meta:
-        model = catalog.models.Item
-        fields = '__all__'
-
-
 @admin.register(catalog.models.Item)
 class ItemAdmin(admin.ModelAdmin):
-    form = ItemAdminForm
     list_display = (
         'id',
         catalog.models.Item.name.field.name,
