@@ -7,21 +7,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("catalog", "0001_initial"),
+        ('catalog', '0001_initial'),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name="item",
-            name="text",
+            model_name='item',
+            name='text',
             field=models.TextField(
-                help_text="Текст должен содержать слово превосходно или роскошно.",
+                help_text='Текст должен содержать слово превосходно или роскошно.',
                 validators=[
                     catalog.validators.ValidateMustContain(
-                        "превосходно", "роскошно"
+                        'превосходно', 'роскошно'
                     )
                 ],
-                verbose_name="текст",
+                verbose_name='текст',
             ),
         ),
     ]

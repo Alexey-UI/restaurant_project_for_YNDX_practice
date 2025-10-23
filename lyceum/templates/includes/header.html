@@ -1,11 +1,11 @@
 {% load static %}
-<header class="header">
-  <div class="header__inner">
-    <a href="{% url 'homepage:main' %}" class="logo">
-      <img src="{% static 'img/logo.png' %}" alt="logo">
+<header class='header'>
+  <div class='header__inner'>
+    <a href='{% url 'homepage:main' %}' class='logo'>
+      <img src='{% static 'img/logo.png' %}' alt='logo'>
     </a>
 
-    <nav class="nav">
+    <nav class='nav'>
       <ul>
         {% url 'homepage:main' as home_url %}
         {% url 'about:desc' as about_url %}
@@ -13,34 +13,34 @@
 
         <li>
           {% if request.path == home_url %}
-            <a class="active" aria-current="page">Главная</a>
+            <a class='active' aria-current='page'>Главная</a>
           {% else %}
-            <a href="{{ home_url }}">Главная</a>
+            <a href='{{ home_url }}'>Главная</a>
           {% endif %}
         </li>
 
         <li>
           {% if request.path == about_url %}
-            <a class="active" aria-current="page">О нас</a>
+            <a class='active' aria-current='page'>О нас</a>
           {% else %}
-            <a href="{{ about_url }}">О нас</a>
+            <a href='{{ about_url }}'>О нас</a>
           {% endif %}
         </li>
 
         <li>
           {% if request.path == catalog_url %}
-            <a class="active" aria-current="page">Каталог</a>
+            <a class='active' aria-current='page'>Каталог</a>
           {% else %}
-            <a href="{{ catalog_url }}">Каталог</a>
+            <a href='{{ catalog_url }}'>Каталог</a>
           {% endif %}
         </li>
       </ul>
     </nav>
 
-    <div class="contacts">
-      <a href="#">
+    <div class='contacts'>
+      <a href='#'>
         Связаться с нами
-        <div class="contact-icon"></div>
+        <div class='contact-icon'></div>
       </a>
     </div>
   </div>

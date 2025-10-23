@@ -6,44 +6,44 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("catalog", "0002_alter_item_text"),
+        ('catalog', '0002_alter_item_text'),
     ]
 
     operations = [
         migrations.AddField(
-            model_name="category",
-            name="normalized_name",
+            model_name='category',
+            name='normalized_name',
             field=models.CharField(
                 blank=True,
                 editable=False,
                 max_length=150,
                 null=True,
                 unique=True,
-                verbose_name="уникальное название",
+                verbose_name='уникальное название',
             ),
         ),
         migrations.AddField(
-            model_name="item",
-            name="normalized_name",
+            model_name='item',
+            name='normalized_name',
             field=models.CharField(
                 blank=True,
                 editable=False,
                 max_length=150,
                 null=True,
                 unique=True,
-                verbose_name="уникальное название",
+                verbose_name='уникальное название',
             ),
         ),
         migrations.AddField(
-            model_name="tag",
-            name="normalized_name",
+            model_name='tag',
+            name='normalized_name',
             field=models.CharField(
                 blank=True,
                 editable=False,
                 max_length=150,
                 null=True,
                 unique=True,
-                verbose_name="уникальное название",
+                verbose_name='уникальное название',
             ),
         ),
     ]

@@ -7,34 +7,34 @@ class Migration(migrations.Migration):
 
     dependencies = [
         (
-            "catalog",
-            "0003_category_normalized_name_item_normalized_name_and_more",
+            'catalog',
+            '0003_category_normalized_name_item_normalized_name_and_more',
         ),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name="item",
-            name="normalized_name",
+            model_name='item',
+            name='normalized_name',
         ),
         migrations.AlterField(
-            model_name="category",
-            name="normalized_name",
+            model_name='category',
+            name='normalized_name',
             field=models.CharField(
                 editable=False,
                 max_length=150,
                 unique=True,
-                verbose_name="уникальное название",
+                verbose_name='уникальное название',
             ),
         ),
         migrations.AlterField(
-            model_name="tag",
-            name="normalized_name",
+            model_name='tag',
+            name='normalized_name',
             field=models.CharField(
                 editable=False,
                 max_length=150,
                 unique=True,
-                verbose_name="уникальное название",
+                verbose_name='уникальное название',
             ),
         ),
     ]

@@ -1,3 +1,11 @@
+__all__ = [
+    'CatalogURLTests',
+    'NecessaryWordsValidatorTests',
+    'CategoryTests',
+    'ItemTest',
+    'NormalizedNameTest',
+]
+
 from http import HTTPStatus
 
 from django.forms import ValidationError
@@ -11,12 +19,15 @@ from catalog.validators import ValidateMustContain
 class CatalogURLTests(TestCase):
     @parameterized.expand(
         [
-            ("/catalog/", HTTPStatus.OK, None),
-            ("/catalog/1/", HTTPStatus.OK, None),
+            ('/catalog/', HTTPStatus.OK, None),
+            ('/catalog/1/', HTTPStatus.OK, None),
         ]
     )
     def test_catalog_basic_endpoints(
-        self, url, expected_status_code, expected_content
+        self,
+        url,
+        expected_status_code,
+        expected_content,
     ):
         response = self.client.get(url)
         self.assertEqual(response.status_code, expected_status_code)
@@ -26,14 +37,14 @@ class CatalogURLTests(TestCase):
 
 class NecessaryWordsValidatorTests(TestCase):
     def setUp(self):
-        self.validator = ValidateMustContain("превосходно", "роскошно")
+        self.validator = ValidateMustContain('превосходно', 'роскошно')
 
         super(NecessaryWordsValidatorTests, self).setUp()
 
     @parameterized.expand(
         [
-            ("бла бал превосходно лежит на полке.",),
-            ("6 пар в понедельник это роскошно!",),
+            ('бла бал превосходно лежит на полке.',),
+            ('6 пар в понедельник это роскошно!',),
         ],
     )
     def test_valid_texts(self, text):
@@ -41,8 +52,8 @@ class NecessaryWordsValidatorTests(TestCase):
 
     @parameterized.expand(
         [
-            ("тут нет нужных слов",),
-            ("суперпревосходно бла бла",),
+            ('тут нет нужных слов',),
+            ('суперпревосходно бла бла',),
         ],
     )
     def test_invalid_texts(self, text):
@@ -58,13 +69,13 @@ class CategoryTests(TestCase):
 
     def test_correct_category_creating(self):
         category = Category.objects.create(
-            name="Фрукты",
-            slug="fruits",
+            name='Фрукты',
+            slug='fruits',
             weight=100,
         )
         self.assertTrue(category.is_published)
-        self.assertEqual(category.name, "Фрукты")
-        self.assertEqual(category.slug, "fruits")
+        self.assertEqual(category.name, 'Фрукты')
+        self.assertEqual(category.slug, 'fruits')
         self.assertEqual(category.weight, 100)
 
     @parameterized.expand(
@@ -75,8 +86,8 @@ class CategoryTests(TestCase):
     )
     def test_incorrect_weights(self, weight):
         category = Category(
-            name="Некорректные веса",
-            slug=f"testing_of_{weight}",
+            name='Некорректные веса',
+            slug=f'testing_of_{weight}',
             weight=weight,
         )
         with self.assertRaises(ValidationError):
@@ -91,16 +102,16 @@ class CategoryTests(TestCase):
     )
     def test_correct_weights(self, weight):
         category = Category(
-            name="Корректные веса",
-            slug=f"testing_of_{weight}",
+            name='Корректные веса',
+            slug=f'testing_of_{weight}',
             weight=weight,
         )
         category.full_clean()
 
     def test_is_published_default_and_toggle(self):
         catalog_item = Category.objects.create(
-            name="публикация",
-            slug="publication",
+            name='публикация',
+            slug='publication',
         )
         self.assertTrue(catalog_item.is_published)
         catalog_item.is_published = False
@@ -111,8 +122,8 @@ class CategoryTests(TestCase):
 
 class ItemTest(TestCase):
     def setUp(self):
-        self.category = Category.objects.create(name="Еда", slug="pie")
-        self.tag = Tag.objects.create(name="готовое", slug="cooked")
+        self.category = Category.objects.create(name='Еда', slug='pie')
+        self.tag = Tag.objects.create(name='готовое', slug='cooked')
 
         super(ItemTest, self).setUp()
 
@@ -125,14 +136,14 @@ class ItemTest(TestCase):
 
     def test_correct_item_creating(self):
         item = Item.objects.create(
-            name="куртка",
-            text="Описание превосходно",
+            name='куртка',
+            text='Описание превосходно',
             category=self.category,
         )
         item.tags.add(self.tag)
         item.full_clean()  # валидаторы должны откатать без ошибок
         self.assertEqual(item.tags.count(), 1)
-        self.assertEqual(item.category.name, "Еда")
+        self.assertEqual(item.category.name, 'Еда')
 
 
 class NormalizedNameTest(TestCase):
@@ -144,52 +155,52 @@ class NormalizedNameTest(TestCase):
 
     @parameterized.expand(
         [
-            ("Фрукты", "фрукты"),
-            ("  Фрукты  ", "фрукты"),
-            ("ябЛОКО", "Яблоко"),
-            ("Апельсин", " Апельсин "),
-            ("!!!Яблоко!!!", ",Яблоко,,"),
-            ("Сосиски.", "Cocиски!?"),
-            ("Aкт", "Акт"),
-            ("морковь 123", "морковь-123"),
+            ('Фрукты', 'фрукты'),
+            ('  Фрукты  ', 'фрукты'),
+            ('ябЛОКО', 'Яблоко'),
+            ('Апельсин', ' Апельсин '),
+            ('!!!Яблоко!!!', ',Яблоко,,'),
+            ('Сосиски.', 'Cocиски!?'),
+            ('Aкт', 'Акт'),
+            ('морковь 123', 'морковь-123'),
         ],
     )
     def test_similar_names_error_raising(self, name1, name2):
-        Category.objects.create(name=name1, slug="smt1")
+        Category.objects.create(name=name1, slug='smt1')
 
-        duplicated_category = Category(name=name2, slug="smt2")
+        duplicated_category = Category(name=name2, slug='smt2')
 
         with self.assertRaises(ValidationError):
             duplicated_category.full_clean()
 
     @parameterized.expand(
         [
-            ("Фрук   ты", "фрукты"),
-            ("  фру кт ы  ", "фр  укты"),
-            ("ябЛОКО", "Яблоко"),
-            ("Банан", " Бaнaн "),
-            ("Сосиски.", "Cocиски!?"),
-            ("yes", "уеs"),
-            ("морковь 123", "морковь-123"),
+            ('Фрук   ты', 'фрукты'),
+            ('  фру кт ы  ', 'фр  укты'),
+            ('ябЛОКО', 'Яблоко'),
+            ('Банан', ' Бaнaн '),
+            ('Сосиски.', 'Cocиски!?'),
+            ('yes', 'уеs'),
+            ('морковь 123', 'морковь-123'),
         ],
     )
     def test_tag_similar_names_error_raising(self, name1, name2):
-        Tag.objects.create(name=name1, slug="smt1")
+        Tag.objects.create(name=name1, slug='smt1')
 
-        duplicate = Tag(name=name2, slug="smt2")
+        duplicate = Tag(name=name2, slug='smt2')
 
         with self.assertRaises(ValidationError):
             duplicate.full_clean()
 
     @parameterized.expand(
         [
-            ("пупу", "пупу"),
-            ("БАРА", "БАра"),
-            ("Бeрe", "Бере"),
+            ('пупу', 'пупу'),
+            ('БАРА', 'БАра'),
+            ('Бeрe', 'Бере'),
         ],
     )
     def test_the_same_category_and_tag_names(self, category_name, tag_name):
 
-        Category.objects.create(name=category_name, slug="categoryyy")
-        tag = Tag(name=tag_name, slug="taggg")
+        Category.objects.create(name=category_name, slug='categoryyy')
+        tag = Tag(name=tag_name, slug='taggg')
         tag.full_clean()

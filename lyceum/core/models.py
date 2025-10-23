@@ -1,3 +1,9 @@
+__all__ = [
+    'NameAbstractModel',
+    'IsPublishedAbstractModel',
+    'SlugAndNormAbstractModel',
+]
+
 from django.db import models
 from django.forms import ValidationError
 
@@ -7,8 +13,8 @@ from catalog.normalize_util import normalize_name
 class NameAbstractModel(models.Model):
     name = models.CharField(
         max_length=150,
-        verbose_name="название",
-        help_text="Введите название товара",
+        verbose_name='название',
+        help_text='Введите название товара',
         unique=True,
     )
 
@@ -19,35 +25,35 @@ class NameAbstractModel(models.Model):
 class IsPublishedAbstractModel(models.Model):
     is_published = models.BooleanField(
         default=True,
-        verbose_name="опубликовано",
-        help_text="отметьте статус",
+        verbose_name='опубликовано',
+        help_text='отметьте статус',
     )
 
     class Meta:
         abstract = True
 
 
-class SlugAndNormAbstarctModel(models.Model):
+class SlugAndNormAbstractModel(models.Model):
     slug = models.SlugField(
         max_length=200,
         unique=True,
-        verbose_name="слаг",
+        verbose_name='слаг',
         help_text=(
-            "Введите уникальный идентификатор "
-            "(только латинские буквы, цифры, дефис и подчёркивание)"
+            'Введите уникальный идентификатор '
+            '(только латинские буквы, цифры, дефис и подчёркивание)'
         ),
     )
 
     normalized_name = models.CharField(
         max_length=150,
-        verbose_name="уникальное название",
+        verbose_name='уникальное название',
         unique=True,
         editable=False,
     )
 
     class Meta:
         abstract = True
-        ordering = ("name",)
+        ordering = ('name',)
 
     def clean(self):
         super().clean()
@@ -62,7 +68,7 @@ class SlugAndNormAbstarctModel(models.Model):
 
         if possible_matches.exists():
             raise ValidationError(
-                f"{self.normalized_name}: Уже есть такое имя"
+                f'{self.normalized_name}: Уже есть такое имя',
             )
 
     def __str__(self):

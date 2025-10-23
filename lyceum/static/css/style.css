@@ -80,10 +80,10 @@
 }
 
 .contact-icon::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background: url("../img/icons/telegram.svg") no-repeat center;
+  background: url('../img/icons/telegram.svg') no-repeat center;
   transition: transform var(--transition-duration) ease, filter var(--transition-duration) ease;
 }
 
@@ -307,10 +307,10 @@
 }
 
 .item-card::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top left, rgba(255,255,255,0.2), transparent 70%);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 70%);
   opacity: 0;
   transition: opacity 0.5s;
 }

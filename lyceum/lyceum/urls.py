@@ -4,13 +4,13 @@ from django.contrib import admin
 from django.urls import include, path
 
 
-app_name = "lyceum"
+app_name = 'lyceum'
 
 urlpatterns = [
-    path("about/", include("about.urls")),
-    path("admin/", admin.site.urls),
-    path("catalog/", include("catalog.urls")),
-    path("", include("homepage.urls")),
+    path('about/', include('about.urls')),
+    path('admin/', admin.site.urls),
+    path('catalog/', include('catalog.urls')),
+    path('', include('homepage.urls')),
 ]
 
 if settings.DEBUG:
@@ -18,5 +18,6 @@ if settings.DEBUG:
 
     urlpatterns += debug_toolbar_urls()
     urlpatterns += static(
-        settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT,
     )

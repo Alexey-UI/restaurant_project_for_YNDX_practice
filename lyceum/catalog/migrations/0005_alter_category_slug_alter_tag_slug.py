@@ -6,28 +6,28 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("catalog", "0004_remove_item_normalized_name_and_more"),
+        ('catalog', '0004_remove_item_normalized_name_and_more'),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name="category",
-            name="slug",
+            model_name='category',
+            name='slug',
             field=models.SlugField(
-                help_text="Введите уникальный идентификатор (только латинские буквы, цифры, дефис и подчёркивание)",
+                help_text='Введите уникальный идентификатор (только латинские буквы, цифры, дефис и подчёркивание)',
                 max_length=200,
                 unique=True,
-                verbose_name="слаг",
+                verbose_name='слаг',
             ),
         ),
         migrations.AlterField(
-            model_name="tag",
-            name="slug",
+            model_name='tag',
+            name='slug',
             field=models.SlugField(
-                help_text="Введите уникальный идентификатор (только латинские буквы, цифры, дефис и подчёркивание)",
+                help_text='Введите уникальный идентификатор (только латинские буквы, цифры, дефис и подчёркивание)',
                 max_length=200,
                 unique=True,
-                verbose_name="слаг",
+                verbose_name='слаг',
             ),
         ),
     ]

@@ -13,184 +13,184 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name="Category",
+            name='Category',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
                 (
-                    "name",
+                    'name',
                     models.CharField(
-                        help_text="Введите название товара",
+                        help_text='Введите название товара',
                         max_length=150,
                         unique=True,
-                        verbose_name="название",
+                        verbose_name='название',
                     ),
                 ),
                 (
-                    "is_published",
+                    'is_published',
                     models.BooleanField(
                         default=True,
-                        help_text="отметьте статус",
-                        verbose_name="опубликовано",
+                        help_text='отметьте статус',
+                        verbose_name='опубликовано',
                     ),
                 ),
                 (
-                    "slug",
+                    'slug',
                     models.CharField(
-                        help_text="Введите уникальный идентификатор",
+                        help_text='Введите уникальный идентификатор',
                         max_length=200,
                         unique=True,
                         validators=[
                             django.core.validators.RegexValidator(
-                                message="Слаг может содержать только буквы латиницы, цифры, - и _.",
-                                regex="^[a-zA-Z0-9_-]+$",
+                                message='Слаг может содержать только буквы латиницы, цифры, - и _.',
+                                regex='^[a-zA-Z0-9_-]+$',
                             )
                         ],
-                        verbose_name="слаг",
+                        verbose_name='слаг',
                     ),
                 ),
                 (
-                    "weight",
+                    'weight',
                     models.PositiveSmallIntegerField(
                         default=100,
-                        help_text="Тут хотелось бы видеть вес",
+                        help_text='Тут хотелось бы видеть вес',
                         validators=[
                             django.core.validators.MinValueValidator(
-                                1, message="Вес должен быть больше 0."
+                                1, message='Вес должен быть больше 0.'
                             ),
                             django.core.validators.MaxValueValidator(
-                                32767, message="Вес не может превышать 32767."
+                                32767, message='Вес не может превышать 32767.'
                             ),
                         ],
-                        verbose_name="вес",
+                        verbose_name='вес',
                     ),
                 ),
             ],
             options={
-                "verbose_name": "категория",
-                "verbose_name_plural": "категории",
-                "db_table": "catalog_category",
+                'verbose_name': 'категория',
+                'verbose_name_plural': 'категории',
+                'db_table': 'catalog_category',
             },
         ),
         migrations.CreateModel(
-            name="Tag",
+            name='Tag',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
                 (
-                    "name",
+                    'name',
                     models.CharField(
-                        help_text="Введите название товара",
+                        help_text='Введите название товара',
                         max_length=150,
                         unique=True,
-                        verbose_name="название",
+                        verbose_name='название',
                     ),
                 ),
                 (
-                    "is_published",
+                    'is_published',
                     models.BooleanField(
                         default=True,
-                        help_text="отметьте статус",
-                        verbose_name="опубликовано",
+                        help_text='отметьте статус',
+                        verbose_name='опубликовано',
                     ),
                 ),
                 (
-                    "slug",
+                    'slug',
                     models.CharField(
-                        help_text="Введите уникальный идентификатор",
+                        help_text='Введите уникальный идентификатор',
                         max_length=200,
                         unique=True,
                         validators=[
                             django.core.validators.RegexValidator(
-                                message="Слаг может содержать только буквы латиницы, цифры, - и _.",
-                                regex="^[a-zA-Z0-9_-]+$",
+                                message='Слаг может содержать только буквы латиницы, цифры, - и _.',
+                                regex='^[a-zA-Z0-9_-]+$',
                             )
                         ],
-                        verbose_name="слаг",
+                        verbose_name='слаг',
                     ),
                 ),
             ],
             options={
-                "verbose_name": "тег",
-                "verbose_name_plural": "теги",
-                "db_table": "catalog_tag",
+                'verbose_name': 'тег',
+                'verbose_name_plural': 'теги',
+                'db_table': 'catalog_tag',
             },
         ),
         migrations.CreateModel(
-            name="Item",
+            name='Item',
             fields=[
                 (
-                    "id",
+                    'id',
                     models.BigAutoField(
                         auto_created=True,
                         primary_key=True,
                         serialize=False,
-                        verbose_name="ID",
+                        verbose_name='ID',
                     ),
                 ),
                 (
-                    "name",
+                    'name',
                     models.CharField(
-                        help_text="Введите название товара",
+                        help_text='Введите название товара',
                         max_length=150,
                         unique=True,
-                        verbose_name="название",
+                        verbose_name='название',
                     ),
                 ),
                 (
-                    "is_published",
+                    'is_published',
                     models.BooleanField(
                         default=True,
-                        help_text="отметьте статус",
-                        verbose_name="опубликовано",
+                        help_text='отметьте статус',
+                        verbose_name='опубликовано',
                     ),
                 ),
                 (
-                    "text",
+                    'text',
                     models.TextField(
-                        help_text="Текст должен содержать слово превосходно или роскошно.",
-                        verbose_name="текст",
+                        help_text='Текст должен содержать слово превосходно или роскошно.',
+                        verbose_name='текст',
                     ),
                 ),
                 (
-                    "category",
+                    'category',
                     models.ForeignKey(
-                        help_text="Выберите подходящую категорию для товара",
+                        help_text='Выберите подходящую категорию для товара',
                         on_delete=django.db.models.deletion.CASCADE,
-                        related_name="items",
-                        to="catalog.category",
-                        verbose_name="категория",
+                        related_name='items',
+                        to='catalog.category',
+                        verbose_name='категория',
                     ),
                 ),
                 (
-                    "tags",
+                    'tags',
                     models.ManyToManyField(
                         blank=True,
-                        help_text="Выберите теги для товара",
-                        related_name="items",
-                        to="catalog.tag",
-                        verbose_name="теги",
+                        help_text='Выберите теги для товара',
+                        related_name='items',
+                        to='catalog.tag',
+                        verbose_name='теги',
                     ),
                 ),
             ],
             options={
-                "verbose_name": "товар",
-                "verbose_name_plural": "товары",
-                "db_table": "catalog_item",
+                'verbose_name': 'товар',
+                'verbose_name_plural': 'товары',
+                'db_table': 'catalog_item',
             },
         ),
     ]

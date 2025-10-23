@@ -79,7 +79,6 @@
         "is_published": true,
         "text": "роскошно бла бла",
         "category": 1,
-        "main_image": "",
         "tags": [
             1,
             2
@@ -94,7 +93,6 @@
         "is_published": true,
         "text": "роскошно бла бла",
         "category": 1,
-        "main_image": "",
         "tags": [
             3,
             4
@@ -109,7 +107,6 @@
         "is_published": true,
         "text": "роскошно бла бла",
         "category": 2,
-        "main_image": "",
         "tags": [
             3,
             5
@@ -124,7 +121,6 @@
         "is_published": true,
         "text": "роскошно бла бла",
         "category": 2,
-        "main_image": "",
         "tags": [
             4,
             5
@@ -139,7 +135,6 @@
         "is_published": true,
         "text": "роскошно бла бла",
         "category": 2,
-        "main_image": "",
         "tags": [
             1,
             2,
@@ -155,11 +150,18 @@
         "is_published": true,
         "text": "превосходно!",
         "category": 1,
-        "main_image": "",
         "tags": [
             4,
             5
         ]
+    }
+},
+{
+    "model": "catalog.mainimage",
+    "pk": 1,
+    "fields": {
+        "item": 6,
+        "image": "items/main/малина.jpg"
     }
 },
 {

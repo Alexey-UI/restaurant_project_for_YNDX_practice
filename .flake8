@@ -2,7 +2,7 @@
 max-line-length = 79
 import-order-style = google
 application-import-names = about, catalog, core, homepage, lyceum
-inline-quotes = double
-multiline-quotes = double
-docstring-quotes = double
+inline-quotes = single
+multiline-quotes = single
+docstring-quotes = single
 exclude = .git,__pycache__,.venv,migrations
