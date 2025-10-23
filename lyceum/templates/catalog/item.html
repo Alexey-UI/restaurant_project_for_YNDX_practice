@@ -1,17 +1,17 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}{{ item.name }}{% endblock %}
 
 {% block content %}
-<div class='item-detail'>
+<div class="item-detail">
   {% if item.image %}
-    <img src='{% static 'img/images/'|add:item.image %}' alt='{{ item.name }}'>
+    <img src="{% static "img/images/"|add:item.image %}" alt="{{ item.name }}">
   {% else %}
-    <img src='' alt="Нет изображения">
+    <img src="" alt="Нет изображения">
   {% endif %}
   <h1>{{ item.name }}</h1>
-  <p class='price'>Цена: {{ item.price }} ₽</p>
-  <a href='{% url 'catalog:item-list' %}'>Назад в каталог</a>
+  <p class="price">Цена: {{ item.price }} ₽</p>
+  <a href="{% url "catalog:item-list" %}">Назад в каталог</a>
 </div>
 {% endblock %}

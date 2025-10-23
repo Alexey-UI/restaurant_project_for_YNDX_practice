@@ -2,19 +2,19 @@
 
 <header class="header">
   <div class="header__inner">
-    <a href="{% url 'homepage:main' %}" class="logo">
-      <img src="{% static 'img/logo.png' %}" alt="logo">
+    <a href="{% url "homepage:main" %}" class="logo">
+      <img src="{% static "img/logo.png" %}" alt="logo">
     </a>
 
     <nav class="nav">
       <ul>
-        {% url 'homepage:main' as home_url %}
-        {% url 'about:description' as about_url %}
-        {% url 'catalog:item-list' as catalog_url %}
+        {% url "homepage:main" as home_url %}
+        {% url "about:description" as about_url %}
+        {% url "catalog:item-list" as catalog_url %}
 
         {% with current_view=request.resolver_match.view_name %}
           <li>
-            {% if current_view == 'homepage:main' %}
+            {% if current_view == "homepage:main" %}
               <a class="active" aria-current="page">Главная</a>
             {% else %}
               <a href="{{ home_url }}">Главная</a>
@@ -22,7 +22,7 @@
           </li>
 
           <li>
-            {% if current_view == 'about:description' %}
+            {% if current_view == "about:description" %}
               <a class="active" aria-current="page">О нас</a>
             {% else %}
               <a href="{{ about_url }}">О нас</a>
@@ -30,7 +30,7 @@
           </li>
 
           <li>
-            {% if current_view == 'catalog:item-list' %}
+            {% if current_view == "catalog:item-list" %}
               <a class="active" aria-current="page">Каталог</a>
             {% else %}
               <a href="{{ catalog_url }}">Каталог</a>

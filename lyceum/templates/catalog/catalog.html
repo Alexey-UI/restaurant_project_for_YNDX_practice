@@ -1,23 +1,23 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Каталог блюд{% endblock %}
 
 {% block content %}
-<section class='catalog'>
+<section class="catalog">
   <h1>Каталог блюд</h1>
 
-  <div class='catalog-grid'>
+  <div class="catalog-grid">
     {% for item in items %}
-      <div class='item-card'>
-        <a href='{% url 'catalog:item-detail' item.id %}'>
+      <div class="item-card">
+        <a href="{% url "catalog:item-detail" item.id %}">
           {% if item.image %}
-            <img src='{% static 'img/images/'|add:item.image %}' alt='{{ item.name }}'>
+            <img src="{% static "img/images/"|add:item.image %}" alt="{{ item.name }}">
           {% else %}
-            <img src='' alt="Нет изображения">
+            <img src="" alt="Нет изображения">
           {% endif %}
           <h3>{{ item.name }}</h3>
-          <p class='price'>{{ item.price }} ₽</p>
+          <p class="price">{{ item.price }} ₽</p>
         </a>
       </div>
     {% empty %}
