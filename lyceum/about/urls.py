@@ -5,5 +5,5 @@ from about import views
 app_name = 'about'
 
 urlpatterns = [
-    path('', views.description, name='desc'),
+    path('', views.description, name='description'),
 ]

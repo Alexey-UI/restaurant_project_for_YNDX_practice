@@ -5,9 +5,13 @@
 
 {% block content %}
 <div class='item-detail'>
-  <img src='{% static 'img/'|add:item.image %}' alt='{{ item.name }}'>
+  {% if item.image %}
+    <img src='{% static 'img/images/'|add:item.image %}' alt='{{ item.name }}'>
+  {% else %}
+    <img src='' alt="Нет изображения">
+  {% endif %}
   <h1>{{ item.name }}</h1>
-  <p>Цена: {{ item.price }} ₽</p>
+  <p class='price'>Цена: {{ item.price }} ₽</p>
   <a href='{% url 'catalog:item-list' %}'>Назад в каталог</a>
 </div>
 {% endblock %}

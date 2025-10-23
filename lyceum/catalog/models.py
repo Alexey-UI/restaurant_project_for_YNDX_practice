@@ -110,9 +110,12 @@ class MainImage(models.Model):
                 quality=80,
             )
             return mark_safe(
-                f"<img src='{thumb.url}' width='100' height='100' />"
+                f"<img src='{thumb.url}' width='100' height='100' />",
             )
         return '—'
+
+    preview.short_description = 'Превью'
+    preview.allow_tags = True
 
     class Meta:
         verbose_name = 'главная картинка'
@@ -140,9 +143,12 @@ class ItemImages(models.Model):
                 quality=80,
             )
             return mark_safe(
-                f"<img src='{thumb.url}' width='100' height='100' />"
+                f"<img src='{thumb.url}' width='100' height='100' />",
             )
         return '—'
+
+    preview.short_description = 'Превью'
+    preview.allow_tags = True
 
     class Meta:
         verbose_name = 'ещё изображение'

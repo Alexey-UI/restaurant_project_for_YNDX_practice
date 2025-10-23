@@ -29,7 +29,7 @@ ITEMS = [
 
 
 def main(request):
-    return render(request, 'homepage.html', {'items': ITEMS})
+    return render(request, 'homepage/homepage.html', {'items': ITEMS})
 
 
 def coffee(request):

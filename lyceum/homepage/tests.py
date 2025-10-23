@@ -3,22 +3,28 @@ __all__ = ['HomepageURLTests']
 from http import HTTPStatus
 
 from django.test import TestCase
+from django.urls import reverse
 from parameterized import parameterized
 
 
 class HomepageURLTests(TestCase):
     @parameterized.expand(
         [
-            ('/', HTTPStatus.OK, None),
-            ('/coffee/', HTTPStatus.IM_A_TEAPOT, 'Я чайник'),
-        ]
+            (lambda: reverse('homepage:main'), HTTPStatus.OK, None),
+            (
+                lambda: reverse('homepage:coffee'),
+                HTTPStatus.IM_A_TEAPOT,
+                'Я чайник',
+            ),
+        ],
     )
     def test_homepage_endpoints(
         self,
-        url,
+        url_resolver,
         expected_status,
         expected_text,
     ):
+        url = url_resolver()
         response = self.client.get(url)
 
         self.assertEqual(
