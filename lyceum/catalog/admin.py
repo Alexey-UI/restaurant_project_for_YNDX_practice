@@ -6,9 +6,7 @@ __all__ = [
     'ItemAdmin',
 ]
 
-from django import forms
 from django.contrib import admin
-from django_ckeditor_5.widgets import CKEditor5Widget
 
 import catalog.models
 
