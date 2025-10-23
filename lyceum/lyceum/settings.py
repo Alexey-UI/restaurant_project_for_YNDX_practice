@@ -164,13 +164,6 @@ CKEDITOR_5_CONFIGS = {
         ],
         'height': 300,
         'width': '100%',
-        'table': {
-            'contentToolbar': [
-                'tableColumn',
-                'tableRow',
-                'mergeTableCells',
-            ],
-        },
     },
 }
 
