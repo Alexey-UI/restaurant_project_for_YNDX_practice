@@ -50,3 +50,9 @@ msgstr "Каталог"
 #: .\templates\includes\header.html:45
 msgid "Связаться с нами"
 msgstr "Связаться с нами"
+
+msgid "О проекте"
+msgstr "О проекте"
+
+msgid "Список товаров"
+msgstr "Список товаров"

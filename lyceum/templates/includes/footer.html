@@ -2,7 +2,7 @@
 
 <footer class="footer">
   <div class="container">
-    <span id="year">{{ now|date:"Y" }}</span>
+    <span id="year">now: {{ now|date:"Y" }}</span>
 {% comment %} {% trans "Ресторан грузинской кухни. Права вообще не защищены." %} {% endcomment %}
     <span id="server-time" data-server-time="{{ now|date:"c" }}" style="display:none"></span>
   </div>

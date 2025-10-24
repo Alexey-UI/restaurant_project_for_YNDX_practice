@@ -10,6 +10,7 @@ lyceum/homepage/models.py
 .ruff_cache
 staticfiles/
 /static_root/
+*.mo
 
 # Django #
 *.log
