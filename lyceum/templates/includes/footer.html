@@ -2,8 +2,8 @@
 
 <footer class="footer">
   <div class="container">
-    <span>{{ now|date:"Y" }}</span> {% trans "Ресторан грузинской кухни. Права вообще не защищены." %}
-
+    <span>{{ now|date:"Y" }}</span>
+{% comment %} {% trans "Ресторан грузинской кухни. Права вообще не защищены." %} {% endcomment %}
     <span id="server-time" data-server-time="{{ now|date:"c" }}" style="display:none"></span>
   </div>
 

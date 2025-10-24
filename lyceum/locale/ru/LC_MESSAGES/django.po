@@ -41,7 +41,7 @@ msgstr "Home"
 
 #: .\templates\includes\header.html:26 .\templates\includes\header.html:28
 msgid "О нас"
-msgstr "About us"
+msgstr "About"
 
 #: .\templates\includes\header.html:34 .\templates\includes\header.html:36
 msgid "Каталог"

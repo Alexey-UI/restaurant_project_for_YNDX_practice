@@ -1,3 +1,5 @@
+__all__ = ['current_datetime']
+
 from django.utils.timezone import now
 
 
