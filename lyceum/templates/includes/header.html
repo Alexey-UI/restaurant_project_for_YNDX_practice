@@ -1,5 +1,5 @@
-{% load static %}
-
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <header class="header">
   <div class="header__inner">
     <a href="{% url "homepage:main" %}" class="logo">
@@ -15,34 +15,58 @@
         {% with current_view=request.resolver_match.view_name %}
           <li>
             {% if current_view == "homepage:main" %}
-              <a class="active" aria-current="page">Главная</a>
+              <a class="active" aria-current="page">{% trans "Главная" %}</a>
             {% else %}
-              <a href="{{ home_url }}">Главная</a>
+              <a href="{{ home_url }}">{% trans "Главная" %}</a>
             {% endif %}
           </li>
 
           <li>
             {% if current_view == "about:description" %}
-              <a class="active" aria-current="page">О нас</a>
+              <a class="active" aria-current="page">{% trans "О нас" %}</a>
             {% else %}
-              <a href="{{ about_url }}">О нас</a>
+              <a href="{{ about_url }}">{% trans "О нас" %}</a>
             {% endif %}
           </li>
 
           <li>
             {% if current_view == "catalog:item-list" %}
-              <a class="active" aria-current="page">Каталог</a>
+              <a class="active" aria-current="page">{% trans "Каталог" %}</a>
             {% else %}
-              <a href="{{ catalog_url }}">Каталог</a>
+              <a href="{{ catalog_url }}">{% trans "Каталог" %}</a>
             {% endif %}
           </li>
         {% endwith %}
       </ul>
     </nav>
 
+    <div class="lang-switcher">
+      <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <button
+          type="submit"
+          name="language"
+          value="en"
+          {% if LANGUAGE_CODE != 'ru' %}disabled{% else %}class="active"{% endif %}
+        >
+          RU
+        </button>
+      
+        <button
+          type="submit"
+          name="language"
+          value="ru"
+          {% if LANGUAGE_CODE != 'en' %}disabled{% else %}class="active"{% endif %}
+        >
+          EN
+        </button>
+      </form>
+    </div>
+
     <div class="contacts">
       <a href="#">
-        Связаться с нами
+        {% trans "Связаться с нами" %}
         <div class="contact-icon"></div>
       </a>
     </div>

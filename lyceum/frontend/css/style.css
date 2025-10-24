@@ -23,6 +23,8 @@
 .nav {
   display: flex;
   justify-content: center;
+  padding-right: 220px;
+  padding-left: 100px;
 }
 
 .logo {
@@ -36,7 +38,7 @@
 
 .nav ul {
   display: flex;
-  gap: 190px;
+  gap: 180px;
   align-items: center;
   list-style: none;
   margin: 0;
@@ -57,7 +59,7 @@
 
 .contacts {
   display: flex;
-  margin-left: 80px;
+  margin-left: 0px;
 }
 
 .contacts a {
@@ -90,6 +92,27 @@
 .contacts a:hover .contact-icon::before {
   transform: scale(1.1);
   filter: brightness(1.2);
+}
+
+.lang-switcher button {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  opacity: 0.6;
+}
+
+.lang-switcher button.active {
+  opacity: 1;
+  background: #a38559;
+  color: #fff;
+}
+
+.lang-switcher button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 /* === Хиро секция === */

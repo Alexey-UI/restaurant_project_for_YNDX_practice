@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Каталог блюд{% endblock %}
+{% block title %}{% trans "Каталог блюд" %}{% endblock %}
 
 {% block content %}
 <section class="catalog">
-  <h1>Каталог блюд</h1>
+  <h1>{% trans "Каталог блюд" %}</h1>
 
   <div class="catalog-grid">
     {% for item in items %}
