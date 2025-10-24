@@ -55,19 +55,5 @@ document.addEventListener('DOMContentLoaded', () => {
         update();
     });
 
-    // свайп на тач-устройствах (легкий вариант)
-    let startX = null;
-    const viewport = document.querySelector('.carousel-viewport');
-    viewport.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
-    viewport.addEventListener('touchend', (e) => {
-        if (startX === null) return;
-        const endX = e.changedTouches[0].clientX;
-        const diff = endX - startX;
-        if (Math.abs(diff) > 40) {
-            if (diff > 0) prevBtn.click(); else nextBtn.click();
-        }
-        startX = null;
-    });
-
     update();
 });
