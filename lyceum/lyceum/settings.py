@@ -132,7 +132,7 @@ LANGUAGES = [
     ('ru', gettext_lazy('Russian')),
 ]
 
-LANGUAGE_CODE = 'ru-RU'
+LANGUAGE_CODE = 'en'
 
 TIME_ZONE = 'UTC'
 
