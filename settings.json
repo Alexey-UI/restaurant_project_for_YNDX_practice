@@ -18,6 +18,10 @@
         "editor.insertSpaces": true,
         "editor.tabSize": 2
     },
+    "[css]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+    },
     "emmet.triggerExpansionOnTab": true,
     "emmet.showSuggestionsAsSnippets": true,
     "editor.snippetSuggestions": "top",

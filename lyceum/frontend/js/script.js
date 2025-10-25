@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // === БУРГЕР (воппер кста) ===
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav');
+
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        nav.classList.toggle('open');
+    });
+
     const slides = Array.from(document.querySelectorAll('.carousel-slide'));
     const prevBtn = document.querySelector('.carousel-btn.prev');
     const nextBtn = document.querySelector('.carousel-btn.next');
@@ -42,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rightSlide.classList.add('is-right');
         rightSlide.style.visibility = 'visible';
 
-        // остальные — скрыты (is-hidden), visibility остаётся hidden
+        // остальные остаются как и было после markAllHidden
     }
 
     prevBtn.addEventListener('click', () => {
@@ -55,5 +64,51 @@ document.addEventListener('DOMContentLoaded', () => {
         update();
     });
 
+
+    let startX = 0;
+    let endX = 0;
+    const threshold = 50;
+
+    const viewport = document.querySelector('.carousel-viewport');
+
+    if (viewport) {
+        viewport.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        viewport.addEventListener('touchmove', (e) => {
+            endX = e.touches[0].clientX;
+        });
+
+        viewport.addEventListener('touchend', () => {
+            const distance = endX - startX;
+            if (Math.abs(distance) > threshold) {
+                if (distance < 0) {
+                    current = (current + 1) % n;
+                    update();
+                } else {
+                    current = (current + 1) % n;
+                    update();
+                }
+            }
+            startX = endX = 0;
+        });
+    }
+
+    function handleResize() {
+        if (window.innerWidth < 768) {
+            slides.forEach((s, i) => {
+                s.classList.remove('is-left', 'is-right', 'is-hidden');
+                s.classList.toggle('is-center', i === current);
+                s.style.visibility = i === current ? 'visible' : 'hidden';
+            });
+        } else {
+            update();
+        }
+    }
+
+    window.addEventListener('resize', handleResize);
+
     update();
+    handleResize();
 });

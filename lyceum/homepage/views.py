@@ -14,16 +14,16 @@ ITEMS = [
         'image': 'khachapuri.jpg',
     },
     {
-        'id': 1,
-        'name': 'Хачапури по-аджарски',
-        'price': 350,
-        'image': 'khachapuri.jpg',
+        'id': 2,
+        'name': 'Харчо',
+        'price': 450,
+        'image': 'kharcho.jpg',
     },
     {
-        'id': 1,
-        'name': 'Хачапури по-аджарски',
-        'price': 350,
-        'image': 'khachapuri.jpg',
+        'id': 100,
+        'name': 'Хинкали',
+        'price': 400,
+        'image': 'khinkali.jpg',
     },
 ]
 

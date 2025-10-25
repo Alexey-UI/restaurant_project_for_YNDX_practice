@@ -7,6 +7,11 @@
       <img src="{% static "img/logo.png" %}" alt="logo">
     </a>
 
+    <!--  бургер меню -->
+    <button class="burger" aria-label="Менюшка">
+      <span></span><span></span><span></span>
+    </button>
+
     <nav class="nav">
       <ul>
         {% url "homepage:main" as home_url %}

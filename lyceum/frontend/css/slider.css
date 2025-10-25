@@ -1,0 +1,262 @@
+/* --- Контейнер слайдера --- */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-viewport {
+  width: 85%;
+  max-width: 1200px;
+  height: 380px;
+  position: relative;
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 340px;
+  border-radius: 18px;
+  background: rgba(245, 230, 200, 0.95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.6s cubic-bezier(.22, .9, .3, 1), opacity 0.5s;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.carousel-slide a {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  height: 100%;
+  color: #333;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.carousel-slide h3 {
+  margin: 0.7rem 0 0.2rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.carousel-slide .price {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* --- Кнопки --- */
+.carousel-btn {
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  font-size: 1.9rem;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #222;
+  z-index: 12;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.carousel-btn.prev {
+  left: 1.5%;
+}
+
+.carousel-btn.next {
+  right: 1.5%;
+}
+
+.carousel-slide.is-center {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.carousel-slide.is-left {
+  transform: translate(calc(-50% - 360px), -50%) scale(0.78);
+  opacity: 0.85;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.carousel-slide.is-right {
+  transform: translate(calc(-50% + 360px), -50%) scale(0.78);
+  opacity: 0.85;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.carousel-slide.is-hidden {
+  transform: translate(-50%, -60%) scale(0.85);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* === АДАПТИВ === */
+
+/* --- 1200px --- */
+@media (max-width: 1200px) {
+  .carousel-viewport {
+    height: 340px;
+  }
+
+  .carousel-slide {
+    width: 250px;
+    height: 300px;
+  }
+
+  .carousel-slide.is-left {
+    transform: translate(calc(-50% - 300px), -50%) scale(0.8);
+  }
+
+  .carousel-slide.is-right {
+    transform: translate(calc(-50% + 300px), -50%) scale(0.8);
+  }
+}
+
+/* --- 992px --- */
+@media (max-width: 992px) {
+  .carousel-viewport {
+    width: 90%;
+    height: 320px;
+  }
+
+  .carousel-slide {
+    width: 230px;
+    height: 280px;
+  }
+
+  .carousel-slide.is-left,
+  .carousel-slide.is-right {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;
+  }
+
+  /* центрируем одну карточку */
+  .carousel-slide.is-center {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* --- 768px --- */
+@media (max-width: 768px) {
+  .carousel-viewport {
+    width: 95%;
+    height: 280px;
+  }
+
+  .carousel-slide {
+    width: 85%;
+    height: 260px;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  .carousel-slide.is-left,
+  .carousel-slide.is-right {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .carousel-btn.prev {
+    left: 3%;
+  }
+
+  .carousel-btn.next {
+    right: 3%;
+  }
+}
+
+/* --- 576px --- */
+@media (max-width: 576px) {
+  .carousel-viewport {
+    height: 260px;
+  }
+
+  .carousel-slide {
+    width: 90%;
+    height: 240px;
+    border-radius: 14px;
+  }
+
+  .carousel-slide img {
+    height: 150px;
+  }
+
+  .carousel-slide h3 {
+    font-size: 1rem;
+  }
+
+  .carousel-slide .price {
+    font-size: 0.95rem;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+  }
+}
+
+/* --- 400px --- */
+@media (max-width: 400px) {
+  .carousel-slide {
+    width: 95%;
+    height: 220px;
+    padding: 0.8rem;
+  }
+
+  .carousel-slide img {
+    height: 130px;
+  }
+
+  .carousel-btn {
+    display: none; 
+  }
+}

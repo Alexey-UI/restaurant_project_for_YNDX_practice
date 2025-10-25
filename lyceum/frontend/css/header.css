@@ -1,0 +1,145 @@
+/* === Хедер === */
+.header {
+  background: rgba(97, 81, 60, 0.542);
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px;
+  min-width: 50px;
+}
+
+.nav ul {
+  display: flex;
+  gap: 5rem;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap
+}
+
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: color var(--transition-duration);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--accent-color);
+}
+
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contacts a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color var(--transition-duration);
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  position: relative;
+}
+
+.contact-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../img/icons/telegram.svg') no-repeat center;
+  transition: transform var(--transition-duration) ease, filter var(--transition-duration) ease;
+}
+
+.contacts a:hover .contact-icon::before {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.lang-switcher button {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  opacity: 0.6;
+}
+
+.lang-switcher button.active {
+  opacity: 1;
+  background: #a38559;
+  color: #fff;
+}
+
+.lang-switcher button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* === БУРГЕР === */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 35px;
+  height: 27px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.burger span {
+  display: block;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+/* Активное состояние */
+.burger.active span:nth-child(1) {
+  transform: translateY(11.5px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}

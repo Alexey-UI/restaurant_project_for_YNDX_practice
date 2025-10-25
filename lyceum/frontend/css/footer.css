@@ -1,0 +1,8 @@
+/* === Футер === */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  margin-top: auto;
+}
