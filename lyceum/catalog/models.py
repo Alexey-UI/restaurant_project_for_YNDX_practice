@@ -117,7 +117,6 @@ class MainImage(models.Model):
         return '—'
 
     preview.short_description = 'Превью'
-    preview.allow_tags = True
 
     class Meta:
         verbose_name = 'главная картинка'
@@ -150,7 +149,6 @@ class ItemImages(models.Model):
         return '—'
 
     preview.short_description = 'Превью'
-    preview.allow_tags = True
 
     class Meta:
         verbose_name = 'ещё изображение'
