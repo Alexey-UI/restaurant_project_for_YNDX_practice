@@ -80,20 +80,7 @@ class SlugAndNormAbstractModel(models.Model):
         return f'Изображение для {item_name}'
 
     def save(self, *args, **kwargs):
-        if not self.normalized_name or not self.pk:
-            base_normalized = normalize_name(self.name)
-            self.normalized_name = base_normalized
-
-            counter = 1
-            while (
-                self.__class__.objects.filter(
-                    normalized_name=self.normalized_name
-                )
-                .exclude(pk=self.pk)
-                .exists()
-            ):
-                self.normalized_name = f'{base_normalized}_{counter}'
-                counter += 1
+        self.normalized_name = normalize_name(self.name)
         super().save(*args, **kwargs)
 
 
