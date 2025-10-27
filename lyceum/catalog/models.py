@@ -72,6 +72,20 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         help_text='Выберите теги для товара',
     )
 
+    is_on_main = models.BooleanField(
+        default=False,
+        verbose_name='на главной странице',
+        help_text='должен ли товар отображаться на главной',
+    )
+
+    price = models.DecimalField(
+        default=0,
+        max_digits=10,
+        decimal_places=2,
+        verbose_name='цена',
+        help_text='Введите цену товара',
+    )
+
     class Meta:
         db_table = 'catalog_item'
         verbose_name = 'товар'

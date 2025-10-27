@@ -2,34 +2,29 @@ __all__ = ['main', 'coffee']
 
 from http import HTTPStatus
 
+from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import render
 
-
-ITEMS = [
-    {
-        'id': 1,
-        'name': 'Хачапури по-аджарски',
-        'price': 350,
-        'image': 'khachapuri.jpg',
-    },
-    {
-        'id': 2,
-        'name': 'Харчо',
-        'price': 450,
-        'image': 'kharcho.jpg',
-    },
-    {
-        'id': 100,
-        'name': 'Хинкали',
-        'price': 400,
-        'image': 'khinkali.jpg',
-    },
-]
+from catalog.models import Item, Tag
 
 
 def main(request):
-    return render(request, 'homepage/homepage.html', {'items': ITEMS})
+    items = (
+        Item.objects.filter(is_on_main=True, is_published=True)
+        .select_related('category', 'main_image')
+        .prefetch_related(Prefetch('tags', queryset=Tag.objects.only('name')))
+        .only(
+            'id',
+            'name',
+            'price',
+            'text',
+            'category__name',
+            'main_image__image',
+        )
+        .order_by('name')
+    )
+    return render(request, 'homepage/homepage.html', {'items': items})
 
 
 def coffee(request):

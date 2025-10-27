@@ -5,13 +5,29 @@
 
 {% block content %}
 <div class="item-detail">
-  {% if item.image %}
-    <img src="{% static "img/images/"|add:item.image %}" alt="{{ item.name }}">
-  {% else %}
-    <img src="" alt="Нет изображения">
-  {% endif %}
-  <h1>{{ item.name }}</h1>
-  <p class="price">Цена: {{ item.price }} ₽</p>
+  <div class="item-detail_info">
+    {% if item.main_image.get_thumbnail_300 %}
+      <img src="{{ item.main_image.get_thumbnail_300 }}" alt="{{ item.name }}">
+    {% else %}
+      <img src="" alt="Нет изображения">
+    {% endif %}
+    <h1>{{ item.name }}</h1>
+    <p><strong>Теги:</strong>
+    {% for tag in item.tags.all %}
+      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+    </p>
+  </div>
+  <p>{{ item.text|safe|truncatewords:10 }}</p>
+  <h3>Дополнительные изображения:</h3>
+  <div class="gallery">
+    {% for img in item.images.all %}
+      <img src="{{ img.image.url }}" alt="{{ item.name }}">
+    {% empty %}
+      <p>Нет дополнительных изображений</p>
+    {% endfor %}
+  </div>
+  {% comment %} <p class="price">Цена: {{ item.price }} ₽</p> {% endcomment %}
   <a href="{% url "catalog:item-list" %}">Назад в каталог</a>
 </div>
 {% endblock %}
