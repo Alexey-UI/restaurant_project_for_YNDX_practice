@@ -1,3 +1,5 @@
+__all__ = ['ContextTests']
+
 from django.test import TestCase
 from django.urls import reverse
 
@@ -39,7 +41,7 @@ class ContextTests(TestCase):
             is_published=False,
             price=100,
         )
-        cls.published_item = models.Item.objects.create(
+        cls.published_item1 = models.Item.objects.create(
             name='Опубликованный товар',
             category=cls.published_category,
             text='роскошно',
@@ -47,31 +49,52 @@ class ContextTests(TestCase):
             is_on_main=True,
             price=200,
         )
-        cls.published_item.tags.add(cls.published_tag.pk)
+
+        cls.published_item2 = models.Item.objects.create(
+            name='Второй опубликованный товар',
+            category=cls.published_category,
+            text='превосходно и роскошно',
+            is_published=True,
+            is_on_main=True,
+            price=300,
+        )
+
+        cls.published_item1.tags.add(cls.published_tag.pk)
         cls.unpublished_item.tags.add(cls.unpublished_tag.pk)
 
     # отображаюся только те, у которых is_on_main=True
     def test_homepage_context(self):
         response = self.client.get(reverse('homepage:main'))
+        self.assertIn('items', response.context)
         items = response.context['items']
-        self.assertIn(self.published_item, items)
+        self.assertIsInstance(items, models.Item._default_manager.__class__)
+        self.assertEqual(len(items), 2)
+        self.assertIn(self.published_item1, items)
+        self.assertIn(self.published_item2, items)
         self.assertNotIn(self.unpublished_item, items)
 
     # только опубликованные
     def test_item_list_context(self):
 
         response = self.client.get(reverse('catalog:item-list'))
+        self.assertIn('items', response.context)
         items = response.context['items']
-        self.assertIn(self.published_item, items)
+        self.assertEqual(len(items), 2)
+        self.assertIsInstance(items, models.Item._default_manager.__class__)
+        self.assertIn(self.published_item1, items)
+        self.assertIn(self.published_item2, items)
         self.assertNotIn(self.unpublished_item, items)
 
-    # получаем правильные детали о товари
+    # получаем правильные детали о товаре
     def test_item_detail_context(self):
         response = self.client.get(
-            reverse('catalog:item-detail', args=[self.published_item.pk])
+            reverse(
+                'catalog:item-detail',
+                args=[self.published_item1.pk],
+            )
         )
         item = response.context['item']
-        self.assertEqual(item, self.published_item)
+        self.assertEqual(item, self.published_item1)
 
     # ошибка, если к ноунейм товару обращаемся
     def test_item_detail_unpublished_404(self):

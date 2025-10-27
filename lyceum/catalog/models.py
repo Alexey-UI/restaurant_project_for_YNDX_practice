@@ -60,6 +60,7 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         Category,
         on_delete=models.CASCADE,
         related_name='items',
+        related_query_name='item',
         verbose_name='категория',
         help_text='Выберите подходящую категорию для товара',
     )
@@ -67,6 +68,7 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
     tags = models.ManyToManyField(
         Tag,
         related_name='items',
+        related_query_name='item',
         verbose_name='теги',
         blank=True,
         help_text='Выберите теги для товара',
@@ -97,6 +99,7 @@ class MainImage(models.Model):
         Item,
         on_delete=models.CASCADE,
         related_name='main_image',
+        related_query_name='main_image',
         verbose_name='товар',
     )
     image = ImageField(
@@ -145,6 +148,7 @@ class ItemImages(models.Model):
         Item,
         on_delete=models.CASCADE,
         related_name='images',
+        related_query_name='image',
     )
 
     image = ImageField(upload_to='items/gallery/', verbose_name='изображение')

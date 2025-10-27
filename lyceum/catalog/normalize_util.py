@@ -31,6 +31,6 @@ def normalize_name(name):
     }
 
     for item in possible_replaces.items():
-        name = name.replace(item[1], item[0])
+        name = name.replace(item[0], item[1])
 
     return name

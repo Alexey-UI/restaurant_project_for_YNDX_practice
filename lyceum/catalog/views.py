@@ -1,8 +1,7 @@
 __all__ = ['item_list', 'item_detail']
 
 from django.db.models import Prefetch
-from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from catalog.models import Item, ItemImages, Tag
 
@@ -26,11 +25,14 @@ def item_list(request):
 
 
 def item_detail(request, item_id):
-    item = (
-        Item.objects.filter(pk=item_id, is_published=True)
+    item = get_object_or_404(
+        Item.objects.filter(is_published=True, category__is_published=True)
         .select_related('category', 'main_image')
         .prefetch_related(
-            Prefetch('tags', queryset=Tag.objects.only('name')),
+            Prefetch(
+                'tags',
+                queryset=Tag.objects.filter(is_published=True).only('name'),
+            ),
             Prefetch('images', queryset=ItemImages.objects.only('image')),
         )
         .only(
@@ -39,9 +41,7 @@ def item_detail(request, item_id):
             'text',
             'category__name',
             'main_image__image',
-        )
-        .first()
+        ),
+        pk=item_id,
     )
-    if not item:
-        raise Http404('Товар не найден или не опубликован.')
     return render(request, 'catalog/item.html', {'item': item})
