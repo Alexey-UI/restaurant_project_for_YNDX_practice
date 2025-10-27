@@ -2,12 +2,12 @@ __all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.utils.safestring import mark_safe
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
 from catalog.validators import ValidateMustContain
 from core.models import (
+    ImageAbstractModel,
     IsPublishedAbstractModel,
     NameAbstractModel,
     SlugAndNormAbstractModel,
@@ -94,7 +94,7 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         verbose_name_plural = 'товары'
 
 
-class MainImage(models.Model):
+class MainImage(ImageAbstractModel):
     item = models.OneToOneField(
         Item,
         on_delete=models.CASCADE,
@@ -102,12 +102,17 @@ class MainImage(models.Model):
         related_query_name='main_image',
         verbose_name='товар',
     )
+
     image = ImageField(
         upload_to='items/main/',
         verbose_name='главная картинка',
         blank=True,
         null=True,
     )
+
+    class Meta:
+        verbose_name = 'главная картинка'
+        verbose_name_plural = 'главные картинки'
 
     def get_thumbnail_300(self):
         if self.image:
@@ -120,30 +125,8 @@ class MainImage(models.Model):
             return thumb.url
         return None
 
-    def preview(self):
-        if self.image:
-            thumb = get_thumbnail(
-                self.image,
-                '100x100',
-                crop='center',
-                quality=80,
-            )
-            return mark_safe(
-                f"<img src='{thumb.url}' width='100' height='100' />",
-            )
-        return '—'
 
-    preview.short_description = 'Превью'
-
-    class Meta:
-        verbose_name = 'главная картинка'
-        verbose_name_plural = 'главные картинки'
-
-    def __str__(self):
-        return f'Изображение для {self.item.name}'
-
-
-class ItemImages(models.Model):
+class ItemImages(ImageAbstractModel):
     item = models.ForeignKey(
         Item,
         on_delete=models.CASCADE,
@@ -153,24 +136,6 @@ class ItemImages(models.Model):
 
     image = ImageField(upload_to='items/gallery/', verbose_name='изображение')
 
-    def preview(self):
-        if self.image:
-            thumb = get_thumbnail(
-                self.image,
-                '100x100',
-                crop='center',
-                quality=80,
-            )
-            return mark_safe(
-                f"<img src='{thumb.url}' width='100' height='100' />",
-            )
-        return '—'
-
-    preview.short_description = 'Превью'
-
     class Meta:
         verbose_name = 'ещё изображение'
         verbose_name_plural = 'ещё изображения'
-
-    def __str__(self):
-        return f'Изображение для {self.item.name}'

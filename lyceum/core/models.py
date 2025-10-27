@@ -6,6 +6,8 @@ __all__ = [
 
 from django.db import models
 from django.forms import ValidationError
+from django.utils.safestring import mark_safe
+from sorl.thumbnail import get_thumbnail
 
 from catalog.normalize_util import normalize_name
 
@@ -72,8 +74,34 @@ class SlugAndNormAbstractModel(models.Model):
             )
 
     def __str__(self):
-        return self.name
+        item_name = getattr(self.item, 'name', '-')
+        if len(item_name) > 20:
+            item_name = item_name[:22] + '...'
+        return f'Изображение для {item_name}'
 
     def save(self, *args, **kwargs):
         self.normalized_name = normalize_name(self.name)
         super().save(*args, **kwargs)
+
+
+class ImageAbstractModel(models.Model):
+    class Meta:
+        abstract = True
+
+    def __str__(self):
+        return f'Изображение для {self.item.name}'
+
+    def preview(self):
+        if self.image:
+            thumb = get_thumbnail(
+                self.image,
+                '100x100',
+                crop='center',
+                quality=80,
+            )
+            return mark_safe(
+                f"<img src='{thumb.url}' width='100' height='100' />",
+            )
+        return '—'
+
+    preview.short_description = 'Превью'

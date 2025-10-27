@@ -10,6 +10,7 @@ def normalize_name(name):
 
     possible_replaces = {
         'a': 'а',
+        'ъ': 'ь',
         'b': 'в',
         'c': 'с',
         'e': 'е',
@@ -24,8 +25,10 @@ def normalize_name(name):
         'ё': 'е',
         '3': 'з',
         '0': 'о',
+        '1': 'l',
         'l': 'л',
         'u': 'и',
+        'й': 'и',
     }
 
     for item in possible_replaces.items():

@@ -1,15 +1,9 @@
 # БЫЛО УКРАДЕНО +- ОТ СЮДА https://github.com/github/gitignore/blob/main/Python.gitignore
 
-lyceum/about/admin.py
-lyceum/about/models.py
-lyceum/core/admin.py
-lyceum/core/tests.py
-lyceum/core/views.py
-lyceum/homepage/admin.py
-lyceum/homepage/models.py
 .ruff_cache
 staticfiles/
 /static_root/
+settings.json
 *.mo
 
 # Django #
@@ -29,28 +23,12 @@ media
 Thumbs.db
 Desktop.ini
 
-# AWS User-specific
-.idea/**/aws.xml
-
-# Generated files
-.idea/**/contentModel.xml
-
 # Sensitive or high-churn files
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
-.idea/**/dbnavigator.xml
+.idea
 
 # Django migrations (optional, if you don't want to keep them)
 */migrations/*.py
 !*/migrations/__init__.py
-
-# Gradle
-.idea/**/gradle.xml
-.idea/**/libraries
 
 # File-based project format
 *.iws
