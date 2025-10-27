@@ -75,5 +75,10 @@ class SlugAndNormAbstractModel(models.Model):
         return self.name
 
     def save(self, *args, **kwargs):
+
+        if kwargs.get('raw', False):
+            super(models.Model, self).save(*args, **kwargs)
+            return
+
         self.normalized_name = normalize_name(self.name)
         super().save(*args, **kwargs)
