@@ -91,7 +91,7 @@ class ContextTests(TestCase):
             reverse(
                 'catalog:item-detail',
                 args=[self.published_item1.pk],
-            )
+            ),
         )
         item = response.context['item']
         self.assertEqual(item, self.published_item1)

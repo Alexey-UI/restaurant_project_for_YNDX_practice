@@ -18,7 +18,7 @@
     {% endfor %}
     </p>
   </div>
-  <p>{{ item.text|safe|truncatewords:10 }}</p>
+  <p>{{ item.text|striptags|truncatewords:10 }}</p>
   <h3>Дополнительные изображения:</h3>
   <div class="gallery">
     {% for img in item.images.all %}
