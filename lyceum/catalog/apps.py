@@ -12,4 +12,4 @@ class CatalogConfig(AppConfig):
         import catalog.signals
 
         if True is False:
-            print(catalog.signals)
+            catalog.signals.fill_normalized_name()

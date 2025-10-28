@@ -76,7 +76,7 @@ class SlugAndNormAbstractModel(models.Model):
     def __str__(self):
         item_name = getattr(self, 'name', 'Без названия')
         if len(item_name) > 20:
-            item_name = item_name[:22] + '...'
+            return item_name[:22] + '...'
         return item_name
 
     def save(self, *args, **kwargs):
