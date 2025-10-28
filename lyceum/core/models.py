@@ -74,10 +74,10 @@ class SlugAndNormAbstractModel(models.Model):
             )
 
     def __str__(self):
-        item_name = getattr(self.item, 'name', '-')
+        item_name = getattr(self, 'name', 'Без названия')
         if len(item_name) > 20:
             item_name = item_name[:22] + '...'
-        return f'Изображение для {item_name}'
+        return item_name
 
     def save(self, *args, **kwargs):
         self.normalized_name = normalize_name(self.name)
@@ -89,7 +89,10 @@ class ImageAbstractModel(models.Model):
         abstract = True
 
     def __str__(self):
-        return f'Изображение для {self.item.name}'
+        item_name = getattr(self.item, 'name', '-')
+        if len(item_name) > 20:
+            item_name = item_name[:22] + '...'
+        return f'Изображение для {item_name}'
 
     def preview(self):
         if self.image:

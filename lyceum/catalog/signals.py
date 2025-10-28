@@ -3,8 +3,8 @@ __all__ = ['fill_normalized_name']
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 
+from catalog.models import Category, Tag
 from catalog.normalize_util import normalize_name
-from .models import Category, Tag
 
 
 @receiver(pre_save, sender=Category)

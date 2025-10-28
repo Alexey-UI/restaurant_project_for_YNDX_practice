@@ -11,5 +11,5 @@ class CatalogConfig(AppConfig):
     def ready(self):
         import catalog.signals
 
-        if False:
+        if True is False:
             print(catalog.signals)
