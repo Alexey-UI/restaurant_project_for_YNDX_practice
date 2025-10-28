@@ -16,25 +16,17 @@ from catalog.validators import ValidateMustContain
 class CatalogURLTests(TestCase):
     @parameterized.expand(
         [
-            (lambda: reverse('catalog:item-list'), HTTPStatus.OK, None),
-            (
-                lambda: reverse('catalog:item-detail', args=[1]),
-                HTTPStatus.OK,
-                None,
-            ),
-        ],
+            ('catalog:item-list', HTTPStatus.OK),
+            ('catalog:item-detail', HTTPStatus.NOT_FOUND),
+        ]
     )
-    def test_catalog_basic_endpoints(
-        self,
-        url_resolver,
-        expected_status_code,
-        expected_content,
-    ):
-        url = url_resolver()
+    def test_catalog_endpoints_availability(self, url_name, expected_status):
+        if url_name == 'catalog:item-detail':
+            url = reverse(url_name, args=[1])
+        else:
+            url = reverse(url_name)
         response = self.client.get(url)
-        self.assertEqual(response.status_code, expected_status_code)
-        if expected_content is not None:
-            self.assertEqual(response.content.decode(), expected_content)
+        self.assertEqual(response.status_code, expected_status)
 
 
 class NecessaryWordsValidatorTests(TestCase):

@@ -1,7 +1,9 @@
 __all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
 
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Count, Prefetch
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
@@ -12,6 +14,18 @@ from core.models import (
     NameAbstractModel,
     SlugAndNormAbstractModel,
 )
+
+
+class CategoryManager(models.Manager):
+    def published_items(self):
+        return (
+            self.filter(is_published=True)
+            .annotate(
+                published_items_count=Count('item', item__is_published=True)
+            )
+            .filter(published_items_count__gt=0)
+            .order_by('name')
+        )
 
 
 class Category(
@@ -29,6 +43,8 @@ class Category(
         help_text='Тут хотелось бы видеть вес',
     )
 
+    objects = CategoryManager()
+
     class Meta:
         db_table = 'catalog_category'
         verbose_name = 'категория'
@@ -44,6 +60,34 @@ class Tag(
         db_table = 'catalog_tag'
         verbose_name = 'тег'
         verbose_name_plural = 'теги'
+
+
+class ItemManager(models.Manager):
+    def on_main(self):
+        return (
+            self.filter(
+                is_published=True, category__is_published=True, is_on_main=True
+            )
+            .select_related('category', 'main_image')
+            .prefetch_related(
+                Prefetch('tags', queryset=Tag.objects.only('name'))
+            )
+            .only(
+                'id',
+                'name',
+                'price',
+                'text',
+                'category__name',
+                'main_image__image',
+            )
+        )
+
+    def published(self):
+        return (
+            self.filter(is_published=True, category__is_published=True)
+            .select_related('category')
+            .only('name', 'text', 'price', 'category__name')
+        )
 
 
 class Item(IsPublishedAbstractModel, NameAbstractModel):
@@ -87,6 +131,8 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         verbose_name='цена',
         help_text='Введите цену товара',
     )
+
+    objects = ItemManager()
 
     class Meta:
         db_table = 'catalog_item'

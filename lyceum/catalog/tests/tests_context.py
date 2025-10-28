@@ -1,5 +1,6 @@
 __all__ = ['ContextTests']
 
+from django.db.models import QuerySet
 from django.test import TestCase
 from django.urls import reverse
 
@@ -67,7 +68,7 @@ class ContextTests(TestCase):
         response = self.client.get(reverse('homepage:main'))
         self.assertIn('items', response.context)
         items = response.context['items']
-        self.assertIsInstance(items, models.Item._default_manager.__class__)
+        self.assertIsInstance(items, QuerySet)
         self.assertEqual(len(items), 2)
         self.assertIn(self.published_item1, items)
         self.assertIn(self.published_item2, items)
@@ -75,15 +76,16 @@ class ContextTests(TestCase):
 
     # только опубликованные
     def test_item_list_context(self):
-
         response = self.client.get(reverse('catalog:item-list'))
-        self.assertIn('items', response.context)
-        items = response.context['items']
-        self.assertEqual(len(items), 2)
-        self.assertIsInstance(items, models.Item._default_manager.__class__)
-        self.assertIn(self.published_item1, items)
-        self.assertIn(self.published_item2, items)
-        self.assertNotIn(self.unpublished_item, items)
+        self.assertIn('categories', response.context)
+        categories = response.context['categories']
+        self.assertIsInstance(categories, QuerySet)
+        self.assertEqual(categories.model, models.Category)
+        self.assertEqual(categories.count(), 1)
+        category = categories.first()
+        self.assertTrue(hasattr(category, 'published_items'))
+        published_items = category.published_items
+        self.assertEqual(len(published_items), 2)
 
     # получаем правильные детали о товаре
     def test_item_detail_context(self):
