@@ -62,12 +62,6 @@ class ModelManagersTests(TestCase):
             is_published=True,
         )
 
-    def test_category_manager_with_published_items(self):
-        categories = Category.objects.published_items()
-
-        self.assertEqual(categories.count(), 1)
-        self.assertEqual(categories[0].name, 'Категория 1')
-
     def test_item_manager_published_selects_needed_fields(self):
         items = Item.objects.published()
         published_items_count = items.count()
@@ -78,17 +72,41 @@ class ModelManagersTests(TestCase):
         self.assertNotIn(self.item_unpublished.name, item_names)
         self.assertNotIn(self.item_in_unpublished_category.name, item_names)
 
-    def test_published_items_exclude_unpublished(self):
+    def test_item_manager_published_only_selected_fields(self):
+        items = Item.objects.published()
+        item = items.first()
+        self.assertEqual(item.name, 'Товар 1')
+        self.assertEqual(item.text, 'Превосходно')
+        self.assertEqual(item.price, 100)
+        self.assertEqual(item.category.name, 'Категория 1')
+        # проверяем не борщит ли изначально с запросами
+        with self.assertNumQueries(1):
+            _ = item.is_published
+        with self.assertNumQueries(1):
+            _ = item.is_on_main
+
+    def test_item_manager_on_main_only_selected_fields(self):
+        self.item1.is_on_main = True
+        self.item1.save()
+
+        items = Item.objects.on_main()
+        item = items.first()
+
+        self.assertEqual(item.name, 'Товар 1')
+        self.assertEqual(item.price, 100)
+        self.assertEqual(item.text, 'Превосходно')
+        self.assertEqual(item.category.name, 'Категория 1')
+
+        self.assertEqual(item.tags.count(), 1)
+        self.assertEqual(item.tags.first().name, 'Тег 1')
+
+        with self.assertNumQueries(1):
+            _ = item.images.count()
+
+    def test_is_published_field_not_loaded_in_queries(self):
         items = Item.objects.published()
 
-        self.assertEqual(items.count(), 2)
-        self.assertNotIn(self.item_unpublished, items)
-        self.assertNotIn(self.item_in_unpublished_category, items)
+        item = items.first()
 
-    def test_category_without_published_items_not_shown(self):
-        categories = Category.objects.published_items()
-
-        category_names = [cat.name for cat in categories]
-        self.assertIn('Категория 1', category_names)
-        self.assertNotIn('Категория 2', category_names)
-        self.assertNotIn('Неопубликованная категория', category_names)
+        with self.assertNumQueries(1):
+            _ = item.is_published

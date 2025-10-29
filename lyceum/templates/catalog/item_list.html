@@ -7,29 +7,31 @@
 <section class="catalog">
   <h1>{% trans "Каталог блюд" %}</h1>
 
-  {% for category in items %}
-    <div class="category-section">
-      <h2>{{ category.name }}</h2>
-      
-      <div class="catalog-grid">
-        {% for item in category.published_items %}
-          <div class="item-card">
-            <a href="{% url "catalog:item-detail" item.id %}">
-              <h3>{{ item.name }}</h3>
-              <p>{{ item.text|striptags|truncatewords:10 }}</p>
-              <p><strong>Теги:</strong>
-                {% for tag in item.tags.all %}
-                  {{ tag.name }}{% if not forloop.last %}, {% endif %}
-                {% endfor %}
-              </p>
-              <p class="price">{{ item.price }} ₽</p>
-            </a>
+  {% for category in categories %}
+    {% with published_items=category.items.all %}
+      {% if published_items %}
+        <div class="category-section">
+          <h2>{{ category.name }}</h2>
+          
+          <div class="catalog-grid">
+            {% for item in published_items %}
+              <div class="item-card">
+                <a href="{% url "catalog:item-detail" item.id %}">
+                  <h3>{{ item.name }}</h3>
+                  <p>{{ item.text|striptags|truncatewords_html:10 }}</p>
+                  <p><strong>Теги:</strong>
+                    {% for tag in item.tags.all %}
+                      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                  </p>
+                  <p class="price">{{ item.price }} ₽</p>
+                </a>
+              </div>
+            {% endfor %}
           </div>
-        {% empty %}
-          <p>В этой категории пока нет товаров</p>
-        {% endfor %}
-      </div>
-    </div>
+        </div>
+      {% endif %}
+    {% endwith %}
   {% empty %}
     <p>Категорий с товарами пока нет</p>
   {% endfor %}

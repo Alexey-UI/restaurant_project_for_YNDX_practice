@@ -3,7 +3,7 @@ __all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.db.models import Count, Prefetch
+from django.db.models import Prefetch
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
@@ -14,18 +14,6 @@ from core.models import (
     NameAbstractModel,
     SlugAndNormAbstractModel,
 )
-
-
-class CategoryManager(models.Manager):
-    def published_items(self):
-        return (
-            self.filter(is_published=True)
-            .annotate(
-                published_items_count=Count('item', item__is_published=True),
-            )
-            .filter(published_items_count__gt=0)
-            .order_by('name')
-        )
 
 
 class Category(
@@ -42,8 +30,6 @@ class Category(
         verbose_name='вес',
         help_text='Тут хотелось бы видеть вес',
     )
-
-    objects = CategoryManager()
 
     class Meta:
         db_table = 'catalog_category'
@@ -75,7 +61,7 @@ class ItemManager(models.Manager):
                 Prefetch(
                     'tags',
                     queryset=Tag.objects.only('name'),
-                )
+                ),
             )
             .only(
                 'id',
