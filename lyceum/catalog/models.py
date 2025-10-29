@@ -77,6 +77,12 @@ class ItemManager(models.Manager):
         return (
             self.filter(is_published=True, category__is_published=True)
             .select_related('category')
+            .prefetch_related(
+                Prefetch(
+                    'tags',
+                    queryset=Tag.objects.only('name'),
+                )
+            )
             .only('name', 'text', 'price', 'category__name')
         )
 

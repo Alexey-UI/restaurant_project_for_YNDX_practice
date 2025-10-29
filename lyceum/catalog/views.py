@@ -1,30 +1,19 @@
-__all__ = ['ItemListView', 'item_detail']
-
+__all__ = ['item_list', 'item_detail']
 
 from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404, render
-from django.views.generic import ListView
 
-from catalog.models import Category, Item, ItemImages, Tag
+from catalog.models import Item, ItemImages
 
 
-class ItemListView(ListView):
-    template_name = 'catalog/item_list.html'
-    context_object_name = 'categories'
+def item_list(request):
+    items = Item.objects.published().order_by('category__name', 'name')
 
-    def get_queryset(self):
-        categories = (
-            Category.objects.filter(is_published=True)
-            .prefetch_related(
-                Prefetch(
-                    'items',
-                    queryset=Item.objects.published().prefetch_related('tags'),
-                )
-            )
-            .only('name')
-        )
-
-        return categories
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items},
+    )
 
 
 def item_detail(request, item_id):
@@ -32,10 +21,6 @@ def item_detail(request, item_id):
         Item.objects.published()
         .select_related('main_image')
         .prefetch_related(
-            Prefetch(
-                'tags',
-                queryset=Tag.objects.filter(is_published=True).only('name'),
-            ),
             Prefetch('images', queryset=ItemImages.objects.only('image')),
         )
         .only(

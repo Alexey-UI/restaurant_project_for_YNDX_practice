@@ -92,16 +92,19 @@ class ModelManagersTests(TestCase):
         items = Item.objects.on_main()
         item = items.first()
 
+        self.assertTrue(hasattr(item, '_prefetched_objects_cache'))
+        self.assertIn('tags', item._prefetched_objects_cache)
+
         self.assertEqual(item.name, 'Товар 1')
         self.assertEqual(item.price, 100)
         self.assertEqual(item.text, 'Превосходно')
         self.assertEqual(item.category.name, 'Категория 1')
 
-        self.assertEqual(item.tags.count(), 1)
-        self.assertEqual(item.tags.first().name, 'Тег 1')
+        with self.assertNumQueries(0):
+            prefetched_tags = item._prefetched_objects_cache['tags']
+            self.assertEqual(len(prefetched_tags), 1)
 
-        with self.assertNumQueries(1):
-            _ = item.images.count()
+            self.assertEqual(prefetched_tags[0].name, 'Тег 1')
 
     def test_is_published_field_not_loaded_in_queries(self):
         items = Item.objects.published()
@@ -110,3 +113,30 @@ class ModelManagersTests(TestCase):
 
         with self.assertNumQueries(1):
             _ = item.is_published
+
+    def test_on_main_prefetched_objects_cache(self):
+        self.item1.is_on_main = True
+        self.item1.save()
+
+        items = Item.objects.on_main()
+        item = items.first()
+
+        self.assertTrue(hasattr(item, '_prefetched_objects_cache'))
+        self.assertIn('tags', item._prefetched_objects_cache)
+
+        with self.assertNumQueries(0):
+            tags = list(item.tags.all())
+            self.assertEqual(len(tags), 1)
+            self.assertEqual(tags[0].name, 'Тег 1')
+
+    def test_published_has_tags_prefetch_cache(self):
+        items = Item.objects.published()
+        item = items.first()
+
+        self.assertTrue(hasattr(item, '_prefetched_objects_cache'))
+        self.assertIn('tags', item._prefetched_objects_cache)
+
+        with self.assertNumQueries(0):
+            tags = list(item.tags.all())
+            self.assertEqual(len(tags), 1)
+            self.assertEqual(tags[0].name, 'Тег 1')

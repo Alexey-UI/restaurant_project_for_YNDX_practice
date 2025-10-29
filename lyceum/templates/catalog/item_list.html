@@ -7,33 +7,35 @@
 <section class="catalog">
   <h1>{% trans "Каталог блюд" %}</h1>
 
-  {% for category in categories %}
-    {% with published_items=category.items.all %}
-      {% if published_items %}
+  {% if items %}
+    {% for item in items %}
+      {% ifchanged item.category.name %}
+        {% if not forloop.first %}</div></div>{% endif %}
         <div class="category-section">
-          <h2>{{ category.name }}</h2>
-          
+          <h2>{{ item.category.name }}</h2>
           <div class="catalog-grid">
-            {% for item in published_items %}
-              <div class="item-card">
-                <a href="{% url "catalog:item-detail" item.id %}">
-                  <h3>{{ item.name }}</h3>
-                  <p>{{ item.text|striptags|truncatewords_html:10 }}</p>
-                  <p><strong>Теги:</strong>
+      {% endifchanged %}
+      
+            <div class="item-card">
+              <a href="{% url 'catalog:item-detail' item.id %}">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.text|striptags|truncatewords:15 }}</p>
+                {% if item.tags.all %}
+                  <p class="item-tags">
+                    <strong>{% trans "Теги:" %}</strong>
                     {% for tag in item.tags.all %}
-                      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                      <span class="tag">{{ tag.name }}</span>{% if not forloop.last %}, {% endif %}
                     {% endfor %}
                   </p>
-                  <p class="price">{{ item.price }} ₽</p>
-                </a>
-              </div>
-            {% endfor %}
-          </div>
-        </div>
-      {% endif %}
-    {% endwith %}
-  {% empty %}
-    <p>Категорий с товарами пока нет</p>
-  {% endfor %}
+                {% endif %}
+                <p class="price">{{ item.price }} ₽</p>
+              </a>
+            </div>
+      
+      {% if forloop.last %}</div></div>{% endif %}
+    {% endfor %}
+  {% else %}
+    <p>{% trans "Товаров пока нет" %}</p>
+  {% endif %}
 </section>
 {% endblock %}

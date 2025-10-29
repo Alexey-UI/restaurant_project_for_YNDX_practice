@@ -77,11 +77,11 @@ class ContextTests(TestCase):
     # только опубликованные
     def test_item_list_context(self):
         response = self.client.get(reverse('catalog:item-list'))
-        self.assertIn('categories', response.context)
-        categories = response.context['categories']
-        self.assertIsInstance(categories, QuerySet)
-        self.assertEqual(categories.model, models.Category)
-        self.assertEqual(categories.count(), 1)
+        self.assertIn('items', response.context)
+        items = response.context['items']
+        self.assertIsInstance(items, QuerySet)
+        self.assertEqual(items.model, models.Item)
+        self.assertEqual(items.count(), 2)
 
     # получаем правильные детали о товаре
     def test_item_detail_context(self):
