@@ -15,17 +15,19 @@ def item_list(request):
                     Prefetch(
                         'tags',
                         queryset=Tag.objects.filter(is_published=True).only(
-                            'name'
+                            'name',
                         ),
-                    )
+                    ),
                 ),
                 to_attr='published_items',
-            )
+            ),
         )
     )
 
     return render(
-        request, 'catalog/catalog.html', {'categories': categories_with_items}
+        request,
+        'catalog/item-list.html',
+        {'items': categories_with_items},
     )
 
 

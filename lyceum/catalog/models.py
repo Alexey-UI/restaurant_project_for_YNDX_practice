@@ -21,7 +21,7 @@ class CategoryManager(models.Manager):
         return (
             self.filter(is_published=True)
             .annotate(
-                published_items_count=Count('item', item__is_published=True)
+                published_items_count=Count('item', item__is_published=True),
             )
             .filter(published_items_count__gt=0)
             .order_by('name')
@@ -66,11 +66,16 @@ class ItemManager(models.Manager):
     def on_main(self):
         return (
             self.filter(
-                is_published=True, category__is_published=True, is_on_main=True
+                is_published=True,
+                category__is_published=True,
+                is_on_main=True,
             )
             .select_related('category', 'main_image')
             .prefetch_related(
-                Prefetch('tags', queryset=Tag.objects.only('name'))
+                Prefetch(
+                    'tags',
+                    queryset=Tag.objects.only('name'),
+                )
             )
             .only(
                 'id',

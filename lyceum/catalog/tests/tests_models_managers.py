@@ -1,3 +1,5 @@
+__all__ = ['ModelManagersTests']
+
 from django.test import TestCase
 
 from catalog.models import Category, Item, Tag
@@ -22,7 +24,9 @@ class ModelManagersTests(TestCase):
         )
 
         self.tag1 = Tag.objects.create(
-            name='Тег 1', slug='tag1', is_published=True
+            name='Тег 1',
+            slug='tag1',
+            is_published=True,
         )
 
         self.item1 = Item.objects.create(
