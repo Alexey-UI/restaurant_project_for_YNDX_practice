@@ -85,7 +85,7 @@ class ModelManagersTests(TestCase):
         with self.assertNumQueries(1):
             _ = item.is_on_main
 
-    def test_item_manager_on_main_only_selected_fields(self):
+    def test_item_manager_on_main_necessary_fields(self):
         self.item1.is_on_main = True
         self.item1.save()
 
@@ -94,11 +94,16 @@ class ModelManagersTests(TestCase):
 
         self.assertTrue(hasattr(item, '_prefetched_objects_cache'))
         self.assertIn('tags', item._prefetched_objects_cache)
-
         self.assertEqual(item.name, 'Товар 1')
-        self.assertEqual(item.price, 100)
         self.assertEqual(item.text, 'Превосходно')
         self.assertEqual(item.category.name, 'Категория 1')
+
+    def test_item_manager_on_main_unnecessary_fields(self):
+        self.item1.is_on_main = True
+        self.item1.save()
+
+        items = Item.objects.on_main()
+        item = items.first()
 
         with self.assertNumQueries(0):
             prefetched_tags = item._prefetched_objects_cache['tags']

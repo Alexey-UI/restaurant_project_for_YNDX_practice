@@ -80,8 +80,10 @@ class ItemManager(models.Manager):
             .prefetch_related(
                 Prefetch(
                     'tags',
-                    queryset=Tag.objects.only('name'),
-                )
+                    queryset=Tag.objects.get_queryset()
+                    .filter(is_published=True)
+                    .only('name'),
+                ),
             )
             .only('name', 'text', 'price', 'category__name')
         )
