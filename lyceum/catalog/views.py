@@ -26,7 +26,7 @@ def item_list(request):
 
     return render(
         request,
-        'catalog/item-list.html',
+        'catalog/item_list.html',
         {'items': categories_with_items},
     )
 
