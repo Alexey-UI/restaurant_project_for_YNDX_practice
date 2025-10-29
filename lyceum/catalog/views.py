@@ -21,10 +21,7 @@ def item_detail(request, item_id):
         Item.objects.published()
         .select_related('main_image')
         .prefetch_related(
-            Prefetch(
-                'images',
-                queryset=ItemImages.objects.get_queryset().only('image'),
-            ),
+            Prefetch('images', queryset=ItemImages.objects.only('image')),
         )
         .only(
             'name',

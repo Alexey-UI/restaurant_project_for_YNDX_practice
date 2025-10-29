@@ -50,8 +50,9 @@ class Tag(
 
 class ItemManager(models.Manager):
     def on_main(self):
+        queryset = self.get_queryset()
         return (
-            self.filter(
+            queryset.filter(
                 is_published=True,
                 category__is_published=True,
                 is_on_main=True,
@@ -60,31 +61,28 @@ class ItemManager(models.Manager):
             .prefetch_related(
                 Prefetch(
                     'tags',
-                    queryset=Tag.objects.get_queryset()
-                    .filter(is_published=True)
-                    .only('name'),
+                    queryset=Tag.objects.filter(is_published=True).only('name'),
                 ),
             )
             .only(
                 'id',
                 'name',
-                'price',
                 'text',
+                'price',
                 'category__name',
                 'main_image__image',
             )
         )
 
     def published(self):
+        queryset = self.get_queryset()
         return (
-            self.filter(is_published=True, category__is_published=True)
+            queryset.filter(is_published=True, category__is_published=True)
             .select_related('category')
             .prefetch_related(
                 Prefetch(
                     'tags',
-                    queryset=Tag.objects.get_queryset()
-                    .filter(is_published=True)
-                    .only('name'),
+                    queryset=Tag.objects.filter(is_published=True).only('name'),
                 ),
             )
             .only('name', 'text', 'price', 'category__name')
