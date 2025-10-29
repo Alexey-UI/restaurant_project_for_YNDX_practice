@@ -62,7 +62,7 @@ class ItemManager(models.Manager):
                 Prefetch(
                     'tags',
                     queryset=Tag.objects.filter(is_published=True).only(
-                        'name'
+                        'name',
                     ),
                 ),
             )
@@ -85,7 +85,7 @@ class ItemManager(models.Manager):
                 Prefetch(
                     'tags',
                     queryset=Tag.objects.filter(is_published=True).only(
-                        'name'
+                        'name',
                     ),
                 ),
             )
