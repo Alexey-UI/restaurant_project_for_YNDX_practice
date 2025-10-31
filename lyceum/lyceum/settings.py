@@ -27,7 +27,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sorl.thumbnail',
-    'django_cleanup.apps.CleanupConfig',
     # Custom apps
     'about.apps.AboutConfig',
     'catalog.apps.CatalogConfig',
@@ -36,6 +35,7 @@ INSTALLED_APPS = [
     'download.apps.DownloadConfig',
     # допы
     'django_ckeditor_5',
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 MIDDLEWARE = [
