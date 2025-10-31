@@ -17,7 +17,8 @@ def new_items_view(request):
     items = list(items)
     shuffle(items)
     items = items[:5]
-    return render(request, 'catalog/item_list.html', {'items': items})
+    context = {'items': items, 'page_title': 'Новинки'}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def friday_items_view(request):
@@ -26,12 +27,16 @@ def friday_items_view(request):
         .filter(updated_time__week_day=6)
         .order_by('-updated_time')[:5]
     )
-    return render(request, 'catalog/item_list.html', {'items': items})
+    context = {'items': items, 'page_title': 'Пятница'}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def unverified_items_view(request):
-    items = Item.objects.published().filter(created_time=F('updated_time'))
-    return render(request, 'catalog/item_list.html', {'items': items})
+    items = Item.objects.published().filter(
+        updated_time__lt=F('created_time') + timedelta(seconds=10),
+    )
+    context = {'items': items, 'page_title': 'Непроверенное'}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def item_list(request):

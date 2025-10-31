@@ -5,7 +5,7 @@
 
 {% block content %}
 <section class="catalog">
-  <h1>{% trans "Каталог блюд" %}</h1>
+  <h1>{{ page_title|default:"Каталог блюд" }}</h1>
 
   {% if items %}
     {% for item in items %}
