@@ -1,3 +1,5 @@
+__all__ = ['DownloadConfig']
+
 from django.apps import AppConfig
 
 

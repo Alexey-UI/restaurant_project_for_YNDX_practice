@@ -13,7 +13,7 @@ from catalog.models import Item, ItemImages
 
 def new_items_view(request):
     week_ago = timezone.now() - timedelta(hours=24 * 7)
-    items = Item.objects.published().filter(creation_time__gte=week_ago)
+    items = Item.objects.published().filter(created_time__gte=week_ago)
     items = list(items)
     shuffle(items)
     items = items[:5]
@@ -23,14 +23,14 @@ def new_items_view(request):
 def friday_items_view(request):
     items = (
         Item.objects.published()
-        .filter(update_time__week_day=6)
-        .order_by('-update_time')[:5]
+        .filter(updated_time__week_day=6)
+        .order_by('-updated_time')[:5]
     )
     return render(request, 'catalog/item_list.html', {'items': items})
 
 
 def unverified_items_view(request):
-    items = Item.objects.published().filter(created_at=F('updated_at'))
+    items = Item.objects.published().filter(created_time=F('updated_time'))
     return render(request, 'catalog/item_list.html', {'items': items})
 
 

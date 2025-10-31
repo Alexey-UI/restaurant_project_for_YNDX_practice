@@ -94,6 +94,8 @@
     "category": 5,
     "is_on_main": true,
     "price": "300.00",
+    "created_time": "2025-10-31T09:16:30.112Z",
+    "updated_time": "2025-10-31T09:16:30.122Z",
     "tags": [
       8
     ]
@@ -109,6 +111,8 @@
     "category": 4,
     "is_on_main": true,
     "price": "400.00",
+    "created_time": "2025-10-31T09:16:30.112Z",
+    "updated_time": "2025-10-31T09:16:30.122Z",
     "tags": [
       6,
       8
@@ -125,6 +129,8 @@
     "category": 3,
     "is_on_main": true,
     "price": "450.00",
+    "created_time": "2025-10-31T09:16:30.112Z",
+    "updated_time": "2025-10-31T09:16:30.122Z",
     "tags": [
       6
     ]
@@ -152,6 +158,30 @@
   "fields": {
     "item": 9,
     "image": "items/main/kharcho.jpg"
+  }
+},
+{
+  "model": "catalog.itemimages",
+  "pk": 2,
+  "fields": {
+    "item": 9,
+    "image": "items/gallery/kharcho.jpg"
+  }
+},
+{
+  "model": "catalog.itemimages",
+  "pk": 3,
+  "fields": {
+    "item": 9,
+    "image": "items/gallery/kharcho_IBFMizK.jpg"
+  }
+},
+{
+  "model": "catalog.itemimages",
+  "pk": 4,
+  "fields": {
+    "item": 9,
+    "image": "items/gallery/kharcho_BDe2e6q.jpg"
   }
 }
 ]

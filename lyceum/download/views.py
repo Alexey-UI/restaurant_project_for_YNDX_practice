@@ -1,6 +1,7 @@
 __all__ = ['download_image']
 
 import os
+from pathlib import Path
 from urllib.parse import unquote
 
 from django.conf import settings
@@ -9,10 +10,9 @@ from django.http import FileResponse, Http404
 
 def download_image(request, path):
     file_path = unquote(path)
-    media_root = getattr(settings, 'MEDIA_ROOT', '')
-    full_path = os.path.join(media_root, file_path)
+    full_path = Path(settings.MEDIA_ROOT) / file_path
 
-    if not os.path.exists(full_path) or not os.path.isfile(full_path):
+    if file_path.exists() and file_path.is_file():
         raise Http404('файла нема')
 
     response = FileResponse(
