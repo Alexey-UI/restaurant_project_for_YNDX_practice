@@ -19,7 +19,7 @@ def download_image(request, path):
         open(full_path, 'rb'),
         content_type='image/jpg',
         as_attachment=True,
-        filename=os.path.basename(file_path)
+        filename=os.path.basename(file_path),
     )
 
     return response

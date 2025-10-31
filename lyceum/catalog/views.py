@@ -13,10 +13,7 @@ from catalog.models import Item, ItemImages
 
 def new_items_view(request):
     week_ago = timezone.now() - timedelta(hours=24 * 7)
-    items = (
-        Item.objects.published()
-        .filter(creation_time__gte=week_ago)
-    )
+    items = Item.objects.published().filter(creation_time__gte=week_ago)
     items = list(items)
     shuffle(items)
     items = items[:5]
