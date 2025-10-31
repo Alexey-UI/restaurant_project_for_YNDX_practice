@@ -4,6 +4,7 @@ __all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Prefetch
+from django.db.models.functions import Now
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
@@ -137,10 +138,13 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
 
     created_time = models.DateTimeField(
         auto_now_add=True,
+        db_default=Now(),
         verbose_name='дата создания',
     )
+
     updated_time = models.DateTimeField(
         auto_now=True,
+        db_default=Now(),
         verbose_name='дата изменения',
     )
 

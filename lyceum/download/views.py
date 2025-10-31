@@ -15,11 +15,9 @@ def download_image(request, path):
     if file_path.exists() and file_path.is_file():
         raise Http404('файла нема')
 
-    response = FileResponse(
+    return FileResponse(
         open(full_path, 'rb'),
         content_type='image/jpg',
         as_attachment=True,
         filename=os.path.basename(file_path),
     )
-
-    return response

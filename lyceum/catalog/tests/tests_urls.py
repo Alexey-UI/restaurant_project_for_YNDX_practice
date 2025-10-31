@@ -22,7 +22,7 @@ class CatalogURLTests(TestCase):
             ('catalog:friday-items', HTTPStatus.OK),
             ('catalog:unverified-items', HTTPStatus.OK),
             ('catalog:item-detail', HTTPStatus.NOT_FOUND),
-        ]
+        ],
     )
     def test_catalog_endpoints_availability(self, url_name, expected_status):
         if url_name == 'catalog:item-detail':
