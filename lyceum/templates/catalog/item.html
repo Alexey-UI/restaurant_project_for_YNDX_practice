@@ -4,10 +4,25 @@
 {% block title %}{{ item.name }}{% endblock %}
 
 {% block content %}
+{% comment %} <!-- для себя -->
+<div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; color: black">
+    <strong>отладочка:</strong><br>
+    item.main_image: {{ item.main_image }}<br>
+    item.main_image.image: {{ item.main_image.image }}<br>
+    item.main_image.image.name: <strong>"{{ item.main_image.image.name }}"</strong><br>
+    item.main_image.image.url: {{ item.main_image.image.url }}<br>
+    Полная ссылка: <strong>"{% url 'download:download_image' item.main_image.image.name %}"</strong>
+</div>
+<!-- конец отсебятины --> {% endcomment %}
 <div class="item-detail">
   <div class="item-detail_info">
-    {% if item.main_image.get_thumbnail_300 %}
+    {% if item.main_image %}
       <img src="{{ item.main_image.get_thumbnail_300 }}" alt="{{ item.name }}">
+      <a href="{% url 'download:download_image' item.main_image.image.name %}" 
+        class="btn btn-download" 
+        download>
+          📥 Скачать основное изображение
+      </a>
     {% else %}
       <img src="" alt="Нет изображения">
     {% endif %}
@@ -20,9 +35,16 @@
   </div>
   <p>{{ item.text|striptags }}</p>
   <h3>Дополнительные изображения:</h3>
-  <div class="gallery">
+  <div class="images-gallery">
     {% for img in item.images.all %}
-      <img src="{{ img.image.url }}" alt="{{ item.name }}">
+      <div class="image-item">
+        <img id="gallery-image" src="{{ img.image.url }}" alt="{{ item.name }}">
+        <a href="{% url 'download:download_image' img.image.name %}" 
+          class="btn btn-download" 
+          download>
+            📥
+        </a>
+      </div>
     {% empty %}
       <p>Нет дополнительных изображений</p>
     {% endfor %}

@@ -77,3 +77,26 @@
 .item-detail p {
     color: #333;
 }
+
+.images-gallery {
+    max-width: 400px;
+    display: flex;
+    flex-direction: row;
+}
+
+.item-image {
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+    overflow: hidden;
+}
+
+#gallery-image {
+    width: 80%;
+    height: 80%;
+    margin-right: 20px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform 0.4s ease;
+}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-24 18:46+0300\n"
+"POT-Creation-Date: 2025-10-31 13:45+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,34 +17,61 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-#: .\lyceum\settings.py:131
+
+#: .\lyceum\settings.py:116
 msgid "English"
 msgstr "English"
 
-#: .\lyceum\settings.py:132
+#: .\lyceum\settings.py:117
 msgid "Russian"
 msgstr "Russian"
 
-#: .\templates\catalog\catalog.html:4 .\templates\catalog\catalog.html:8
+#: .\templates\catalog\item_list.html:4 .\templates\catalog\item_list.html:8
 msgid "Каталог блюд"
 msgstr "Catalog of dishes"
 
+#: .\templates\catalog\item_list.html:25
+msgid "Теги:"
+msgstr "Tags:"
+
+#: .\templates\catalog\item_list.html:38
+msgid "Товаров пока нет"
+msgstr "No products yet"
+
 #: .\templates\includes\footer.html:5
-msgid "Ресторан грузинской кухни. Права вообще не защищены."
+#, fuzzy
+#| msgid "Ресторан грузинской кухни. Права вообще не защищены."
+msgid ". Ресторан грузинской кухни. Права вообще не защищены."
 msgstr "Georgian cuisine restaurant. No rights are protected at all."
 
-#: .\templates\includes\header.html:18 .\templates\includes\header.html:20
+#: .\templates\includes\header.html:29 .\templates\includes\header.html:31
 msgid "Главная"
 msgstr "Home"
 
-#: .\templates\includes\header.html:26 .\templates\includes\header.html:28
+#: .\templates\includes\header.html:37 .\templates\includes\header.html:39
 msgid "О нас"
 msgstr "About"
 
-#: .\templates\includes\header.html:34 .\templates\includes\header.html:36
+#: .\templates\includes\header.html:45 .\templates\includes\header.html:47
 msgid "Каталог"
 msgstr "Catalog"
 
-#: .\templates\includes\header.html:69
+#: .\templates\includes\header.html:53 .\templates\includes\header.html:55
+msgid "Новинки"
+msgstr "New arrivals"
+
+#: .\templates\includes\header.html:61 .\templates\includes\header.html:63
+msgid "Пятница"
+msgstr "Friday"
+
+#: .\templates\includes\header.html:69 .\templates\includes\header.html:71
+msgid "Непроверенное"
+msgstr "Unverified"
+
+#: .\templates\includes\header.html:77 .\templates\includes\header.html:79
+msgid "Админка"
+msgstr "Admin panel"
+
+#: .\templates\includes\header.html:112
 msgid "Связаться с нами"
 msgstr "Contact us"

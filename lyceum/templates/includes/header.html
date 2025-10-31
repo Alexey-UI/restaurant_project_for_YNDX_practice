@@ -17,6 +17,11 @@
         {% url "homepage:main" as home_url %}
         {% url "about:description" as about_url %}
         {% url "catalog:item-list" as catalog_url %}
+        {% url "catalog:new-items" as new_items_url %}
+        {% url "catalog:friday-items" as friday_items_url %}
+        {% url "catalog:unverified-item" as unverified_item_url %}
+        {% url "admin:index" as admin_url %}
+        {% url "admin:login" as admin_login_url %}
 
         {% with current_view=request.resolver_match.view_name %}
           <li>
@@ -42,6 +47,38 @@
               <a href="{{ catalog_url }}">{% trans "Каталог" %}</a>
             {% endif %}
           </li>
+
+          <li>
+            {% if current_view == "catalog:new-items" %}
+              <a class="active" aria-current="page">{% trans "Новинки" %}</a>
+            {% else %}
+              <a href="{{ new_items_url }}">{% trans "Новинки" %}</a>
+            {% endif %}
+          </li>
+
+          <li>
+            {% if current_view == "catalog:friday-items" %}
+              <a class="active" aria-current="page">{% trans "Пятница" %}</a>
+            {% else %}
+              <a href="{{ friday_items_url }}">{% trans "Пятница" %}</a>
+            {% endif %}
+          </li>
+
+          <li>
+            {% if current_view == "catalog:unverified-item" %}
+              <a class="active" aria-current="page">{% trans "Непроверенное" %}</a>
+            {% else %}
+              <a href="{{ unverified_item_url }}">{% trans "Непроверенное" %}</a>
+            {% endif %}
+          </li>
+
+          <li>
+            {% if request.user.is_authenticated and request.user.is_staff %}
+              <a href="{{ admin_url }}">{% trans "Админка" %}</a>
+            {% else %}
+              <a href="{{ admin_login_url }}">{% trans "Админка" %}</a>
+            {% endif %}
+          </li>
         {% endwith %}
       </ul>
     </nav>
@@ -53,8 +90,8 @@
         <button
           type="submit"
           name="language"
-          value="en"
-          {% if LANGUAGE_CODE != 'ru' %}disabled{% else %}class="active"{% endif %}
+          value="ru"
+          {% if LANGUAGE_CODE == 'ru' %}disabled{% else %}class="active"{% endif %}
         >
           RU
         </button>
@@ -62,8 +99,8 @@
         <button
           type="submit"
           name="language"
-          value="ru"
-          {% if LANGUAGE_CODE != 'en' %}disabled{% else %}class="active"{% endif %}
+          value="en"
+          {% if LANGUAGE_CODE == 'en' %}disabled{% else %}class="active"{% endif %}
         >
           EN
         </button>

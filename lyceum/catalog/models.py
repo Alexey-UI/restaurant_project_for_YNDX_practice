@@ -135,6 +135,15 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         help_text='Введите цену товара',
     )
 
+    creation_time = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='дата создания',
+    )
+    update_time = models.DateTimeField(
+        auto_now=True,
+        verbose_name='дата изменения',
+    )
+
     objects = ItemManager()
 
     class Meta:

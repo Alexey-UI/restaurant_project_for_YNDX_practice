@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'catalog.apps.CatalogConfig',
     'core.apps.CoreConfig',
     'homepage.apps.HomepageConfig',
+    'download.apps.DownloadConfig',
     # допы
     'django_ckeditor_5',
 ]
