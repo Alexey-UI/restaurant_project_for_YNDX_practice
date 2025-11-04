@@ -1,6 +1,7 @@
 __all__ = ['feedback']
 
 from django.conf import settings
+from django.contrib import messages
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
@@ -9,6 +10,7 @@ from feedback.forms import FeedbackForm
 
 def feedback(request):
     form = FeedbackForm(request.POST or None)
+    sent = False
 
     if request.method == 'POST' and form.is_valid():
         feedback_obj = form.save()
@@ -24,6 +26,14 @@ def feedback(request):
             fail_silently=False,
         )
 
-        return redirect(f'{request.path}?sent={True}')
+        messages.success(request, 'Форма успешно отправлена.')
+        return redirect('feedback:feedback')
 
-    return render(request, 'feedback/feedback.html', {'form': form})
+    if request.session.get('sent'):
+        sent = True
+        del request.session['sent']
+
+    return render(request, 'feedback/feedback.html', {
+        'form': form,
+        'sent': sent,
+    })

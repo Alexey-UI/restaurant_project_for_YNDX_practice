@@ -8,6 +8,7 @@ from feedback.models import Feedback
 class FeedbackForm(forms.ModelForm):
     class Meta:
         model = Feedback
+        exclude = ['created_on']
         fields = ['name', 'mail', 'text']
         labels = {
             'name': 'Ваше имя',

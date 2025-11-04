@@ -7,10 +7,10 @@
   <section class="feedback-container">
     <h1 class="title">{% trans "Обратная связь" %}</h1>
 
-    {% if request.GET.sent == 'True' %}
-      <div class="notice success">
-        {% trans "Форма успешно отправлена." %}
-      </div>
+    {% if messages %}
+      {% for m in messages %}
+        <div class="notice {{ m.tags }}">{{ m }}</div>
+      {% endfor %}
     {% endif %}
 
     {% if form.non_field_errors %}

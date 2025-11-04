@@ -15,14 +15,38 @@ class FeedbackTests(TestCase):
         form = FeedbackForm()
         self.assertEqual(form.fields['text'].label, 'Что не так, брат?')
         self.assertEqual(
-            form.fields['text'].help_text, 'Введите текст обращения',
+            form.fields['text'].help_text,
+            'Введите текст обращения',
         )
 
-    def test_redirect_after_post(self):
+    def test_redirect_after_post_and_message(self):
         data = {
             'name': 'Michael Jordan',
             'mail': 'jordan@pupupu.com',
             'text': 'I want Hachapuryyy!!!!!',
         }
+
+        # проверяем редирект на ту же вьюху
         response = self.client.post(reverse('feedback:feedback'), data)
-        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse('feedback:feedback'))
+
+        follow_response = self.client.get(reverse('feedback:feedback'))
+        self.assertEqual(follow_response.status_code, 200)
+
+        messages = list(follow_response.context.get('messages') or [])
+        self.assertTrue(messages, 'хотя бы 1 message')
+
+        self.assertTrue(
+            any('Форма успешно отправлена.' in str(m) for m in messages),
+            'Ждём "Форма успешно отправлена." в messages',
+        )
+
+    def test_form_errors_displayed(self):
+        data = {
+            'name': '',
+            'mail': 'not-an-email',
+            'text': '',
+        }
+        response = self.client.post(reverse('feedback:feedback'), data)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['form'].errors)
