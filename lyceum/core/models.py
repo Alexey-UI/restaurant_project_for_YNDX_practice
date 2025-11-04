@@ -77,6 +77,7 @@ class SlugAndNormAbstractModel(models.Model):
         item_name = getattr(self, 'name', 'Без названия')
         if len(item_name) > 20:
             return item_name[:22] + '...'
+
         return item_name
 
     def save(self, *args, **kwargs):
@@ -92,6 +93,7 @@ class ImageAbstractModel(models.Model):
         item_name = getattr(self.item, 'name', '-')
         if len(item_name) > 20:
             item_name = item_name[:22] + '...'
+
         return f'Изображение для {item_name}'
 
     def preview(self):
@@ -105,6 +107,7 @@ class ImageAbstractModel(models.Model):
             return mark_safe(
                 f"<img src='{thumb.url}' width='100' height='100' />",
             )
+
         return '—'
 
     preview.short_description = 'Превью'

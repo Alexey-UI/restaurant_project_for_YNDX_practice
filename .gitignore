@@ -1,6 +1,7 @@
 # БЫЛО УКРАДЕНО +- ОТ СЮДА https://github.com/github/gitignore/blob/main/Python.gitignore
 
 sent_emails
+send_mail
 .ruff_cache
 staticfiles/
 /static_root/

@@ -100,4 +100,5 @@ class ItemAdmin(admin.ModelAdmin):
             and obj.main_image.image
         ):
             return obj.main_image.preview()
+
         return '—'

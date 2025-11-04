@@ -52,21 +52,6 @@
     color: #2f2f2f;
 }
 
-.input, .textarea {
-    padding: 10px 12px;
-    border-radius: 6px;
-    border: 1px solid #e1dedb;
-    background: #ffffff;
-    font-size: 14px;
-    outline: none;
-    transition: box-shadow .15s ease, border-color .15s ease;
-}
-
-.input:focus, .textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 6px 18px rgba(138, 95, 47, 0.06);
-}
-
 .textarea {
     min-height: 140px;
     resize: vertical;
@@ -119,4 +104,19 @@
     margin-top: 16px;
     color: #7a7a7a;
     font-size: 13px;
+}
+
+.form-control {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #e1dedb;
+    background: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(138, 95, 47, 0.06);
 }

@@ -1,3 +1,5 @@
+__all__ = ['FeedbackTests']
+
 from django.test import TestCase
 from django.urls import reverse
 
@@ -13,7 +15,7 @@ class FeedbackTests(TestCase):
         form = FeedbackForm()
         self.assertEqual(form.fields['text'].label, 'Что не так, брат?')
         self.assertEqual(
-            form.fields['text'].help_text, 'Введите текст обращения'
+            form.fields['text'].help_text, 'Введите текст обращения',
         )
 
     def test_redirect_after_post(self):

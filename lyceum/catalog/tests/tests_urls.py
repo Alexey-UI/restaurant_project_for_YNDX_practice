@@ -36,7 +36,7 @@ class CatalogURLTests(TestCase):
             expected_status,
             msg=(
                 f'Ошибка на {url_name}: хотели {expected_status}'
-                + f'прилетело {response.status_code}'
+                f'прилетело {response.status_code}'
             ),
         )
 

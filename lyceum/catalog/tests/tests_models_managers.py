@@ -82,6 +82,7 @@ class ModelManagersTests(TestCase):
         # проверяем не борщит ли изначально с запросами
         with self.assertNumQueries(1):
             _ = item.is_published
+
         with self.assertNumQueries(1):
             _ = item.is_on_main
 

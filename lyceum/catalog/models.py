@@ -50,33 +50,6 @@ class Tag(
 
 
 class ItemManager(models.Manager):
-    def on_main(self):
-        queryset = self.get_queryset()
-        return (
-            queryset.filter(
-                is_published=True,
-                category__is_published=True,
-                is_on_main=True,
-            )
-            .select_related('category', 'main_image')
-            .prefetch_related(
-                Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only(
-                'id',
-                'name',
-                'text',
-                'price',
-                'category__name',
-                'main_image__image',
-            )
-        )
-
     def published(self):
         queryset = self.get_queryset()
         return (
@@ -91,6 +64,21 @@ class ItemManager(models.Manager):
                 ),
             )
             .only('name', 'text', 'price', 'category__name')
+        )
+
+    def on_main(self):
+        return (
+            self.published()
+            .filter(is_on_main=True)
+            .select_related('main_image')
+            .only(
+                'id',
+                'name',
+                'text',
+                'price',
+                'category__name',
+                'main_image__image',
+            )
         )
 
 
@@ -185,6 +173,7 @@ class MainImage(ImageAbstractModel):
                 quality=85,
             )
             return thumb.url
+
         return None
 
 

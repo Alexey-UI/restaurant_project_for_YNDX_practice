@@ -1,18 +1,17 @@
 {% load static %}
+{% load i18n %}
 <div class="item-card">
-  <a href="{% url "catalog:item-detail" item.id %}">
-    {% if item.main_image.get_thumbnail_300 %}
-      <img src="{{ item.main_image.get_thumbnail_300 }}" alt="{{ item.name }}">
-    {% else %}
-      <img src="" alt="Нет изображения">
-    {% endif %}
+  <a href="{% url 'catalog:item-detail' item.id %}">
     <h3>{{ item.name }}</h3>
-    <p>{{ item.text|truncatewords_html:10 }}</p>
-    <p><strong>Теги:</strong>
-      {% for tag in item.tags.all %}
-        {{ tag.name }}{% if not forloop.last %}, {% endif %}
-      {% endfor %}
-    </p>
-    {% comment %} <p class="price">{{ item.price }} ₽</p> {% endcomment %}
+    <p>{{ item.text|striptags|truncatewords:15 }}</p>
+    {% if item.tags.all %}
+      <p class="item-tags">
+        <strong>{% trans "Теги:" %}</strong>
+        {% for tag in item.tags.all %}
+          <span class="tag">{{ tag.name }}</span>{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+    {% endif %}
+    <p class="price">{{ item.price }} ₽</p>
   </a>
 </div>

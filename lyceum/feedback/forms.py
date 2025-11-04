@@ -2,7 +2,7 @@ __all__ = ['FeedbackForm']
 
 from django import forms
 
-from .models import Feedback
+from feedback.models import Feedback
 
 
 class FeedbackForm(forms.ModelForm):
@@ -17,3 +17,8 @@ class FeedbackForm(forms.ModelForm):
         help_texts = {
             'text': 'Введите текст обращения',
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'

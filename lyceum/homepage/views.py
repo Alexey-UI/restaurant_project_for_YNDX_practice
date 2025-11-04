@@ -22,8 +22,8 @@ def echo_submit(request):
     if form.is_valid():
         text = form.cleaned_data['text']
         response = HttpResponse(text, content_type='text/plain; charset=utf-8')
-        print(response['Content-Type'])
         return response
+
     return HttpResponse(
         'Ошибка: неверные данные, нехорошо получилось',
         content_type='text/plain',
