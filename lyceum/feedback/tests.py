@@ -19,7 +19,7 @@ class FeedbackTests(TestCase):
             'Введите текст обращения',
         )
 
-    def test_redirect_after_post_and_message(self):
+    def test_redirect_after_post(self):
         data = {
             'name': 'Michael Jordan',
             'mail': 'jordan@pupupu.com',
@@ -33,7 +33,22 @@ class FeedbackTests(TestCase):
         follow_response = self.client.get(reverse('feedback:feedback'))
         self.assertEqual(follow_response.status_code, 200)
 
-        messages = list(follow_response.context.get('messages') or [])
+    def test_redirect_after_post_and_message(self):
+        data = {
+            'name': 'Michael Jordan',
+            'mail': 'jordan@pupupu.com',
+            'text': 'I want Hachapuryyy!!!!!',
+        }
+
+        response = self.client.post(
+            reverse('feedback:feedback'),
+            data,
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        messages = list(response.context.get('messages') or [])
         self.assertTrue(messages, 'хотя бы 1 message')
 
         self.assertTrue(

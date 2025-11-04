@@ -10,13 +10,12 @@ from feedback.forms import FeedbackForm
 
 def feedback(request):
     form = FeedbackForm(request.POST or None)
-    sent = False
 
     if request.method == 'POST' and form.is_valid():
-        feedback_obj = form.save()
+        data = form.cleaned_data
         sender = settings.DJANGO_MAIL
-        recipient = feedback_obj.mail
-        message = feedback_obj.text
+        recipient = data['mail']
+        message = data['text']
 
         send_mail(
             'Ваше обращение получено',
@@ -26,14 +25,12 @@ def feedback(request):
             fail_silently=False,
         )
 
+        form.save()
         messages.success(request, 'Форма успешно отправлена.')
         return redirect('feedback:feedback')
 
-    if request.session.get('sent'):
-        sent = True
-        del request.session['sent']
-
-    return render(request, 'feedback/feedback.html', {
-        'form': form,
-        'sent': sent,
-    })
+    return render(
+        request,
+        'feedback/feedback.html',
+        {'form': form},
+    )
