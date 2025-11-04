@@ -65,3 +65,4 @@ class FeedbackTests(TestCase):
         response = self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context['form'].errors)
+        self.assertContains(response, 'field-errors')

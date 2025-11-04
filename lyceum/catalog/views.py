@@ -14,14 +14,13 @@ from catalog.models import Item, ItemImages
 def new_items_view(request):
     week_ago = timezone.now() - timedelta(hours=24 * 7)
     items = Item.objects.published().filter(created_time__gte=week_ago)
-    min_id, max_id = items.aggregate(Min('id'), Max('id')).values()
+
+    ids = items.aggregate(min_id=Min('id'), max_id=Max('id'))
+    min_id, max_id = ids['min_id'], ids['max_id']
     if min_id is None:
         items = []
     else:
-        random_ids = set()
-        while len(random_ids) < 3:
-            random_ids.add(randint(min_id, max_id))
-
+        random_ids = {randint(min_id, max_id) for _ in range(5)}
         items = list(items.filter(id__in=random_ids)[:5])
 
     context = {'items': items, 'page_title': 'Новинки'}
@@ -34,16 +33,24 @@ def friday_items_view(request):
         .filter(updated_time__week_day=6)
         .order_by('-updated_time')[:5]
     )
-    context = {'items': items, 'page_title': 'Пятница'}
-    return render(request, 'catalog/item_list.html', context)
+
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items, 'page_title': 'Пятница'},
+    )
 
 
 def unverified_items_view(request):
     items = Item.objects.published().filter(
         updated_time__lt=F('created_time') + timedelta(seconds=1),
     )
-    context = {'items': items, 'page_title': 'Непроверенное'}
-    return render(request, 'catalog/item_list.html', context)
+
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items, 'page_title': 'Непроверенное'},
+    )
 
 
 def item_list(request):
@@ -72,4 +79,5 @@ def item_detail(request, item_id):
         ),
         pk=item_id,
     )
+
     return render(request, 'catalog/item.html', {'item': item})
