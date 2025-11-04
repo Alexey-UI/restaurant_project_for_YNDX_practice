@@ -1,0 +1,122 @@
+@import 'variables.css';
+
+.feedback-page {
+    padding: 40px 16px;
+    min-height: calc(100vh - 80px);
+}
+
+.feedback-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+
+.title {
+    margin: 0 0 18px 0;
+    font-size: 22px;
+    color: #2d2d2d;
+}
+
+.notice {
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.notice.success {
+    background: rgba(138, 95, 47, 0.08);
+    color: #3a311f;
+    border: 1px solid rgba(138, 95, 47, 0.12);
+}
+
+.notice.error {
+    background: rgba(185, 83, 83, 0.06);
+    color: var(--danger);
+    border: 1px solid rgba(185, 83, 83, 0.12);
+}
+
+.feedback-form .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.feedback-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2f2f2f;
+}
+
+.input, .textarea {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #e1dedb;
+    background: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.input:focus, .textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(138, 95, 47, 0.06);
+}
+
+.textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.field-help {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #7a7a7a;
+}
+
+.field-errors {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.03);
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hint {
+    margin-top: 16px;
+    color: #7a7a7a;
+    font-size: 13px;
+}

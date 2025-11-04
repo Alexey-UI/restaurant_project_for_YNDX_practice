@@ -6,7 +6,7 @@
 /* === АДАПТИВ === */
 
 @media (max-width: 1500px) {
-  .nav ul {
+  .nav-ul {
     gap: 130px;
   }
 
@@ -20,7 +20,7 @@
 }
 
 @media (max-width: 1420px) {
-  .nav ul {
+  .nav-ul {
     gap: 80px;
   }
 
@@ -35,7 +35,7 @@
 
 /* --- 1300px --- */
 @media (max-width: 1300px) {
-  .nav ul {
+  .nav-ul {
     gap: 50px;
   }
 
@@ -55,11 +55,15 @@
     gap: 60px;
     padding: 0 60px;
   }
+
+  .contacts-text {
+    display: none;
+  }
 }
 
 /* --- 992px --- */
 @media (max-width: 1150px) {
-  .nav ul {
+  .nav-ul {
     gap: 40px;
   }
 
@@ -74,7 +78,7 @@
   }
 
   .contact-card {
-    width: 100%;
+    width: 50%
   }
 
   .carousel-viewport {
@@ -97,6 +101,7 @@
 
   .burger {
     display: flex;
+    padding-left: 100px;
   }
 
   .nav {
@@ -117,7 +122,7 @@
     opacity: 1;
   }
 
-  .nav ul {
+  .nav-ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
@@ -131,7 +136,7 @@
 
 /* --- 576px --- */
 @media (max-width: 576px) {
-  .nav ul {
+  .nav-ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;

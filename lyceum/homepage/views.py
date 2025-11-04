@@ -1,12 +1,33 @@
-__all__ = ['main', 'coffee']
+__all__ = ['main', 'coffee', 'echo', 'echo_submit']
 
 from http import HTTPStatus
 
 from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.views.decorators.http import require_POST
 
 from catalog.models import Item, Tag
+from homepage.forms import EchoForm
+
+
+def echo(request):
+    form = EchoForm()
+    return render(request, 'homepage/echo.html', {'form': form})
+
+
+@require_POST
+def echo_submit(request):
+    form = EchoForm(request.POST)
+    if form.is_valid():
+        text = form.cleaned_data['text']
+        response = HttpResponse(text, content_type='text/plain; charset=utf-8')
+        print(response['Content-Type'])
+        return response
+    return HttpResponse(
+        'Ошибка: неверные данные, нехорошо получилось',
+        content_type='text/plain',
+    )
 
 
 def main(request):

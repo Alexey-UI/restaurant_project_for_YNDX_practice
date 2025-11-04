@@ -8,11 +8,39 @@ document.addEventListener('DOMContentLoaded', () => {
         nav.classList.toggle('open');
     });
 
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const label = toggle.querySelector('.dropdown-label');
+
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
+
+        menu.querySelectorAll('a').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                label.textContent = item.textContent;
+
+                dropdown.classList.remove('open');
+
+                window.location.href = item.getAttribute('href');
+            });
+        });
+    });
+
+    // Закрываем меню при клике вне его
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    });
+
+
     const slides = Array.from(document.querySelectorAll('.carousel-slide'));
     const prevBtn = document.querySelector('.carousel-btn.prev');
     const nextBtn = document.querySelector('.carousel-btn.next');
-
-    if (!slides.length) return;
 
     let current = 0;
     const n = slides.length;

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эхо-форма</title>
+</head>
+<body>
+    <h1>Эхо-форма</h1>
+    <form action="{% url 'homepage:echo_submit' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>

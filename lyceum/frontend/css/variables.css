@@ -1,7 +1,13 @@
 :root {
   --main-color: #ffffff;
   --accent-color: rgb(208, 187, 145);
+  --accent: #8a5f2f;
+  --danger: #b95353;
   --overlay-color: rgba(0, 0, 0, 0.55);
+
+  --shadow: 0 6px 18px rgba(37, 37, 37, 0.08);
+  --radius: 8px;
+  --gap: 16px;
 
   --transition-duration: 0.2s;
 }

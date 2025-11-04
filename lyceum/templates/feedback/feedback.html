@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<main class="feedback-page">
+  <section class="feedback-container">
+    <h1 class="title">{% trans "Обратная связь" %}</h1>
+
+    {% if request.GET.sent == 'True' %}
+      <div class="notice success">
+        {% trans "Форма успешно отправлена." %}
+      </div>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="notice error">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate class="feedback-form" action="{% url 'feedback:feedback' %}">
+      {% csrf_token %}
+
+      <div class="form-row">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="field-errors">{{ form.name.errors|striptags }}</div>
+        {% elif form.name.help_text %}
+          <div class="field-help">{{ form.name.help_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-row">
+        {{ form.mail.label_tag }}
+        {{ form.mail }}
+        {% if form.mail.errors %}
+          <div class="field-errors">{{ form.mail.errors|striptags }}</div>
+        {% elif form.mail.help_text %}
+          <div class="field-help">{{ form.mail.help_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-row">
+        {{ form.text.label_tag }}
+        {{ form.text }}
+        {% if form.text.errors %}
+          <div class="field-errors">{{ form.text.errors|striptags }}</div>
+        {% elif form.text.help_text %}
+          <div class="field-help">{{ form.text.help_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">{% trans "Отправить" %}</button>
+        <button type="reset" class="btn-reset">{% trans "Очистить" %}</button>
+      </div>
+    </form>
+
+    <p class="hint">
+      {% trans "Мы ответим на указанный вами e-mail." %}
+    </p>
+  </section>
+</main>
+{% endblock %}

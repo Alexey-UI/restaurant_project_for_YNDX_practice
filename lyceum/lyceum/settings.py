@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'core.apps.CoreConfig',
     'homepage.apps.HomepageConfig',
     'download.apps.DownloadConfig',
+    'feedback.apps.FeedbackConfig',
     # допы
     'django_ckeditor_5',
     'django_cleanup.apps.CleanupConfig',
@@ -111,6 +112,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
+DJANGO_MAIL = os.getenv('DJANGO_MAIL', '')
 
 LANGUAGES = [
     ('en', gettext_lazy('English')),
