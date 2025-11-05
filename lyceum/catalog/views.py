@@ -63,9 +63,13 @@ def item_list(request):
 
 
 def item_detail(request, item_id):
-    image_prefetch = Prefetch('images', ItemImages.objects.only('image'))
+    images_qs = ItemImages.objects.only('image')
+    images_prefetch = Prefetch('images', queryset=images_qs)
 
-    base_fields = (
+    qs = Item.objects.published()
+    qs = qs.select_related('main_image')
+    qs = qs.prefetch_related(images_prefetch)
+    qs = qs.only(
         'name',
         'price',
         'text',
@@ -73,13 +77,5 @@ def item_detail(request, item_id):
         'main_image__image',
     )
 
-    queryset = (
-        Item.objects.published()
-        .select_related('main_image')
-        .prefetch_related(image_prefetch)
-        .only(*base_fields)
-    )
-
-    item = get_object_or_404(queryset, pk=item_id)
-
+    item = get_object_or_404(qs, pk=item_id)
     return render(request, 'catalog/item.html', {'item': item})

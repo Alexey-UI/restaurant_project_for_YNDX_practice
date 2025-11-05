@@ -113,7 +113,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-EMAIL_FILE_PATH = BASE_DIR / 'send_mail'
+EMAIL_FILE_PATH = BASE_DIR / 'lyceum' / 'send_mail'
 DJANGO_MAIL = os.getenv('DJANGO_MAIL', 'pupupu@example.com')
 
 LANGUAGES = [
