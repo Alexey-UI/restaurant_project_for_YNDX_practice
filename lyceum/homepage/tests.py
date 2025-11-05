@@ -6,15 +6,20 @@ from django.test import TestCase
 from django.urls import reverse
 from parameterized import parameterized
 
+from lyceum.middleware import ReverseMiddleware
+
 
 class HomepageURLTests(TestCase):
+    def setUp(self):
+        ReverseMiddleware.counter = 0
+
     @parameterized.expand(
         [
             (lambda: reverse('homepage:main'), HTTPStatus.OK, None),
             (
                 lambda: reverse('homepage:coffee'),
                 HTTPStatus.IM_A_TEAPOT,
-                'Я кинйач',
+                'Я чайник',
             ),
         ],
     )
