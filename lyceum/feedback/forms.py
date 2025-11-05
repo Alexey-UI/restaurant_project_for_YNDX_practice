@@ -9,7 +9,7 @@ class FeedbackForm(forms.ModelForm):
     class Meta:
         model = Feedback
         exclude = ['created_on']
-        fields = ['name', 'mail', 'text']
+        # fields = ['name', 'mail', 'text']
         labels = {
             'name': 'Ваше имя',
             'mail': 'Ваша почта',
@@ -24,6 +24,5 @@ class FeedbackForm(forms.ModelForm):
 
         self.fields['name'].required = False
 
-        for field in self.visible_fields():
-            widget = field.field.widget
-            widget.attrs['class'] = 'form-control'
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'

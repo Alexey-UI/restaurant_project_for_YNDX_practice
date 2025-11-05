@@ -63,22 +63,21 @@ def item_list(request):
 
 
 def item_detail(request, item_id):
-    image_prefetch = Prefetch(
-        'images',
-        queryset=ItemImages.objects.only('image'),
+    image_prefetch = Prefetch('images', ItemImages.objects.only('image'))
+
+    base_fields = (
+        'name',
+        'price',
+        'text',
+        'category__name',
+        'main_image__image',
     )
 
     queryset = (
         Item.objects.published()
         .select_related('main_image')
         .prefetch_related(image_prefetch)
-        .only(
-            'name',
-            'price',
-            'text',
-            'category__name',
-            'main_image__image',
-        )
+        .only(*base_fields)
     )
 
     item = get_object_or_404(queryset, pk=item_id)

@@ -26,6 +26,7 @@ def feedback(request):
         )
 
         form.save()
+
         messages.success(request, 'Форма успешно отправлена.')
         return redirect('feedback:feedback')
 

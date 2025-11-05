@@ -25,11 +25,11 @@ def echo_submit(request):
         form = EchoForm(request.POST)
         if form.is_valid():
             text = form.cleaned_data['text']
-            response = HttpResponse(
+
+            return HttpResponse(
                 text,
                 content_type='text/plain; charset=utf-8',
             )
-            return response
 
         return HttpResponse(
             'Ошибка: неверные данные, нехорошо получилось',
@@ -40,12 +40,12 @@ def echo_submit(request):
 
 
 def main(request):
-    tags_prefetch = Prefetch('tags', queryset=Tag.objects.only('name'))
+    base_qs = Item.objects.filter(is_on_main=True, is_published=True)
+    optimized_qs = base_qs.select_related('category', 'main_image')
+    tags_qs = Prefetch('tags', queryset=Tag.objects.only('name'))
 
-    queryset = (
-        Item.objects.filter(is_on_main=True, is_published=True)
-        .select_related('category', 'main_image')
-        .prefetch_related(tags_prefetch)
+    items = (
+        optimized_qs.prefetch_related(tags_qs)
         .only(
             'id',
             'name',
@@ -57,7 +57,7 @@ def main(request):
         .order_by('name')
     )
 
-    return render(request, 'homepage/homepage.html', {'items': queryset})
+    return render(request, 'homepage/homepage.html', {'items': items})
 
 
 def coffee(request):
