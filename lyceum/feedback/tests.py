@@ -1,9 +1,13 @@
 __all__ = ['FeedbackTests']
 
+from django.contrib.admin.sites import AdminSite
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from catalog.admin import FeedbackAdmin
 from feedback.forms import FeedbackForm
+from feedback.models import Feedback, StatusLog
 
 
 class FeedbackTests(TestCase):
@@ -73,3 +77,63 @@ class FeedbackTests(TestCase):
         self.assertFormError(form, 'text', 'This field is required.')
 
         self.assertContains(response, 'field-errors')
+
+    def test_feedback_created_in_db_after_post(self):
+        data = {
+            'name': 'Putin',
+            'mail': 'red@kremlin.com',
+            'text': 'Hello',
+        }
+        response = self.client.post(reverse('feedback:feedback'), data)
+        self.assertEqual(response.status_code, 302)
+
+        feedbacks = Feedback.objects.all()
+        self.assertEqual(feedbacks.count(), 1, 'Ожидаем запись в Feedback')
+
+        fb = feedbacks.first()
+        self.assertEqual(fb.name, 'Putin')
+        self.assertEqual(fb.mail, 'red@kremlin.com')
+        self.assertEqual(fb.text, 'Hello')
+        self.assertEqual(fb.status, Feedback.Status.RECEIVED)
+
+    def test_feedback_status_default_value(self):
+        fb = Feedback.objects.create(
+            name='Alexey',
+            mail='alexey@pochta.com',
+            text='ку',
+        )
+        self.assertEqual(fb.status, Feedback.Status.RECEIVED)
+
+    def test_status_log_created_on_status_change_in_admin(self):
+        user = get_user_model()
+        user.objects.create_superuser(
+            username='admin',
+            email='admin@pochta.com',
+            password='Louvre',
+        )
+
+        fb = Feedback.objects.create(
+            name='Bond',
+            mail='james@bond.com',
+            text='007',
+            status=Feedback.Status.RECEIVED,
+        )
+
+        site = AdminSite()
+        feedback_admin = FeedbackAdmin(Feedback, site)
+
+        fb.status = Feedback.Status.ANSWERED
+        feedback_admin.save_model(
+            request=self.client.request().wsgi_request,
+            obj=fb,
+            form=None,
+            change=True,
+        )
+
+        logs = StatusLog.objects.filter(feedback=fb)
+        self.assertEqual(logs.count(), 1, 'Ожидаем запись в StatusLog')
+
+        log = logs.first()
+        self.assertEqual(log.from_status, Feedback.Status.RECEIVED)
+        self.assertEqual(log.to_status, Feedback.Status.ANSWERED)
+        self.assertIsNotNone(log.timestamp)

@@ -25,5 +25,4 @@ class FeedbackForm(forms.ModelForm):
         self.fields['name'].required = False
 
         for field in self.visible_fields():
-            widget = field.field.widget
-            widget.attrs['class'] = 'form-control'
+            field.field.widget.attrs['class'] = 'form-control'
