@@ -3,6 +3,7 @@ __all__ = ['FeedbackTests']
 from django.contrib.admin.sites import AdminSite
 from django.contrib.auth import get_user_model
 from django.test import TestCase
+from django.test.client import RequestFactory
 from django.urls import reverse
 
 from feedback.admin import FeedbackAdmin
@@ -106,9 +107,9 @@ class FeedbackTests(TestCase):
 
     def test_status_log_created_on_status_change_in_admin(self):
         user = get_user_model()
-        user.objects.create_superuser(
-            username='admin',
-            email='admin@pochta.com',
+        admin_user = user.objects.create_superuser(
+            username='alex',
+            email='alex@pochta.com',
             password='Louvre',
         )
 
@@ -122,9 +123,12 @@ class FeedbackTests(TestCase):
         site = AdminSite()
         feedback_admin = FeedbackAdmin(Feedback, site)
 
+        request = RequestFactory().post('/')
+        request.user = admin_user
+
         fb.status = Feedback.Status.ANSWERED
         feedback_admin.save_model(
-            request=self.client.request().wsgi_request,
+            request=request,
             obj=fb,
             form=None,
             change=True,
@@ -134,6 +138,6 @@ class FeedbackTests(TestCase):
         self.assertEqual(logs.count(), 1, 'Ожидаем запись в StatusLog')
 
         log = logs.first()
-        self.assertEqual(log.from_status, Feedback.Status.RECEIVED)
-        self.assertEqual(log.to_status, Feedback.Status.ANSWERED)
+        self.assertEqual(log.from_field, Feedback.Status.RECEIVED)
+        self.assertEqual(log.to_field, Feedback.Status.ANSWERED)
         self.assertIsNotNone(log.timestamp)

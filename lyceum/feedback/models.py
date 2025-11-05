@@ -1,6 +1,6 @@
 __all__ = ['Feedback']
 
-from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.db import models
 
 
@@ -36,14 +36,24 @@ class StatusLog(models.Model):
         related_name='status_logs',
     )
     user = models.ForeignKey(
-        get_user_model(),
+        settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
     )
     timestamp = models.DateTimeField(auto_now_add=True)
-    from_status = models.CharField(max_length=20)
-    to_status = models.CharField(max_length=20)
+    from_field = models.CharField(
+        max_length=20,
+        db_column='from',
+        default='получено',
+        verbose_name='из статуса',
+    )
+    to_field = models.CharField(
+        max_length=20,
+        db_column='to',
+        default='получено',
+        verbose_name='в статус',
+    )
 
     class Meta:
         verbose_name = 'лог изменения статуса'

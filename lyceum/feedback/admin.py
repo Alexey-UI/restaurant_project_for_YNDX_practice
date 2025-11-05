@@ -17,11 +17,9 @@ class FeedbackAdmin(admin.ModelAdmin):
             if old_obj.status != obj.status:
                 StatusLog.objects.create(
                     feedback=obj,
-                    user=(
-                        request.user if request.user.is_authenticated else None
-                    ),
-                    from_status=old_obj.status,
-                    to_status=obj.status,
+                    user=request.user,
+                    from_field=old_obj.status,
+                    to_field=obj.status,
                 )
 
         super().save_model(request, obj, form, change)
@@ -33,9 +31,9 @@ class StatusLogAdmin(admin.ModelAdmin):
         'id',
         'feedback',
         'user',
-        'from_status',
-        'to_status',
+        'from_field',
+        'to_field',
         'timestamp',
     )
-    list_filter = ('to_status', 'timestamp')
+    list_filter = ('to_field', 'timestamp')
     readonly_fields = ('timestamp',)
