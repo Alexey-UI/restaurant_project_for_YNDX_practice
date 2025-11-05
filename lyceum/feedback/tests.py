@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from catalog.admin import FeedbackAdmin
+from feedback.admin import FeedbackAdmin
 from feedback.forms import FeedbackForm
 from feedback.models import Feedback, StatusLog
 
