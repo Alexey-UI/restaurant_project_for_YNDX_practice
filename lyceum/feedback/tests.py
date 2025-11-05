@@ -139,5 +139,5 @@ class FeedbackTests(TestCase):
 
         log = logs.first()
         self.assertEqual(log.from_field, Feedback.Status.RECEIVED)
-        self.assertEqual(log.to_field, Feedback.Status.ANSWERED)
+        self.assertEqual(log.to, Feedback.Status.ANSWERED)
         self.assertIsNotNone(log.timestamp)

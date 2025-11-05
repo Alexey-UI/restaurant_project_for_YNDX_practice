@@ -19,7 +19,7 @@ class FeedbackAdmin(admin.ModelAdmin):
                     feedback=obj,
                     user=request.user,
                     from_field=old_obj.status,
-                    to_field=obj.status,
+                    to=obj.status,
                 )
 
         super().save_model(request, obj, form, change)
@@ -32,8 +32,8 @@ class StatusLogAdmin(admin.ModelAdmin):
         'feedback',
         'user',
         'from_field',
-        'to_field',
+        'to',
         'timestamp',
     )
-    list_filter = ('to_field', 'timestamp')
+    list_filter = ('to', 'timestamp')
     readonly_fields = ('timestamp',)

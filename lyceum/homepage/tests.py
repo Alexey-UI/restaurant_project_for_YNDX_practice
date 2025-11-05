@@ -10,10 +10,11 @@ from parameterized import parameterized
 class HomepageURLTests(TestCase):
     @parameterized.expand(
         [
-            (lambda: reverse('homepage:main'), HTTPStatus.OK),
+            (lambda: reverse('homepage:main'), HTTPStatus.OK, None),
             (
                 lambda: reverse('homepage:coffee'),
                 HTTPStatus.IM_A_TEAPOT,
+                'Я кинйач',
             ),
         ],
     )
@@ -21,6 +22,7 @@ class HomepageURLTests(TestCase):
         self,
         url_resolver,
         expected_status,
+        expected_text,
     ):
         url = url_resolver()
         response = self.client.get(url)
@@ -30,3 +32,10 @@ class HomepageURLTests(TestCase):
             expected_status,
             msg=f'вернулся неверный статус для {url}',
         )
+
+        if expected_text is not None:
+            self.assertEqual(
+                response.content.decode(),
+                expected_text,
+                msg=f'в ответе {url} неверное содержимое',
+            )

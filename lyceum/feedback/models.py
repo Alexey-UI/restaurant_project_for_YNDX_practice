@@ -48,7 +48,7 @@ class StatusLog(models.Model):
         default='получено',
         verbose_name='из статуса',
     )
-    to_field = models.CharField(
+    to = models.CharField(
         max_length=20,
         db_column='to',
         default='получено',
@@ -61,6 +61,6 @@ class StatusLog(models.Model):
 
     def __str__(self):
         return (
-            f'{self.feedback} — {self.from_status} --> {self.to_status} '
+            f'{self.feedback} — {self.from_field} --> {self.to} '
             f'({self.timestamp:%Y-%m-%d %H:%M})'
         )
