@@ -40,10 +40,12 @@ def echo_submit(request):
 
 
 def main(request):
-    items = (
+    tags_prefetch = Prefetch('tags', queryset=Tag.objects.only('name'))
+
+    queryset = (
         Item.objects.filter(is_on_main=True, is_published=True)
         .select_related('category', 'main_image')
-        .prefetch_related(Prefetch('tags', queryset=Tag.objects.only('name')))
+        .prefetch_related(tags_prefetch)
         .only(
             'id',
             'name',
@@ -54,7 +56,8 @@ def main(request):
         )
         .order_by('name')
     )
-    return render(request, 'homepage/homepage.html', {'items': items})
+
+    return render(request, 'homepage/homepage.html', {'items': queryset})
 
 
 def coffee(request):

@@ -21,5 +21,9 @@ class FeedbackForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs['class'] = 'form-control'
+
+        self.fields['name'].required = False
+
+        for field in self.visible_fields():
+            widget = field.field.widget
+            widget.attrs['class'] = 'form-control'

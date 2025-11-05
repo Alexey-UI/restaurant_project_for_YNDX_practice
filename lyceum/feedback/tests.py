@@ -62,7 +62,14 @@ class FeedbackTests(TestCase):
             'mail': 'not-an-email',
             'text': '',
         }
+
         response = self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.context['form'].errors)
+
+        form = response.context['form']
+        self.assertFalse(form.is_valid())
+
+        self.assertFormError(form, 'mail', 'Enter a valid email address.')
+        self.assertFormError(form, 'text', 'This field is required.')
+
         self.assertContains(response, 'field-errors')

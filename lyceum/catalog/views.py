@@ -16,6 +16,7 @@ def new_items_view(request):
     items = Item.objects.published().filter(created_time__gte=week_ago)
 
     ids = items.aggregate(min_id=Min('id'), max_id=Max('id'))
+
     min_id, max_id = ids['min_id'], ids['max_id']
     if min_id is None:
         items = []
@@ -28,16 +29,14 @@ def new_items_view(request):
 
 
 def friday_items_view(request):
-    items = (
-        Item.objects.published()
-        .filter(updated_time__week_day=6)
-        .order_by('-updated_time')[:5]
-    )
+    queryset = Item.objects.published()
+    friday_items = queryset.filter(updated_time__week_day=6)
+    latest_items = friday_items.order_by('-updated_time')[:5]
 
     return render(
         request,
         'catalog/item_list.html',
-        {'items': items, 'page_title': 'Пятница'},
+        {'items': latest_items, 'page_title': 'Пятница'},
     )
 
 
@@ -64,20 +63,24 @@ def item_list(request):
 
 
 def item_detail(request, item_id):
-    item = get_object_or_404(
+    image_prefetch = Prefetch(
+        'images',
+        queryset=ItemImages.objects.only('image'),
+    )
+
+    queryset = (
         Item.objects.published()
         .select_related('main_image')
-        .prefetch_related(
-            Prefetch('images', queryset=ItemImages.objects.only('image')),
-        )
+        .prefetch_related(image_prefetch)
         .only(
             'name',
             'price',
             'text',
             'category__name',
             'main_image__image',
-        ),
-        pk=item_id,
+        )
     )
+
+    item = get_object_or_404(queryset, pk=item_id)
 
     return render(request, 'catalog/item.html', {'item': item})
