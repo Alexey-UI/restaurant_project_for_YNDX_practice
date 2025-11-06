@@ -19,7 +19,7 @@
       </div>
     {% endif %}
 
-    <form method="post" novalidate class="feedback-form" action="{% url 'feedback:feedback' %}">
+    <form method="post" enctype="multipart/form-data" novalidate class="feedback-form" action="{% url 'feedback:feedback' %}">
       {% csrf_token %}
 
       <div class="form-row">
@@ -49,6 +49,16 @@
           <div class="field-errors">{{ form.text.errors|striptags }}</div>
         {% elif form.text.help_text %}
           <div class="field-help">{{ form.text.help_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-row">
+        {{ form.files.label_tag }}
+        {{ form.files }}
+        {% if form.files.errors %}
+          <div class="field-errors">{{ form.files.errors|striptags }}</div>
+        {% elif form.files.help_text %}
+          <div class="field-help">{{ form.files.help_text }}</div>
         {% endif %}
       </div>
 

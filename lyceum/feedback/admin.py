@@ -1,15 +1,37 @@
-__all__ = ['FeedbackAdmin', 'StatusLogAdmin']
+__all__ = [
+    'FeedbackAdmin',
+    'StatusLogAdmin',
+    'PersonalDataAdmin',
+    'FeedbackFileInline',
+]
 
 from django.contrib import admin
 
-from feedback.models import Feedback, StatusLog
+from feedback.models import (
+    Feedback,
+    FeedbackFile,
+    FeedbackPersonalData,
+    StatusLog,
+)
+
+
+@admin.register(FeedbackPersonalData)
+class PersonalDataAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'mail')
+    search_fields = ('name', 'mail')
+
+
+class FeedbackFileInline(admin.TabularInline):
+    model = FeedbackFile
+    extra = 0
 
 
 @admin.register(Feedback)
 class FeedbackAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'mail', 'status', 'created_on')
+    list_display = ('id', 'personal_data', 'status', 'created_on')
     list_filter = ('status', 'created_on')
-    search_fields = ('name', 'mail', 'text')
+    search_fields = ('personal_data__name', 'personal_data__mail', 'text')
+    inlines = [FeedbackFileInline]
 
     def save_model(self, request, obj, form, change):
         if change:
@@ -35,5 +57,4 @@ class StatusLogAdmin(admin.ModelAdmin):
         'to',
         'timestamp',
     )
-    list_filter = ('to', 'timestamp')
     readonly_fields = ('timestamp',)

@@ -1,7 +1,20 @@
-__all__ = ['Feedback']
+__all__ = ['FeedbackPersonalData', 'Feedback', 'FeedbackFile', 'StatusLog']
 
 from django.conf import settings
 from django.db import models
+
+
+def feedback_upload_path(instance, filename):
+    return f'uploads/{instance.feedback.id}/{filename}'
+
+
+class FeedbackPersonalData(models.Model):
+    name = models.CharField(max_length=100, verbose_name='имя', blank=True)
+    mail = models.EmailField(verbose_name='почта', unique=True)
+
+    class Meta:
+        verbose_name = 'персональные данные'
+        verbose_name_plural = 'персональные данные'
 
 
 class Feedback(models.Model):
@@ -10,9 +23,15 @@ class Feedback(models.Model):
         IN_PROGRESS = 'в обработке'
         ANSWERED = 'ответ дан'
 
-    name = models.CharField(max_length=100, verbose_name='имя')
+    personal_data = models.ForeignKey(
+        FeedbackPersonalData,
+        on_delete=models.CASCADE,
+        related_name='feedbacks',
+        null=True,
+        verbose_name='персональные данные',
+    )
+
     text = models.TextField(verbose_name='текст')
-    mail = models.EmailField(verbose_name='почта')
     created_on = models.DateTimeField(
         auto_now_add=True,
         verbose_name='дата и время создания',
@@ -25,8 +44,29 @@ class Feedback(models.Model):
         verbose_name='статус обработки',
     )
 
+    class Meta:
+        verbose_name = 'обращение'
+        verbose_name_plural = 'обращения'
+
     def __str__(self):
-        return f'Имя: {self.name}, почта: {self.mail}'
+        return f'Обращение {self.pk} ({self.personal_data})'
+
+
+class FeedbackFile(models.Model):
+    feedback = models.ForeignKey(
+        Feedback,
+        on_delete=models.CASCADE,
+        related_name='files',
+        verbose_name='фидбек',
+    )
+    file = models.FileField(
+        upload_to=feedback_upload_path,
+        verbose_name='файл',
+    )
+
+    class Meta:
+        verbose_name = 'файл обращения'
+        verbose_name_plural = 'файлы обращений'
 
 
 class StatusLog(models.Model):

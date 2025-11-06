@@ -1,17 +1,33 @@
 __all__ = ['FeedbackTests']
 
+
+import shutil
+import tempfile
+
+from django.conf import settings
 from django.contrib.admin.sites import AdminSite
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.core import mail
+from django.test import override_settings, TestCase
 from django.test.client import RequestFactory
 from django.urls import reverse
 
+
 from feedback.admin import FeedbackAdmin
 from feedback.forms import FeedbackForm
-from feedback.models import Feedback, StatusLog
+from feedback.models import (
+    Feedback,
+    FeedbackFile,
+    FeedbackPersonalData,
+    StatusLog,
+)
 
 
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class FeedbackTests(TestCase):
+    def tearDown(self):
+        shutil.rmtree(settings.MEDIA_ROOT, ignore_errors=True)
+
     def test_form_in_context(self):
         response = self.client.get(reverse('feedback:feedback'))
         self.assertIn('form', response.context)
@@ -79,31 +95,67 @@ class FeedbackTests(TestCase):
 
         self.assertContains(response, 'field-errors')
 
-    def test_feedback_created_in_db_after_post(self):
-        data = {
-            'name': 'Putin',
-            'mail': 'red@kremlin.com',
-            'text': 'Hello',
-        }
+    def test_feedback_and_personal_data_created_in_db_after_post(self):
+        data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}
         response = self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(response.status_code, 302)
 
-        feedbacks = Feedback.objects.all()
-        self.assertEqual(feedbacks.count(), 1, 'Ожидаем запись в Feedback')
+        pdatas = FeedbackPersonalData.objects.all()
+        self.assertEqual(pdatas.count(), 1)
+        pdata = pdatas.first()
+        self.assertEqual(pdata.name, 'Putin')
+        self.assertEqual(pdata.mail, 'red@kremlin.com')
 
+        feedbacks = Feedback.objects.all()
+        self.assertEqual(feedbacks.count(), 1)
         fb = feedbacks.first()
-        self.assertEqual(fb.name, 'Putin')
-        self.assertEqual(fb.mail, 'red@kremlin.com')
-        self.assertEqual(fb.text, 'Hello')
+        self.assertEqual(fb.personal_data, pdata)
         self.assertEqual(fb.status, Feedback.Status.RECEIVED)
+        self.assertEqual(fb.text, 'Hello')
 
     def test_feedback_status_default_value(self):
-        fb = Feedback.objects.create(
+        pd = FeedbackPersonalData.objects.create(
             name='Alexey',
             mail='alexey@pochta.com',
-            text='ку',
         )
+        fb = Feedback.objects.create(personal_data=pd, text='ку')
         self.assertEqual(fb.status, Feedback.Status.RECEIVED)
+
+    def test_feedback_files_created(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        file1 = SimpleUploadedFile(
+            'test1.txt',
+            b'hello',
+            content_type='text/plain',
+        )
+        file2 = SimpleUploadedFile(
+            'test2.txt',
+            b'world',
+            content_type='text/plain',
+        )
+
+        data = {
+            'name': 'Pavel',
+            'mail': 'pavel_durov@mail.ru',
+            'text': ':))',
+            'files': [file1, file2],
+        }
+        response = self.client.post(
+            reverse('feedback:feedback'),
+            data,
+            format='multipart',
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(FeedbackFile.objects.count(), 2)
+
+    def test_confirmation_email_sent(self):
+        data = {'name': 'Lol', 'mail': 'lol@mail.com', 'text': 'lol'}
+        response = self.client.post(reverse('feedback:feedback'), data)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('Ваше обращение получено', mail.outbox[0].subject)
+        self.assertIn('lol', mail.outbox[0].body)
 
     def test_status_log_created_on_status_change_in_admin(self):
         user = get_user_model()
@@ -113,16 +165,18 @@ class FeedbackTests(TestCase):
             password='Louvre',
         )
 
-        fb = Feedback.objects.create(
+        pd = FeedbackPersonalData.objects.create(
             name='Bond',
             mail='james@bond.com',
+        )
+        fb = Feedback.objects.create(
+            personal_data=pd,
             text='007',
             status=Feedback.Status.RECEIVED,
         )
 
         site = AdminSite()
         feedback_admin = FeedbackAdmin(Feedback, site)
-
         request = RequestFactory().post('/')
         request.user = admin_user
 
