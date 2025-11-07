@@ -11,49 +11,58 @@ from feedback.models import FeedbackFile
 
 def feedback(request):
     if request.method == 'POST':
-        author_form = AuthorForm(request.POST)
-        feedback_form = FeedbackForm(request.POST)
-        files_form = FilesForm(request.POST, request.FILES)
+        author = AuthorForm(request.POST)
+        content = FeedbackForm(request.POST)
+        files = FilesForm(request.POST, request.FILES)
 
         if all(
             [
-                author_form.is_valid(),
-                feedback_form.is_valid(),
-                files_form.is_valid(),
+                author.is_valid(),
+                content.is_valid(),
+                files.is_valid(),
             ],
         ):
-            author = author_form.save()
-            feedback = feedback_form.save(commit=False)
-            feedback.personal_data = author
-            feedback.save()
+            author_data = author.cleaned_data
+            feedback_data = content.cleaned_data
+            files_data = files.cleaned_data.get('files', [])
 
-            for f in files_form.cleaned_data.get('files', []):
-                FeedbackFile.objects.create(feedback=feedback, file=f)
+            author_obj = author.save(commit=False)
+            author_obj.name = author_data['name']
+            author_obj.mail = author_data['mail']
+            author_obj.save()
+
+            feedback_obj = content.save(commit=False)
+            feedback_obj.text = feedback_data['text']
+            feedback_obj.personal_data = author_obj
+            feedback_obj.save()
+
+            for f in files_data:
+                FeedbackFile.objects.create(feedback=feedback_obj, file=f)
 
             send_mail(
                 'Ваше обращение получено',
-                feedback.text,
+                feedback_obj.text,
                 settings.DJANGO_MAIL,
-                [author.mail],
+                [author_obj.mail],
                 fail_silently=False,
             )
 
             messages.success(request, 'Форма успешно отправлена.')
             return redirect('feedback:feedback')
     else:
-        author_form = AuthorForm()
-        feedback_form = FeedbackForm()
-        files_form = FilesForm()
+        author = AuthorForm()
+        content = FeedbackForm()
+        files = FilesForm()
 
-    forms = [author_form, feedback_form, files_form]
+    forms = [author, content, files]
 
     return render(
         request,
         'feedback/feedback.html',
         {
-            'author_form': author_form,
-            'feedback_form': feedback_form,
-            'files_form': files_form,
+            'author_form': author,
+            'feedback_form': content,
+            'files_form': files,
             'forms': forms,
         },
     )

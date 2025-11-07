@@ -26,7 +26,6 @@ class Feedback(models.Model):
         FeedbackPersonalData,
         on_delete=models.PROTECT,
         related_name='feedbacks',
-        null=True,
         verbose_name='персональные данные',
     )
 
@@ -59,11 +58,11 @@ class FeedbackFile(models.Model):
         verbose_name='фидбек',
     )
 
-    def upload_path(self, filename):
-        return f'uploads/{self.feedback.id}/{filename}'
+    def upload_to(self, filename):
+        return f'uploads/{self.feedback_id}/{filename}'
 
     file = models.FileField(
-        upload_to=upload_path,
+        upload_to=upload_to,
         verbose_name='файл',
     )
 
