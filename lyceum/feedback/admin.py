@@ -21,7 +21,10 @@ class PersonalDataAdmin(admin.ModelAdmin):
     search_fields = ('name', 'mail')
 
     def has_delete_permission(self, request, obj=None):
-        return False
+        if obj and hasattr(obj, 'feedback'):
+            return False
+
+        return super().has_delete_permission(request, obj)
 
     def has_change_permission(self, request, obj=None):
         return False
@@ -64,3 +67,9 @@ class StatusLogAdmin(admin.ModelAdmin):
         'timestamp',
     )
     readonly_fields = ('timestamp',)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

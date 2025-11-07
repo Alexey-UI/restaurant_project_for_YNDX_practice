@@ -6,7 +6,7 @@ from django.db import models
 
 class FeedbackPersonalData(models.Model):
     name = models.CharField(max_length=100, verbose_name='имя', blank=True)
-    mail = models.EmailField(verbose_name='почта', unique=True)
+    mail = models.EmailField(verbose_name='почта')
 
     class Meta:
         verbose_name = 'персональные данные'

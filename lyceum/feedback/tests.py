@@ -94,17 +94,14 @@ class FeedbackTests(TestCase):
         author_form = response.context['author_form']
         feedback_form = response.context['feedback_form']
 
-        self.assertFalse(author_form.is_valid())
-        self.assertFalse(feedback_form.is_valid())
-
         self.assertFormError(
-            response.context['author_form'],
+            author_form,
             'mail',
             'Enter a valid email address.',
         )
 
         self.assertFormError(
-            response.context['feedback_form'],
+            feedback_form,
             'text',
             'This field is required.',
         )

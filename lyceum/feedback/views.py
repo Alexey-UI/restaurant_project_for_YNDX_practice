@@ -9,23 +9,23 @@ from feedback.forms import AuthorForm, FeedbackForm, FilesForm
 from feedback.models import Feedback, FeedbackFile, FeedbackPersonalData
 
 
-def _handle_valid_forms(request, author_form, feedback_form, files_form):
+def _handle_valid_forms(request, name, mail, text, files):
     author = FeedbackPersonalData.objects.create(
-        name=author_form.cleaned_data.get('name'),
-        mail=author_form.cleaned_data.get('mail'),
+        name=name,
+        mail=mail,
     )
 
     feedback_obj = Feedback.objects.create(
         personal_data=author,
-        text=feedback_form.cleaned_data.get('text'),
+        text=text,
     )
 
-    for f in files_form.cleaned_data.get('files', []):
+    for f in files:
         FeedbackFile.objects.create(feedback=feedback_obj, file=f)
 
     send_mail(
         'Ваше обращение получено',
-        feedback_form.cleaned_data.get('text'),
+        text,
         settings.DJANGO_MAIL,
         [author.mail],
         fail_silently=False,
@@ -51,11 +51,17 @@ def feedback(request):
             files_form.is_valid(),
         ],
     ):
+        name = author_form.cleaned_data.get('name')
+        mail = author_form.cleaned_data.get('mail')
+        text = feedback_form.cleaned_data.get('text')
+        files = files_form.cleaned_data.get('files', [])
+
         return _handle_valid_forms(
             request,
-            author_form,
-            feedback_form,
-            files_form,
+            name,
+            mail,
+            text,
+            files,
         )
 
     forms = [author_form, feedback_form, files_form]
