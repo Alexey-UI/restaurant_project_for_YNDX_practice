@@ -20,6 +20,12 @@ class PersonalDataAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'mail')
     search_fields = ('name', 'mail')
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
 
 class FeedbackFileInline(admin.TabularInline):
     model = FeedbackFile

@@ -90,7 +90,6 @@ class FeedbackTests(TestCase):
         }
 
         response = self.client.post(reverse('feedback:feedback'), data)
-        self.assertEqual(response.status_code, 200)
 
         author_form = response.context['author_form']
         feedback_form = response.context['feedback_form']
@@ -98,10 +97,22 @@ class FeedbackTests(TestCase):
         self.assertFalse(author_form.is_valid())
         self.assertFalse(feedback_form.is_valid())
 
-        self.assertIn('Enter a valid email address.', str(author_form.errors))
-        self.assertIn('This field is required.', str(feedback_form.errors))
+        self.assertFormError(
+            response.context['author_form'],
+            'mail',
+            'Enter a valid email address.',
+        )
+
+        self.assertFormError(
+            response.context['feedback_form'],
+            'text',
+            'This field is required.',
+        )
 
         self.assertContains(response, 'field-errors')
+
+        self.assertContains(response, 'Enter a valid email address.')
+        self.assertContains(response, 'This field is required.')
 
     def test_feedback_created_in_db_after_post(self):
         data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}

@@ -6,63 +6,67 @@ from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
 from feedback.forms import AuthorForm, FeedbackForm, FilesForm
-from feedback.models import FeedbackFile
+from feedback.models import Feedback, FeedbackFile, FeedbackPersonalData
+
+
+def _handle_valid_forms(request, author_form, feedback_form, files_form):
+    author = FeedbackPersonalData.objects.create(
+        name=author_form.cleaned_data.get('name'),
+        mail=author_form.cleaned_data.get('mail'),
+    )
+
+    feedback_obj = Feedback.objects.create(
+        personal_data=author,
+        text=feedback_form.cleaned_data.get('text'),
+    )
+
+    for f in files_form.cleaned_data.get('files', []):
+        FeedbackFile.objects.create(feedback=feedback_obj, file=f)
+
+    send_mail(
+        'Ваше обращение получено',
+        feedback_form.cleaned_data.get('text'),
+        settings.DJANGO_MAIL,
+        [author.mail],
+        fail_silently=False,
+    )
+
+    messages.success(
+        request,
+        'Форма успешно отправлена.',
+    )
+
+    return redirect('feedback:feedback')
 
 
 def feedback(request):
-    if request.method == 'POST':
-        author = AuthorForm(request.POST)
-        content = FeedbackForm(request.POST)
-        files = FilesForm(request.POST, request.FILES)
+    author_form = AuthorForm(request.POST or None)
+    feedback_form = FeedbackForm(request.POST or None)
+    files_form = FilesForm(request.POST or None, request.FILES or None)
 
-        if all(
-            [
-                author.is_valid(),
-                content.is_valid(),
-                files.is_valid(),
-            ],
-        ):
-            author_data = author.cleaned_data
-            feedback_data = content.cleaned_data
-            files_data = files.cleaned_data.get('files', [])
+    if request.method == 'POST' and all(
+        [
+            author_form.is_valid(),
+            feedback_form.is_valid(),
+            files_form.is_valid(),
+        ],
+    ):
+        return _handle_valid_forms(
+            request,
+            author_form,
+            feedback_form,
+            files_form,
+        )
 
-            author_obj = author.save(commit=False)
-            author_obj.name = author_data['name']
-            author_obj.mail = author_data['mail']
-            author_obj.save()
-
-            feedback_obj = content.save(commit=False)
-            feedback_obj.text = feedback_data['text']
-            feedback_obj.personal_data = author_obj
-            feedback_obj.save()
-
-            for f in files_data:
-                FeedbackFile.objects.create(feedback=feedback_obj, file=f)
-
-            send_mail(
-                'Ваше обращение получено',
-                feedback_obj.text,
-                settings.DJANGO_MAIL,
-                [author_obj.mail],
-                fail_silently=False,
-            )
-
-            messages.success(request, 'Форма успешно отправлена.')
-            return redirect('feedback:feedback')
-    else:
-        author = AuthorForm()
-        content = FeedbackForm()
-        files = FilesForm()
-
-    forms = [author, content, files]
+    forms = [author_form, feedback_form, files_form]
 
     return render(
         request,
         'feedback/feedback.html',
         {
-            'author_form': author,
-            'feedback_form': content,
-            'files_form': files,
+            'author_form': author_form,
+            'feedback_form': feedback_form,
+            'files_form': files_form,
             'forms': forms,
         },
     )
