@@ -4,6 +4,7 @@
   padding: 10px 0;
   position: sticky;
   top: 0;
+  z-index: 2;
 }
 
 .header__inner {
@@ -172,7 +173,6 @@
   background: none;
   border: none;
   cursor: pointer;
-  z-index: 10000;
 }
 
 .burger span {

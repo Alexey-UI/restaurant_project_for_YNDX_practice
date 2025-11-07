@@ -5,82 +5,55 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
-from feedback.forms import FeedbackForm
-from feedback.models import FeedbackFile, FeedbackPersonalData
-
-
-def _get_personal_data(mail: str, name: str):
-    personal_data, created = FeedbackPersonalData.objects.get_or_create(
-        mail=mail,
-        defaults={'name': name or ''},
-    )
-
-    if name and (not personal_data.name or personal_data.name != name):
-        personal_data.name = name
-        personal_data.save(update_fields=['name'])
-
-    return personal_data
-
-
-def _save_feedback_and_files(
-    form: FeedbackForm,
-    personal_data: FeedbackPersonalData,
-    files,
-):
-    feedback_obj = form.save(commit=False)
-    feedback_obj.personal_data = personal_data
-    feedback_obj.save()
-
-    for f in files:
-        FeedbackFile.objects.create(feedback=feedback_obj, file=f)
-
-    return feedback_obj
-
-
-def _send_confirmation_email(recipient: str, message: str):
-    sender = settings.DJANGO_MAIL
-    if not sender or not recipient:
-        return False
-
-    try:
-        send_mail(
-            'Ваше обращение получено',
-            message,
-            sender,
-            [recipient],
-            fail_silently=False,
-        )
-        return True
-    except Exception:
-        return False
+from feedback.forms import AuthorForm, FeedbackForm, FilesForm
+from feedback.models import FeedbackFile
 
 
 def feedback(request):
-    if request.method != 'POST':
-        form = FeedbackForm()
-        return render(request, 'feedback/feedback.html', {'form': form})
+    if request.method == 'POST':
+        author_form = AuthorForm(request.POST)
+        feedback_form = FeedbackForm(request.POST)
+        files_form = FilesForm(request.POST, request.FILES)
 
-    form = FeedbackForm(request.POST, request.FILES)
-    if not form.is_valid():
-        return render(request, 'feedback/feedback.html', {'form': form})
+        if all(
+            [
+                author_form.is_valid(),
+                feedback_form.is_valid(),
+                files_form.is_valid(),
+            ],
+        ):
+            author = author_form.save()
+            feedback = feedback_form.save(commit=False)
+            feedback.personal_data = author
+            feedback.save()
 
-    name = form.cleaned_data.get('name')
-    mail = form.cleaned_data.get('mail')
-    text = form.cleaned_data.get('text') or 'текста не было'
+            for f in files_form.cleaned_data.get('files', []):
+                FeedbackFile.objects.create(feedback=feedback, file=f)
 
-    personal_data = _get_personal_data(mail, name)
+            send_mail(
+                'Ваше обращение получено',
+                feedback.text,
+                settings.DJANGO_MAIL,
+                [author.mail],
+                fail_silently=False,
+            )
 
-    _save_feedback_and_files(
-        form,
-        personal_data,
-        request.FILES.getlist('files'),
+            messages.success(request, 'Форма успешно отправлена.')
+            return redirect('feedback:feedback')
+    else:
+        author_form = AuthorForm()
+        feedback_form = FeedbackForm()
+        files_form = FilesForm()
+
+    forms = [author_form, feedback_form, files_form]
+
+    return render(
+        request,
+        'feedback/feedback.html',
+        {
+            'author_form': author_form,
+            'feedback_form': feedback_form,
+            'files_form': files_form,
+            'forms': forms,
+        },
     )
-
-    if not _send_confirmation_email(mail, text):
-        messages.warning(
-            request,
-            'Форма сохранена, но не удалось отправить подтверждение на email.',
-        )
-
-    messages.success(request, 'Форма успешно отправлена.')
-    return redirect('feedback:feedback')

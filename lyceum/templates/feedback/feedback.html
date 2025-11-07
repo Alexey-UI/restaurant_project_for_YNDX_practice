@@ -13,54 +13,68 @@
       {% endfor %}
     {% endif %}
 
-    {% if form.non_field_errors %}
-      <div class="notice error">
-        {{ form.non_field_errors }}
-      </div>
-    {% endif %}
+    {% for f in forms %}
+      {% if f.non_field_errors %}
+        <div class="notice error">
+          {{ f.non_field_errors }}
+        </div>
+      {% endif %}
+    {% endfor %}
 
     <form method="post" enctype="multipart/form-data" novalidate class="feedback-form" action="{% url 'feedback:feedback' %}">
       {% csrf_token %}
 
-      <div class="form-row">
-        {{ form.name.label_tag }}
-        {{ form.name }}
-        {% if form.name.errors %}
-          <div class="field-errors">{{ form.name.errors|striptags }}</div>
-        {% elif form.name.help_text %}
-          <div class="field-help">{{ form.name.help_text }}</div>
-        {% endif %}
-      </div>
+      <fieldset class="form-section">
+        <legend>{% trans "Ваши данные" %}</legend>
 
-      <div class="form-row">
-        {{ form.mail.label_tag }}
-        {{ form.mail }}
-        {% if form.mail.errors %}
-          <div class="field-errors">{{ form.mail.errors|striptags }}</div>
-        {% elif form.mail.help_text %}
-          <div class="field-help">{{ form.mail.help_text }}</div>
-        {% endif %}
-      </div>
+        <div class="form-row">
+          {{ author_form.name.label_tag }}
+          {{ author_form.name }}
+          {% if author_form.name.errors %}
+            <div class="field-errors">{{ author_form.name.errors|striptags }}</div>
+          {% elif author_form.name.help_text %}
+            <div class="field-help">{{ author_form.name.help_text }}</div>
+          {% endif %}
+        </div>
 
-      <div class="form-row">
-        {{ form.text.label_tag }}
-        {{ form.text }}
-        {% if form.text.errors %}
-          <div class="field-errors">{{ form.text.errors|striptags }}</div>
-        {% elif form.text.help_text %}
-          <div class="field-help">{{ form.text.help_text }}</div>
-        {% endif %}
-      </div>
+        <div class="form-row">
+          {{ author_form.mail.label_tag }}
+          {{ author_form.mail }}
+          {% if author_form.mail.errors %}
+            <div class="field-errors">{{ author_form.mail.errors|striptags }}</div>
+          {% elif author_form.mail.help_text %}
+            <div class="field-help">{{ author_form.mail.help_text }}</div>
+          {% endif %}
+        </div>
+      </fieldset>
 
-      <div class="form-row">
-        {{ form.files.label_tag }}
-        {{ form.files }}
-        {% if form.files.errors %}
-          <div class="field-errors">{{ form.files.errors|striptags }}</div>
-        {% elif form.files.help_text %}
-          <div class="field-help">{{ form.files.help_text }}</div>
-        {% endif %}
-      </div>
+      <fieldset class="form-section">
+        <legend>{% trans "Содержание обращения" %}</legend>
+
+        <div class="form-row">
+          {{ feedback_form.text.label_tag }}
+          {{ feedback_form.text }}
+          {% if feedback_form.text.errors %}
+            <div class="field-errors">{{ feedback_form.text.errors|striptags }}</div>
+          {% elif feedback_form.text.help_text %}
+            <div class="field-help">{{ feedback_form.text.help_text }}</div>
+          {% endif %}
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend>{% trans "Файлы (по желанию)" %}</legend>
+
+        <div class="form-row">
+          {{ files_form.files.label_tag }}
+          {{ files_form.files }}
+          {% if files_form.files.errors %}
+            <div class="field-errors">{{ files_form.files.errors|striptags }}</div>
+          {% elif files_form.files.help_text %}
+            <div class="field-help">{{ files_form.files.help_text }}</div>
+          {% endif %}
+        </div>
+      </fieldset>
 
       <div class="form-actions">
         <button type="submit" class="btn-primary">{% trans "Отправить" %}</button>

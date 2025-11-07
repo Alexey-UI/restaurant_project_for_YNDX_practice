@@ -1,8 +1,8 @@
-__all__ = ['FeedbackForm']
+__all__ = ['AuthorForm', 'FeedbackForm', 'FilesForm']
 
 from django import forms
 
-from feedback.models import Feedback
+from feedback.models import Feedback, FeedbackPersonalData
 
 
 class MultipleFileInput(forms.ClearableFileInput):
@@ -19,24 +19,35 @@ class MultiFileField(forms.FileField):
 
         cleaned_files = []
         for f in data:
-            cleaned_files.append(forms.FileField.clean(self, f, initial))
+            cleaned_files.append(super().clean(f, initial))
 
         return cleaned_files
 
 
-class FeedbackForm(forms.ModelForm):
-    name = forms.CharField(label='имя', required=False)
-    mail = forms.EmailField(label='почта')
-    files = MultiFileField(
-        widget=MultipleFileInput(attrs={'multiple': True}),
-        required=False,
-        label='Прикрепите файлы, если надо',
-        help_text='Допустимо прикрепить несколько файлов',
-    )
+class AuthorForm(forms.ModelForm):
+    class Meta:
+        model = FeedbackPersonalData
+        fields = ['name', 'mail']
+        labels = {
+            'name': 'Имя',
+            'mail': 'Почта',
+        }
+        help_texts = {
+            'mail': 'Введите корректный адрес электронной почты',
+        }
 
+    def clean_mail(self):
+        mail = self.cleaned_data.get('mail')
+        if mail:
+            return mail.strip()
+
+        return mail
+
+
+class FeedbackForm(forms.ModelForm):
     class Meta:
         model = Feedback
-        fields = ['text']
+        exclude = ['status', 'personal_data', 'created_on']
         labels = {
             'text': 'Что не так, брат?',
         }
@@ -46,32 +57,14 @@ class FeedbackForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        self.fields['name'].required = False
-
         for field in self.visible_fields():
             field.field.widget.attrs['class'] = 'form-control'
 
-    # def save(self, commit=True):
-    #     name = self.cleaned_data.get('name')
-    #     mail = self.cleaned_data.get('mail')
-    #     text = self.cleaned_data.get('text')
 
-    #     personal_data, _ = FeedbackPersonalData.objects.get_or_create(
-    #         mail=mail,
-    #         defaults={'name': name},
-    #     )
-
-    #     feedback = Feedback.objects.create(
-    #         text=text,
-    #         personal_data=personal_data,
-    #     )
-
-    #     return feedback
-
-    def clean_mail(self):
-        mail = self.cleaned_data.get('mail')
-        if mail:
-            return mail.strip().lower()
-
-        return mail
+class FilesForm(forms.Form):
+    files = MultiFileField(
+        widget=MultipleFileInput(attrs={'multiple': True}),
+        required=False,
+        label='Прикрепите файлы, если надо',
+        help_text='Можно прикрепить несколько файлов',
+    )

@@ -14,7 +14,7 @@ from django.urls import reverse
 
 
 from feedback.admin import FeedbackAdmin
-from feedback.forms import FeedbackForm
+from feedback.forms import AuthorForm, FeedbackForm, FilesForm
 from feedback.models import (
     Feedback,
     FeedbackFile,
@@ -30,7 +30,12 @@ class FeedbackTests(TestCase):
 
     def test_form_in_context(self):
         response = self.client.get(reverse('feedback:feedback'))
-        self.assertIn('form', response.context)
+        self.assertIn('author_form', response.context)
+        self.assertIn('feedback_form', response.context)
+        self.assertIn('files_form', response.context)
+        self.assertIsInstance(response.context['author_form'], AuthorForm)
+        self.assertIsInstance(response.context['feedback_form'], FeedbackForm)
+        self.assertIsInstance(response.context['files_form'], FilesForm)
 
     def test_form_labels_and_help_texts(self):
         form = FeedbackForm()
@@ -87,15 +92,33 @@ class FeedbackTests(TestCase):
         response = self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(response.status_code, 200)
 
-        form = response.context['form']
-        self.assertFalse(form.is_valid())
+        author_form = response.context['author_form']
+        feedback_form = response.context['feedback_form']
 
-        self.assertFormError(form, 'mail', 'Enter a valid email address.')
-        self.assertFormError(form, 'text', 'This field is required.')
+        self.assertFalse(author_form.is_valid())
+        self.assertFalse(feedback_form.is_valid())
+
+        self.assertIn('Enter a valid email address.', str(author_form.errors))
+        self.assertIn('This field is required.', str(feedback_form.errors))
 
         self.assertContains(response, 'field-errors')
 
-    def test_feedback_and_personal_data_created_in_db_after_post(self):
+    def test_feedback_created_in_db_after_post(self):
+        data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}
+        response = self.client.post(reverse('feedback:feedback'), data)
+        self.assertEqual(response.status_code, 302)
+
+        pdatas = FeedbackPersonalData.objects.all()
+        pdata = pdatas.first()
+
+        feedbacks = Feedback.objects.all()
+        self.assertEqual(feedbacks.count(), 1)
+        fb = feedbacks.first()
+        self.assertEqual(fb.personal_data, pdata)
+        self.assertEqual(fb.status, Feedback.Status.RECEIVED)
+        self.assertEqual(fb.text, 'Hello')
+
+    def test_personal_data_created_in_db_after_post(self):
         data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}
         response = self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(response.status_code, 302)
@@ -105,13 +128,6 @@ class FeedbackTests(TestCase):
         pdata = pdatas.first()
         self.assertEqual(pdata.name, 'Putin')
         self.assertEqual(pdata.mail, 'red@kremlin.com')
-
-        feedbacks = Feedback.objects.all()
-        self.assertEqual(feedbacks.count(), 1)
-        fb = feedbacks.first()
-        self.assertEqual(fb.personal_data, pdata)
-        self.assertEqual(fb.status, Feedback.Status.RECEIVED)
-        self.assertEqual(fb.text, 'Hello')
 
     def test_feedback_status_default_value(self):
         pd = FeedbackPersonalData.objects.create(

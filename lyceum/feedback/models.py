@@ -4,10 +4,6 @@ from django.conf import settings
 from django.db import models
 
 
-def feedback_upload_path(instance, filename):
-    return f'uploads/{instance.feedback.id}/{filename}'
-
-
 class FeedbackPersonalData(models.Model):
     name = models.CharField(max_length=100, verbose_name='имя', blank=True)
     mail = models.EmailField(verbose_name='почта', unique=True)
@@ -16,6 +12,9 @@ class FeedbackPersonalData(models.Model):
         verbose_name = 'персональные данные'
         verbose_name_plural = 'персональные данные'
 
+    def __str__(self):
+        return f'{self.name or "Без имени"} ({self.mail})'
+
 
 class Feedback(models.Model):
     class Status(models.TextChoices):
@@ -23,9 +22,9 @@ class Feedback(models.Model):
         IN_PROGRESS = 'в обработке'
         ANSWERED = 'ответ дан'
 
-    personal_data = models.ForeignKey(
+    personal_data = models.OneToOneField(
         FeedbackPersonalData,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='feedbacks',
         null=True,
         verbose_name='персональные данные',
@@ -59,8 +58,12 @@ class FeedbackFile(models.Model):
         related_name='files',
         verbose_name='фидбек',
     )
+
+    def upload_path(self, filename):
+        return f'uploads/{self.feedback.id}/{filename}'
+
     file = models.FileField(
-        upload_to=feedback_upload_path,
+        upload_to=upload_path,
         verbose_name='файл',
     )
 
@@ -104,3 +107,8 @@ class StatusLog(models.Model):
             f'{self.feedback} — {self.from_field} --> {self.to} '
             f'({self.timestamp:%Y-%m-%d %H:%M})'
         )
+
+
+# для совместимости
+def feedback_upload_path(instance, filename):
+    return f'uploads/{instance.feedback.id}/{filename}'
