@@ -20,12 +20,7 @@ class PersonalDataAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'mail')
     search_fields = ('name', 'mail')
 
-    def get_actions(self, request):
-        actions = super().get_actions(request)
-        if 'delete_selected' in actions:
-            del actions['delete_selected']
-
-        return actions
+    actions = None
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -36,6 +31,7 @@ class PersonalDataAdmin(admin.ModelAdmin):
 
 class FeedbackFileInline(admin.TabularInline):
     model = FeedbackFile
+    can_delete = False
     extra = 0
 
 
@@ -72,12 +68,7 @@ class StatusLogAdmin(admin.ModelAdmin):
     )
     readonly_fields = ('timestamp',)
 
-    def get_actions(self, request):
-        actions = super().get_actions(request)
-        if 'delete_selected' in actions:
-            del actions['delete_selected']
-
-        return actions
+    actions = None
 
     def has_delete_permission(self, request, obj=None):
         return False
