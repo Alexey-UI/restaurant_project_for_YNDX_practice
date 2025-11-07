@@ -12,6 +12,7 @@ from feedback.models import FeedbackFile
 def _process_valid_forms(author_form, feedback_form, files_form, request):
     files = files_form.cleaned_data.get('files', [])
 
+    #  а это стандартный путь создания модели
     author = author_form.save()
     feedback = feedback_form.save(commit=False)
     feedback.personal_data = author
@@ -33,6 +34,7 @@ def _process_valid_forms(author_form, feedback_form, files_form, request):
 
 
 def feedback(request):
+    # это надо, чтобы безопастно было
     author_form = AuthorForm(request.POST or None)
     feedback_form = FeedbackForm(request.POST or None)
     files_form = FilesForm(request.POST or None, request.FILES or None)
