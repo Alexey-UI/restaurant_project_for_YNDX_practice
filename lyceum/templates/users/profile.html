@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Мой профиль</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <h3>Личные данные</h3>
+  {{ user_form.as_p }}
+  <h3>Профиль</h3>
+  {{ profile_form.as_p }}
+  <button type="submit">Сохранить</button>
+</form>
+
+<form method="post" action="{% url 'homepage:coffee' %}">
+  {% csrf_token %}
+  <button type="submit">Выпить кофе</button>
+</form>
+
+<p>Вы выпивали кофе {{ request.user.profile.coffee_count }} раз.</p>
+{% endblock %}

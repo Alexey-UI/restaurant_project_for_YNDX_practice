@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy
 from dotenv import load_dotenv
 
@@ -34,6 +35,7 @@ INSTALLED_APPS = [
     'homepage.apps.HomepageConfig',
     'download.apps.DownloadConfig',
     'feedback.apps.FeedbackConfig',
+    'users.apps.UsersConfig',
     # допы
     'django_ckeditor_5',
     'django_cleanup.apps.CleanupConfig',
@@ -168,3 +170,19 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOCALE_PATHS = [
     BASE_DIR / 'lyceum' / 'locale',
 ]
+
+
+LOGIN_URL = reverse_lazy('users:login')
+LOGIN_REDIRECT_URL = reverse_lazy('users:profile')
+LOGOUT_REDIRECT_URL = reverse_lazy('users:login')
+
+DJANGO_DEFAULT_USER_IS_ACTIVE = os.getenv(
+    'DJANGO_DEFAULT_USER_IS_ACTIVE',
+    None,
+)
+if DJANGO_DEFAULT_USER_IS_ACTIVE is not None:
+    DEFAULT_USER_IS_ACTIVE = (
+        DJANGO_DEFAULT_USER_IS_ACTIVE.lower() in TRUTHY_VALUES
+    )
+else:
+    DEFAULT_USER_IS_ACTIVE = DEBUG

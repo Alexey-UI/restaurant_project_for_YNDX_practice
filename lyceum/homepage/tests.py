@@ -18,8 +18,8 @@ class HomepageURLTests(TestCase):
             (lambda: reverse('homepage:main'), HTTPStatus.OK, None),
             (
                 lambda: reverse('homepage:coffee'),
-                HTTPStatus.IM_A_TEAPOT,
-                'Я чайник',
+                302,
+                '',
             ),
         ],
     )

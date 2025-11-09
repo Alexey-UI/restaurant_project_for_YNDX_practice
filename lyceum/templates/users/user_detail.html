@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Профиль {{ user_obj.username }}</h1>
+<p>Почта: {{ user_obj.email|default:"не указано" }}</p>
+<p>Имя: {{ user_obj.first_name|default:"<span style=color:gray>не указано</span>"|safe }}</p>
+<p>Фамилия: {{ user_obj.last_name|default:"<span style=color:gray>не указано</span>"|safe }}</p>
+<p>День рождения: {{ user_obj.profile.birthday|default:"не указано" }}</p>
+<p>Аватар:
+  {% if user_obj.profile.image %}
+    <img src="{{ user_obj.profile.image.url }}" width="120"/>
+  {% else %}
+    нет
+  {% endif %}
+</p>
+<p>Сколько раз пытался выпить кофе: {{ user_obj.profile.coffee_count }}</p>
+{% endblock %}

@@ -9,6 +9,8 @@ app_name = 'lyceum'
 urlpatterns = [
     path('about/', include('about.urls')),
     path('admin/', admin.site.urls),
+    path('auth/', include('users.urls')),
+    path('auth/', include('django.contrib.auth.urls')),
     path('catalog/', include('catalog.urls')),
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     path('download/', include('download.urls')),

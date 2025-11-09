@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Активные пользователи</h1>
+
+<ul style="list-style: none; padding: 0;">
+  {% for u in users %}
+    <li style="display: flex; align-items: center; margin-bottom: 10px;">
+
+      {% if u.profile.image %}
+        <img src="{{ u.profile.image.url }}" 
+          alt="Аватар {{ u.username }}" 
+          style="width:48px; height:48px; border-radius:50%; object-fit:cover; margin-right:10px;" />
+      {% else %}
+        <img src="{% static 'img/default_avatar.png' %}" 
+          alt="Без аватара" 
+          style="width:48px; height:48px; border-radius:50%; object-fit:cover; opacity:0.6; margin-right:10px;" />
+      {% endif %}
+
+      <div>
+        <a href="{% url 'users:user_detail' u.pk %}" 
+          style="font-weight:600; text-decoration:none; color:#007bff;">
+          {{ u.username }}
+        </a>
+        {% if u.profile.birthday %}
+          <span style="color:#666; font-size:0.9em;">
+            — {{ u.profile.birthday|date:"d M" }}
+          </span>
+        {% endif %}
+      </div>
+
+    </li>
+  {% empty %}
+    <li style="color:#888;">Нет пользователей</li>
+  {% endfor %}
+</ul>
+{% endblock %}

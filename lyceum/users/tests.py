@@ -1,0 +1,192 @@
+__all__ = ['UsersTests']
+
+from datetime import timedelta
+import shutil
+import tempfile
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core import mail
+from django.test import override_settings, TestCase
+from django.urls import reverse
+from django.utils import timezone
+from users.forms import ProfileForm, SignUpForm, UserProfileDataForm
+from users.models import Profile
+
+
+User = get_user_model()
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class UsersTests(TestCase):
+    def tearDown(self):
+        shutil.rmtree(settings.MEDIA_ROOT, ignore_errors=True)
+
+    def test_signup_page_contains_form(self):
+        response = self.client.get(reverse('users:signup'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('form', response.context)
+        self.assertIsInstance(response.context['form'], SignUpForm)
+
+    def test_signup_form_labels(self):
+        form = SignUpForm()
+        self.assertEqual(form.fields['email'].label, 'Почта')
+        self.assertEqual(form.fields['password1'].label, 'Пароль')
+        self.assertEqual(form.fields['password2'].label, 'Повторите пароль')
+
+    def test_signup_password_mismatch_error(self):
+        form = SignUpForm(
+            data={
+                'username': 'ZV',
+                'email': 'zvzvz@pochta.ru',
+                'password1': '12345',
+                'password2': '54321',
+            },
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn('Пароли не совпадают', str(form.errors))
+
+    def test_signup_creates_inactive_user_and_sends_email(self):
+        data = {
+            'username': 'ivan',
+            'email': 'vanusha@poshta.com',
+            'password1': 'qwerty',
+            'password2': 'qwerty',
+        }
+
+        with self.settings(DEFAULT_USER_IS_ACTIVE=False):
+            response = self.client.post(reverse('users:signup'), data)
+
+        self.assertRedirects(response, reverse('users:signup_done'))
+        user = User.objects.get(username='ivan')
+        self.assertFalse(user.is_active)
+
+        self.assertEqual(len(mail.outbox), 1)
+        email = mail.outbox[0]
+        self.assertIn('Активация аккаунта', email.subject)
+        self.assertIn('ivan', email.body)
+        self.assertIn(reverse('users:activate', args=['ivan']), email.body)
+
+    def test_signup_creates_active_user_if_setting_true(self):
+        data = {
+            'username': 'mirea',
+            'email': 'mirea@pochta.com',
+            'password1': '12345678',
+            'password2': '12345678',
+        }
+
+        with self.settings(DEFAULT_USER_IS_ACTIVE=True):
+            response = self.client.post(reverse('users:signup'), data)
+
+        self.assertRedirects(response, reverse('users:signup_done'))
+        user = User.objects.get(username='mirea')
+        self.assertTrue(user.is_active)
+        self.assertEqual(len(mail.outbox), 0, 'Писем быть не должно')
+
+    def test_signup_done_page_loads(self):
+        response = self.client.get(reverse('users:signup_done'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_activate_view_success(self):
+        user = User.objects.create_user(
+            username='HSE',
+            email='hse@hub.com',
+            password='12345',
+            is_active=False,
+        )
+
+        response = self.client.get(reverse('users:activate', args=['HSE']))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'users/activate_success.html')
+        user.refresh_from_db()
+        self.assertTrue(user.is_active)
+
+    def test_activate_already_active(self):
+        User.objects.create_user(
+            username='alex',
+            email='alex@ey.com',
+            password='123',
+            is_active=True,
+        )
+        response = self.client.get(reverse('users:activate', args=['alex']))
+        self.assertTemplateUsed(response, 'users/activate_already.html')
+
+    def test_activate_expired(self):
+        user = User.objects.create_user(
+            username='old',
+            email='old@example.com',
+            password='pass',
+            is_active=False,
+        )
+        user.date_joined = timezone.now() - timedelta(hours=13)
+        user.save()
+
+        response = self.client.get(reverse('users:activate', args=['old']))
+        self.assertTemplateUsed(response, 'users/activate_expired.html')
+        user.refresh_from_db()
+        self.assertFalse(user.is_active)
+
+    def test_user_list_shows_only_active_users(self):
+        u1 = User.objects.create_user(username='a', is_active=True)
+        u2 = User.objects.create_user(username='b', is_active=False)
+        response = self.client.get(reverse('users:user_list'))
+        users = response.context['users']
+        self.assertIn(u1, users)
+        self.assertNotIn(u2, users)
+        self.assertEqual(list(users), [u1])
+
+    def test_user_detail_view(self):
+        user = User.objects.create_user(username='voland')
+        response = self.client.get(reverse('users:user_detail', args=[user.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['user_obj'], user)
+
+    def test_profile_view_requires_login(self):
+        response = self.client.get(reverse('users:profile'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse('users:login'), response.url)
+
+    def test_profile_view_context_contains_forms(self):
+        user = User.objects.create_user(username='test', password='12345')
+        Profile.objects.get_or_create(user=user)
+        self.client.login(username='test', password='12345')
+
+        response = self.client.get(reverse('users:profile'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIsInstance(response.context['profile_form'], ProfileForm)
+        self.assertIsInstance(
+            response.context['user_form'],
+            UserProfileDataForm,
+        )
+
+    def test_profile_post_updates_data(self):
+        user = User.objects.create_user(
+            username='hedgehog', password='12345', email='hedge@hog.com',
+        )
+        Profile.objects.get_or_create(user=user)
+        self.client.login(username='hedgehog', password='12345')
+
+        data = {
+            'birthday': '1990-01-01',
+            'email': 'hedge@hog.com',
+            'first_name': 'hedge',
+            'last_name': 'hog',
+        }
+        response = self.client.post(reverse('users:profile'), data)
+        self.assertRedirects(response, reverse('users:profile'))
+
+        user.refresh_from_db()
+        self.assertEqual(user.email, 'hedge@hog.com')
+        self.assertEqual(user.first_name, 'hedge')
+        self.assertEqual(user.last_name, 'hog')
+        self.assertEqual(str(user.profile.birthday), '1990-01-01')
+
+    def test_profile_form_errors_displayed(self):
+        user = User.objects.create_user(username='DimaD', password='12345')
+        Profile.objects.get_or_create(user=user)
+        self.client.login(username='DimaD', password='12345')
+
+        data = {'birthday': 'не дата'}
+        response = self.client.post(reverse('users:profile'), data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Enter a valid date')
