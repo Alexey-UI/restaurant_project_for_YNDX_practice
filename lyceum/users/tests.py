@@ -137,7 +137,9 @@ class UsersTests(TestCase):
 
     def test_user_detail_view(self):
         user = User.objects.create_user(username='voland')
-        response = self.client.get(reverse('users:user_detail', args=[user.pk]))
+        response = self.client.get(
+            reverse('users:user_detail', args=[user.pk]),
+        )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['user_obj'], user)
 
@@ -161,7 +163,9 @@ class UsersTests(TestCase):
 
     def test_profile_post_updates_data(self):
         user = User.objects.create_user(
-            username='hedgehog', password='12345', email='hedge@hog.com',
+            username='hedgehog',
+            password='12345',
+            email='hedge@hog.com',
         )
         Profile.objects.get_or_create(user=user)
         self.client.login(username='hedgehog', password='12345')

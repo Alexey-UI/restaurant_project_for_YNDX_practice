@@ -71,7 +71,9 @@ class ActivateView(View):
         now = timezone.now()
         if now - created > timedelta(hours=12):
             return render(
-                request, 'users/activate_expired.html', {'user': user},
+                request,
+                'users/activate_expired.html',
+                {'user': user},
             )
 
         user.is_active = True
