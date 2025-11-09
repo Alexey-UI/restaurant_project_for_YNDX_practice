@@ -13,7 +13,7 @@
       {% endfor %}
     {% endif %}
 
-    {% for f in forms %}
+    {% for f in form %}
       {% if f.non_field_errors %}
         <div class="notice error">
           {{ f.non_field_errors }}

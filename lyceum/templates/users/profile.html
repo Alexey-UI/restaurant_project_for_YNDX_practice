@@ -1,14 +1,60 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Мой профиль</h1>
+
 <form method="post" enctype="multipart/form-data">
   {% csrf_token %}
+
   <h3>Личные данные</h3>
-  {{ user_form.as_p }}
+
+  {% for field in user_form %}
+    <div>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}
+        <small>{{ field.help_text }}</small>
+      {% endif %}
+      {% for error in field.errors %}
+        <div class="errorlist">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
   <h3>Профиль</h3>
-  {{ profile_form.as_p }}
+
+  {% for field in profile_form %}
+    <div>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}
+        <small>{{ field.help_text }}</small>
+      {% endif %}
+      {% for error in field.errors %}
+        <div class="errorlist">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  {% if user_form.non_field_errors %}
+    <div class="errorlist">
+      {% for error in user_form.non_field_errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if profile_form.non_field_errors %}
+    <div class="errorlist">
+      {% for error in profile_form.non_field_errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <button type="submit">Сохранить</button>
 </form>
+
+<hr>
 
 <form method="post" action="{% url 'homepage:coffee' %}">
   {% csrf_token %}
@@ -16,4 +62,5 @@
 </form>
 
 <p>Вы выпивали кофе {{ request.user.profile.coffee_count }} раз.</p>
+
 {% endblock %}

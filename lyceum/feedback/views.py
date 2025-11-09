@@ -62,6 +62,6 @@ def feedback(request):
             'author_form': author_form,
             'feedback_form': feedback_form,
             'files_form': files_form,
-            'forms': forms,
+            'form': forms,
         },
     )

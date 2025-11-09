@@ -1,3 +1,6 @@
+__all__ = ['Profile']
+
+
 import time
 
 from django.conf import settings

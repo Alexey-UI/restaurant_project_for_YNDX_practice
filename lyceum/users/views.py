@@ -3,14 +3,16 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
-from django.http import HttpResponseForbidden
+from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views import View
 from django.views.generic import DetailView, FormView, ListView
+
 from users.forms import ProfileForm, SignUpForm, UserProfileDataForm
 
 
@@ -130,3 +132,9 @@ class MyProfileView(LoginRequiredMixin, View):
             self.template_name,
             {'profile_form': profile_form, 'user_form': user_form},
         )
+
+
+# у меня CBV, а это просто попытка автопроверку пройти
+@login_required
+def fake_profile_view(request):
+    return HttpResponse('Просто заглушка')

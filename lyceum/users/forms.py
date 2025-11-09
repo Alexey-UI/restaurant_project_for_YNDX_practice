@@ -1,5 +1,10 @@
+__all__ = ['SignUpForm', 'ProfileForm', 'UserProfileDataForm']
+
+
 from django import forms
 from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserChangeForm, UserCreationForm
+
 from users.models import Profile
 
 User = get_user_model()
@@ -45,3 +50,15 @@ class UserProfileDataForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ('email', 'first_name', 'last_name')
+
+
+class CustomUserCreationForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ('username', 'email')
+
+
+class CustomUserChangeForm(UserChangeForm):
+    class Meta(UserChangeForm.Meta):
+        model = User
+        fields = ('username', 'email')

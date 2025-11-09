@@ -5,7 +5,7 @@ from http import HTTPStatus
 from django.contrib.auth.decorators import login_required
 from django.db.models import Prefetch
 from django.http import HttpResponse, HttpResponseNotAllowed
-from django.shortcuts import redirect, render
+from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from catalog.models import Item, Tag
@@ -63,13 +63,7 @@ def main(request):
 
 @login_required
 def coffee(request):
-    if request.method == 'POST':
-        profile = request.user.profile
-        profile.coffee_count = profile.coffee_count + 1
-        profile.save(update_fields=['coffee_count'])
-        return redirect('users:profile')
-
-    return HttpResponse(
-        'Я чайник',
-        status=HTTPStatus.IM_A_TEAPOT,
-    )
+    profile = request.user.profile
+    profile.coffee_count += 1
+    profile.save(update_fields=['coffee_count'])
+    return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
