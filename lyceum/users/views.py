@@ -2,7 +2,7 @@ __all__ = ()
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
@@ -13,7 +13,12 @@ from django.utils import timezone
 from django.views import View
 from django.views.generic import DetailView, FormView, ListView
 
-from users.forms import ProfileForm, SignUpForm, UserProfileDataForm
+from users.forms import (
+    EmailOrUsernameAuthenticationForm,
+    ProfileForm,
+    SignUpForm,
+    UserProfileDataForm,
+)
 
 
 User = get_user_model()
@@ -132,6 +137,21 @@ class MyProfileView(LoginRequiredMixin, View):
             self.template_name,
             {'profile_form': profile_form, 'user_form': user_form},
         )
+
+
+def login_view(request):
+    form = EmailOrUsernameAuthenticationForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.get_user()
+        login(request, user)
+        return redirect(reverse('homepage:main'))
+
+    return render(request, 'users/login.html', {'form': form})
+
+
+def logout_view(request):
+    logout(request)
+    return redirect(reverse('homepage:main'))
 
 
 # у меня CBV, а это просто попытка автопроверку пройти

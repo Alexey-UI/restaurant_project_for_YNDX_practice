@@ -4,7 +4,12 @@ __all__ = ()
 import time
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import models
+
+from users.managers import UserManager
+
+BaseUser = get_user_model()
 
 
 class Profile(models.Model):
@@ -27,3 +32,15 @@ class Profile(models.Model):
 
     def __str__(self):
         return f'Profile for {self.user.username}'
+
+
+class User(BaseUser):
+    objects = UserManager()
+
+    class Meta:
+        proxy = True
+        verbose_name = 'пользователь'
+        verbose_name_plural = 'пользователи'
+
+    def __str__(self):
+        return self.username or self.email

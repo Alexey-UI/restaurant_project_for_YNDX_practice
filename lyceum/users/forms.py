@@ -2,7 +2,7 @@ __all__ = ()
 
 
 from django import forms
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
 from users.models import Profile
@@ -76,6 +76,40 @@ class ProfileForm(forms.ModelForm):
             obj.save()
 
         return obj
+
+
+class EmailOrUsernameAuthenticationForm(forms.Form):
+    login = forms.CharField(label='логин или почта')
+    password = forms.CharField(widget=forms.PasswordInput, label='пароль')
+
+    def clean(self):
+        cleaned_data = super().clean()
+        login = cleaned_data.get('login')
+        password = cleaned_data.get('password')
+
+        if login and password:
+            user = self._authenticate_user(login, password)
+            if not user:
+                raise forms.ValidationError('Неверные логин или пароль.')
+
+            self.user = user
+
+        return cleaned_data
+
+    def _authenticate_user(self, login, password):
+        user = authenticate(username=login, password=password)
+        if user:
+            return user
+
+        try:
+            username = User.objects.get(email__iexact=login).username
+        except User.DoesNotExist:
+            return None
+
+        return authenticate(username=username, password=password)
+
+    def get_user(self):
+        return getattr(self, 'user', None)
 
 
 class UserProfileDataForm(forms.ModelForm):

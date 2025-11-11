@@ -196,3 +196,30 @@ class UsersTests(TestCase):
         response = self.client.post(reverse('users:profile'), data)
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertContains(response, 'Enter a valid date')
+
+
+class AuthTests(TestCase):
+    def setUp(self):
+        self.password = 'test1234'
+        self.user = User.objects.create_user(
+            username='tester',
+            email='tester@mail.ru',
+            password=self.password,
+            is_active=True,
+        )
+
+    def test_login_by_username(self):
+        response = self.client.post(
+            reverse('users:login'),
+            {'login': 'tester', 'password': self.password},
+        )
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
+        self.assertIn('_auth_user_id', self.client.session)
+
+    def test_login_by_email(self):
+        response = self.client.post(
+            reverse('users:login'),
+            {'login': 'tester@mail.ru', 'password': self.password},
+        )
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
+        self.assertIn('_auth_user_id', self.client.session)

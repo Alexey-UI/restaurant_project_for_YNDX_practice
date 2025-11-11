@@ -1,9 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Войти</h1>
-<form method="post">
+<form method="post" action="{% url 'users:login' %}">
   {% csrf_token %}
-  {{ form.as_p }}
+  {{ form.non_field_errors }}
+  <div>
+    <label for="{{ form.login.id_for_label }}">{{ form.login.label }}</label>
+    {{ form.login }}
+  </div>
+  <div>
+    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+    {{ form.password }}
+  </div>
   <button type="submit">Войти</button>
 </form>
 {% endblock %}
