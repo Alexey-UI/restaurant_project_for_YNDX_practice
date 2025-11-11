@@ -53,7 +53,8 @@ def _is_empty_dir(dirnames, filenames):
 
 
 def _try_remove_dir(dirpath):
+    path = Path(dirpath)
     try:
-        os.rmdir(dirpath)
-    except Exception:
+        path.rmdir()
+    except OSError:
         return

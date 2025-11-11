@@ -61,6 +61,9 @@ def main(request):
 
 
 def coffee(request):
+    if not request.user.is_authenticated:
+        return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+
     profile = request.user.profile
     profile.coffee_count += 1
     profile.save(update_fields=['coffee_count'])

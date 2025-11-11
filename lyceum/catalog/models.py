@@ -1,6 +1,6 @@
 __all__ = ()
 
-
+from django.contrib import admin
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.functions import Now
@@ -132,6 +132,7 @@ class MainImage(ImageAbstractModel):
         verbose_name = 'главная картинка'
         verbose_name_plural = 'главные картинки'
 
+    @admin.display(description='Главное изображение')
     def get_thumbnail_300(self):
         if self.image:
             thumb = get_thumbnail(

@@ -11,9 +11,9 @@ from django.utils._os import safe_join
 
 
 def download_image(request, path):
-    file_path = unquote(path)
+    file_path = Path(unquote(path))
 
-    if os.path.isabs(file_path):
+    if file_path.is_absolute():
         raise Http404('давай, отдыхай')
 
     try:

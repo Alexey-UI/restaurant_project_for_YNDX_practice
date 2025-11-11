@@ -46,11 +46,16 @@ class SignUpForm(forms.ModelForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = (
-            PROFILE_FIELD_BIRTHDAY,
-            PROFILE_FIELD_IMAGE,
-            PROFILE_FIELD_COFFEE,
-        )
+        fields = [
+            Profile.birthday.field.name,
+            Profile.image.field.name,
+            Profile.coffee_count.field.name,
+        ]
+        labels = {
+            Profile.birthday.field.name: 'Дата рождения',
+            Profile.image.field.name: 'Аватарка',
+            Profile.coffee_count.field.name: 'Счетчик кофе',
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

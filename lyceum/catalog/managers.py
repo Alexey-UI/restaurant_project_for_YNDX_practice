@@ -50,9 +50,9 @@ class ItemQuerySet(models.QuerySet):
 
         if min_id is None:
             return self.none()
-        else:
-            random_ids = {randint(min_id, max_id) for _ in range(5)}
-            return items.filter(id__in=random_ids)[:5]
+
+        random_ids = {randint(min_id, max_id) for _ in range(5)}
+        return items.filter(id__in=random_ids)[:5]
 
     def friday_items(self):
         return (
