@@ -1,4 +1,5 @@
-__all__ = ['UsersConfig']
+__all__ = ()
+
 
 from django.apps import AppConfig
 

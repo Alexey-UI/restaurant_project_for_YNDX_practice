@@ -1,8 +1,7 @@
-__all__ = ['main', 'coffee', 'echo', 'echo_submit']
+__all__ = ()
 
 from http import HTTPStatus
 
-from django.contrib.auth.decorators import login_required
 from django.db.models import Prefetch
 from django.http import HttpResponse, HttpResponseNotAllowed
 from django.shortcuts import render
@@ -61,7 +60,6 @@ def main(request):
     return render(request, 'homepage/homepage.html', {'items': items})
 
 
-@login_required
 def coffee(request):
     profile = request.user.profile
     profile.coffee_count += 1

@@ -4,16 +4,16 @@
 {% block title %}{{ item.name }}{% endblock %}
 
 {% block content %}
-{% comment %} <!-- для себя -->
-<div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; color: black">
+
+{% comment %} <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; color: black">
     <strong>отладочка:</strong><br>
     item.main_image: {{ item.main_image }}<br>
     item.main_image.image: {{ item.main_image.image }}<br>
     item.main_image.image.name: <strong>"{{ item.main_image.image.name }}"</strong><br>
     item.main_image.image.url: {{ item.main_image.image.url }}<br>
     Полная ссылка: <strong>"{% url 'download:download_image' item.main_image.image.name %}"</strong>
-</div>
-<!-- конец отсебятины --> {% endcomment %}
+</div> {% endcomment %}
+
 <div class="item-detail">
   <div class="item-detail_info">
     {% if item.main_image %}

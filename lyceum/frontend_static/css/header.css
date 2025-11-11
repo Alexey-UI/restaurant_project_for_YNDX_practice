@@ -173,11 +173,13 @@
   background: none;
   border: none;
   cursor: pointer;
+  z-index: 10000;
 }
 
 .burger span {
   display: block;
   height: 3px;
+  width: 40px;
   background: #fff;
   border-radius: 2px;
   transition: 0.3s ease;

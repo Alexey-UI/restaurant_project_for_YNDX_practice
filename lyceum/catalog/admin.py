@@ -1,10 +1,4 @@
-__all__ = [
-    'CategoryAdmin',
-    'TagAdmin',
-    'MainImageInline',
-    'ItemImageInline',
-    'ItemAdmin',
-]
+__all__ = ()
 
 from django.contrib import admin
 
@@ -78,7 +72,7 @@ class ItemAdmin(admin.ModelAdmin):
         'preview',
         catalog.models.Item.is_published.field.name,
     )
-    inlines = [MainImageInline, ItemImageInline]
+    inlines = (MainImageInline, ItemImageInline)
     list_editable = (catalog.models.Item.is_published.field.name,)
     list_display_links = (catalog.models.Item.name.field.name,)
     search_fields = (

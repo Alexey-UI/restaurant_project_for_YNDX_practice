@@ -1,4 +1,4 @@
-__all__ = []
+__all__ = ()
 from datetime import timedelta
 
 from django.conf import settings

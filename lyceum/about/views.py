@@ -1,4 +1,4 @@
-__all__ = ['description']
+__all__ = ()
 
 from django.shortcuts import render
 

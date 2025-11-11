@@ -12,6 +12,7 @@
 
 - [Python](https://www.python.org/downloads/) — версия 3.10 или выше  
 - [Git](https://git-scm.com/downloads)  
+- [GNU_gettext](https://mlocati.github.io/articles/gettext-iconv-windows.html) — но можно установить и через Chocolate или Git Bash
 - Django — автоматически установится из зависимостей  
 - pip — актуальная версия  
 - ОС — Linux / macOS (рекомендуется), Windows поддерживается

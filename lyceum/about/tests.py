@@ -1,4 +1,4 @@
-__all__ = ['AboutURLTests']
+__all__ = ()
 from http import HTTPStatus
 
 from django.test import Client, TestCase

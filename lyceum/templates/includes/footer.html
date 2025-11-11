@@ -5,16 +5,4 @@
     <span id="year">{% now "Y" %}</span>{% trans ". Ресторан грузинской кухни. Права вообще не защищены." %}
     <span id="server-time" data-server-time="{{ now|date:"c" }}" style="display:none"></span>
   </div>
-
-  <script>
-    (function() {
-      const serverIso = document.getElementById("server-time").dataset.serverTime;
-      const serverDate = new Date(serverIso);
-      const clientDate = new Date();
-      const diffHours = Math.abs(clientDate - serverDate) / (1000*60*60);
-      if (diffHours <= 24) {
-        document.getElementById("year").textContent = clientDate.getFullYear();
-      }
-    })();
-  </script>
 </footer>

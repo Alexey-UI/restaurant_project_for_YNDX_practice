@@ -1,8 +1,4 @@
-__all__ = [
-    'CategoryTests',
-    'ItemTest',
-    'NormalizedNameTest',
-]
+__all__ = ()
 
 
 from django.forms import ValidationError

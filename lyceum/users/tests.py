@@ -1,6 +1,7 @@
-__all__ = ['UsersTests']
+__all__ = ()
 
 from datetime import timedelta
+from http import HTTPStatus
 import shutil
 import tempfile
 
@@ -25,7 +26,7 @@ class UsersTests(TestCase):
 
     def test_signup_page_contains_form(self):
         response = self.client.get(reverse('users:signup'))
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertIn('form', response.context)
         self.assertIsInstance(response.context['form'], SignUpForm)
 
@@ -86,7 +87,7 @@ class UsersTests(TestCase):
 
     def test_signup_done_page_loads(self):
         response = self.client.get(reverse('users:signup_done'))
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
 
     def test_activate_view_success(self):
         user = User.objects.create_user(
@@ -97,7 +98,7 @@ class UsersTests(TestCase):
         )
 
         response = self.client.get(reverse('users:activate', args=['HSE']))
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertTemplateUsed(response, 'users/activate_success.html')
         user.refresh_from_db()
         self.assertTrue(user.is_active)
@@ -141,12 +142,12 @@ class UsersTests(TestCase):
         response = self.client.get(
             reverse('users:user_detail', args=[user.pk]),
         )
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.context['user_obj'], user)
 
     def test_profile_view_requires_login(self):
         response = self.client.get(reverse('users:profile'))
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertIn(reverse('users:login'), response.url)
 
     def test_profile_view_context_contains_forms(self):
@@ -155,7 +156,7 @@ class UsersTests(TestCase):
         self.client.login(username='test', password='12345')
 
         response = self.client.get(reverse('users:profile'))
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertIsInstance(response.context['profile_form'], ProfileForm)
         self.assertIsInstance(
             response.context['user_form'],
@@ -193,5 +194,5 @@ class UsersTests(TestCase):
 
         data = {'birthday': 'не дата'}
         response = self.client.post(reverse('users:profile'), data)
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertContains(response, 'Enter a valid date')

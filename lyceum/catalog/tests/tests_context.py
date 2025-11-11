@@ -1,4 +1,4 @@
-__all__ = ['ContextTests']
+__all__ = ()
 
 from django.db.models import QuerySet
 from django.test import TestCase

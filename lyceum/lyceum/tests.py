@@ -1,4 +1,4 @@
-__all__ = ['ReverseMiddlewareTests']
+__all__ = ()
 
 from django.http import HttpResponse
 from django.test import override_settings, RequestFactory, TestCase

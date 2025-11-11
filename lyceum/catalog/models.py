@@ -1,13 +1,13 @@
-__all__ = ['Category', 'Tag', 'Item', 'ItemImages', 'MainImage']
+__all__ = ()
 
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.db.models import Prefetch
 from django.db.models.functions import Now
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail, ImageField
 
+from catalog.managers import ItemManager
 from catalog.validators import ValidateMustContain
 from core.models import (
     ImageAbstractModel,
@@ -49,40 +49,8 @@ class Tag(
         verbose_name_plural = 'теги'
 
 
-class ItemManager(models.Manager):
-    def published(self):
-        queryset = self.get_queryset()
-        return (
-            queryset.filter(is_published=True, category__is_published=True)
-            .select_related('category')
-            .prefetch_related(
-                Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only('name', 'text', 'price', 'category__name')
-        )
-
-    def on_main(self):
-        return (
-            self.published()
-            .filter(is_on_main=True)
-            .select_related('main_image')
-            .only(
-                'id',
-                'name',
-                'text',
-                'price',
-                'category__name',
-                'main_image__image',
-            )
-        )
-
-
 class Item(IsPublishedAbstractModel, NameAbstractModel):
+    objects: ItemManager = ItemManager()
     text = CKEditor5Field(
         config_name='default',
         validators=[

@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nav.classList.toggle('open');
     });
 
-
+    // === дропДАУН ====
     document.querySelectorAll('.dropdown').forEach(dropdown => {
         const toggle = dropdown.querySelector('.dropdown-toggle');
         const menu = dropdown.querySelector('.dropdown-menu');
@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function update() {
+
         markAllHidden();
 
         // вычисляем индексы (по кругу)
@@ -139,4 +140,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     update();
     handleResize();
+
+    const serverIso = document.getElementById('server-time').serverTimeElem.dataset.serverTime;
+    const serverDate = new Date(serverIso);
+    const clientDate = new Date();
+    const diffHours = Math.abs(clientDate - serverDate) / (1000 * 60 * 60);
+    if (diffHours <= 24) {
+        document.getElementById("year").textContent = clientDate.getFullYear();
+    }
 });

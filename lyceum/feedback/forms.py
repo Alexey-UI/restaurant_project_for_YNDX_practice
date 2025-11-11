@@ -1,4 +1,4 @@
-__all__ = ['AuthorForm', 'FeedbackForm', 'FilesForm']
+__all__ = ()
 
 from django import forms
 

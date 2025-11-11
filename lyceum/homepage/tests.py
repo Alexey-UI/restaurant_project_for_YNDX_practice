@@ -1,4 +1,4 @@
-__all__ = ['HomepageURLTests']
+__all__ = ()
 
 from http import HTTPStatus
 

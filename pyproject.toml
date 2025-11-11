@@ -5,7 +5,7 @@ skip-string-normalization = true
 [tool.isort]
 profile = "black"
 case_sensitive = false
-known_first_party = ["about", "catalog", "core", "homepage"]
+known_first_party = ["about", "catalog", "core", "download", "feedback", "homepage", "lyceum", "users"]
 
 [tool.ruff.format]
 quote-style = "single"

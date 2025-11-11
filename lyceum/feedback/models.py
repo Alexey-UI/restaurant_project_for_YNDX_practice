@@ -1,4 +1,4 @@
-__all__ = ['FeedbackPersonalData', 'Feedback', 'FeedbackFile', 'StatusLog']
+__all__ = ()
 
 from django.conf import settings
 from django.db import models
@@ -72,28 +72,40 @@ class FeedbackFile(models.Model):
 
 
 class StatusLog(models.Model):
+    class Status(models.TextChoices):
+        RECEIVED = Feedback.Status.RECEIVED
+        IN_PROGRESS = Feedback.Status.IN_PROGRESS
+        ANSWERED = Feedback.Status.ANSWERED
+
     feedback = models.ForeignKey(
         Feedback,
         on_delete=models.CASCADE,
         related_name='status_logs',
+        verbose_name='обращение',
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
+        verbose_name='пользователь',
     )
-    timestamp = models.DateTimeField(auto_now_add=True)
+    timestamp = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='дата/время',
+    )
     from_field = models.CharField(
         max_length=20,
+        choices=Status.choices,
         db_column='from',
-        default='получено',
+        default=Status.RECEIVED,
         verbose_name='из статуса',
     )
     to = models.CharField(
         max_length=20,
+        choices=Status.choices,
         db_column='to',
-        default='получено',
+        default=Status.RECEIVED,
         verbose_name='в статус',
     )
 

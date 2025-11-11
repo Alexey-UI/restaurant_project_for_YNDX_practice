@@ -1,7 +1,4 @@
-__all__ = [
-    'CatalogURLTests',
-    'NecessaryWordsValidatorTests',
-]
+__all__ = ()
 
 from http import HTTPStatus
 

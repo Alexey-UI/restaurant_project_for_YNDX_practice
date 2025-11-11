@@ -73,3 +73,9 @@
   font-size: 1.05rem;
   color: #bf7d40;
 }
+
+.category-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

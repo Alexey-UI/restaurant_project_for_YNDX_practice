@@ -1,4 +1,4 @@
-__all__ = ['EchoForm']
+__all__ = ()
 
 from django import forms
 

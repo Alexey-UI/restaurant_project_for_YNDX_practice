@@ -1,6 +1,7 @@
-__all__ = ['FeedbackTests']
+__all__ = ()
 
 
+from http import HTTPStatus
 import shutil
 import tempfile
 
@@ -57,7 +58,7 @@ class FeedbackTests(TestCase):
         self.assertRedirects(response, reverse('feedback:feedback'))
 
         follow_response = self.client.get(reverse('feedback:feedback'))
-        self.assertEqual(follow_response.status_code, 200)
+        self.assertEqual(follow_response.status_code, HTTPStatus.OK)
 
     def test_redirect_after_post_and_message(self):
         data = {
@@ -72,7 +73,7 @@ class FeedbackTests(TestCase):
             follow=True,
         )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
 
         messages = list(response.context.get('messages') or [])
         self.assertTrue(messages, 'хотя бы 1 message')
@@ -114,7 +115,7 @@ class FeedbackTests(TestCase):
     def test_feedback_created_in_db_after_post(self):
         data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}
         response = self.client.post(reverse('feedback:feedback'), data)
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
 
         pdatas = FeedbackPersonalData.objects.all()
         pdata = pdatas.first()
@@ -129,7 +130,7 @@ class FeedbackTests(TestCase):
     def test_personal_data_created_in_db_after_post(self):
         data = {'name': 'Putin', 'mail': 'red@kremlin.com', 'text': 'Hello'}
         response = self.client.post(reverse('feedback:feedback'), data)
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
 
         pdatas = FeedbackPersonalData.objects.all()
         self.assertEqual(pdatas.count(), 1)
@@ -170,13 +171,13 @@ class FeedbackTests(TestCase):
             data,
             format='multipart',
         )
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertEqual(FeedbackFile.objects.count(), 2)
 
     def test_confirmation_email_sent(self):
         data = {'name': 'Lol', 'mail': 'lol@mail.com', 'text': 'lol'}
         response = self.client.post(reverse('feedback:feedback'), data)
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn('Ваше обращение получено', mail.outbox[0].subject)
         self.assertIn('lol', mail.outbox[0].body)

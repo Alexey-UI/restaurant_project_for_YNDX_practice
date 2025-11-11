@@ -1,4 +1,4 @@
-__all__ = ['ModelManagersTests']
+__all__ = ()
 
 from django.test import TestCase
 

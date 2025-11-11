@@ -1,4 +1,4 @@
-__all__ = []
+__all__ = ()
 
 
 from django.contrib import admin

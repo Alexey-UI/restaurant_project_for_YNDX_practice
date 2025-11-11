@@ -1,4 +1,4 @@
-__all__ = ['feedback']
+__all__ = ()
 
 from django.conf import settings
 from django.contrib import messages

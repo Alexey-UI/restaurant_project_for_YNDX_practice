@@ -1,4 +1,4 @@
-__all__ = ['create_or_update_user_profile']
+__all__ = ()
 
 
 from django.conf import settings

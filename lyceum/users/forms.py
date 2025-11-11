@@ -1,4 +1,4 @@
-__all__ = ['SignUpForm', 'ProfileForm', 'UserProfileDataForm']
+__all__ = ()
 
 
 from django import forms
@@ -8,6 +8,9 @@ from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from users.models import Profile
 
 User = get_user_model()
+PROFILE_FIELD_BIRTHDAY = 'birthday'
+PROFILE_FIELD_IMAGE = 'image'
+PROFILE_FIELD_COFFEE = 'coffee_count'
 
 
 class SignUpForm(forms.ModelForm):
@@ -43,7 +46,31 @@ class SignUpForm(forms.ModelForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ('birthday', 'image')
+        fields = (
+            PROFILE_FIELD_BIRTHDAY,
+            PROFILE_FIELD_IMAGE,
+            PROFILE_FIELD_COFFEE,
+        )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'coffee_count' in self.fields:
+            self.fields['coffee_count'].disabled = True
+            self.fields['coffee_count'].required = False
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        if getattr(self, 'instance', None) and getattr(
+            self.instance,
+            'pk',
+            None,
+        ):
+            obj.coffee_count = self.instance.coffee_count
+
+        if commit:
+            obj.save()
+
+        return obj
 
 
 class UserProfileDataForm(forms.ModelForm):

@@ -1,4 +1,4 @@
-__all__ = ['DownloadConfig']
+__all__ = ()
 
 from django.apps import AppConfig
 
@@ -6,4 +6,4 @@ from django.apps import AppConfig
 class DownloadConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'download'
-    verbose_name = 'загрузки'
+    verbose_name = 'Загрузки'

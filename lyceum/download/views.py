@@ -1,18 +1,28 @@
-__all__ = ['download_image']
+__all__ = ()
 
 import os
 from pathlib import Path
 from urllib.parse import unquote
 
 from django.conf import settings
+from django.core.exceptions import SuspiciousFileOperation
 from django.http import FileResponse, Http404
+from django.utils._os import safe_join
 
 
 def download_image(request, path):
     file_path = unquote(path)
-    full_path = Path(settings.MEDIA_ROOT) / file_path
 
-    if file_path.exists() and file_path.is_file():
+    if os.path.isabs(file_path):
+        raise Http404('давай, отдыхай')
+
+    try:
+        full_path = safe_join(settings.MEDIA_ROOT, file_path)
+    except (ValueError, SuspiciousFileOperation):
+        raise Http404('давай, отдыхай')
+
+    full_path = Path(full_path)
+    if not full_path.exists() or not full_path.is_file():
         raise Http404('файла нема')
 
     return FileResponse(
