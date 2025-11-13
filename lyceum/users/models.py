@@ -1,6 +1,7 @@
 __all__ = ()
 
 
+import sys
 import time
 
 from django.conf import settings
@@ -56,3 +57,18 @@ class User(BaseUser):
 
     def __str__(self):
         return self.username or self.email
+
+
+if not any(
+    cmd in sys.argv
+    for cmd in [
+        'makemigrations',
+        'migrate',
+        'collectstatic',
+    ]
+):
+    email_field = BaseUser._meta.get_field('email')
+    if not email_field.unique:
+        email_field._unique = True
+
+    email_field._unique = True
