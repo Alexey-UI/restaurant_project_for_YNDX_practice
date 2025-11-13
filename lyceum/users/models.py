@@ -19,6 +19,49 @@ BaseUser = get_user_model()
 
 class UserManager(DjangoUserManager):
 
+    @classmethod
+    def normalize_email(cls, email):
+        email = super().normalize_email(email)
+        if not email:
+            return email
+
+        email = email.strip().lower()
+
+        if '@' not in email:
+            return email
+
+        local, domain = email.split('@', 1)
+        if '+' in local:
+            local = local.split('+', 1)[0]
+
+        domain = domain.lower()
+        local = local.replace('.', '')
+        if domain == 'ya.ru':
+            domain = 'yandex.ru'
+        elif domain == 'gmail.com':
+            domain = 'googlemail.com'
+
+        return f'{local}@{domain}'
+
+    def create_user(self, username, email=None, password=None, **extra_fields):
+        email = self.normalize_email(email)
+        return super().create_user(username, email, password, **extra_fields)
+
+    def create_superuser(
+        self,
+        username,
+        email=None,
+        password=None,
+        **extra_fields,
+    ):
+        email = self.normalize_email(email)
+        return super().create_superuser(
+            username,
+            email,
+            password,
+            **extra_fields,
+        )
+
     def get_queryset(self):
         return super().get_queryset().select_related('profile')
 
