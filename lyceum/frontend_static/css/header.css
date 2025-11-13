@@ -14,6 +14,10 @@
   gap: 2rem;
   margin: 0 auto;
   padding: 0 2rem;
+
+  &nav {
+    padding-left: 0;
+  }
 }
 
 .nav {
@@ -145,9 +149,10 @@
 .lang-switcher button {
   background: #fff;
   border: 1px solid #ccc;
-  padding: 4px 10px;
+  padding: 2px 6px;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 0.8rem;
   font-weight: bold;
   opacity: 0.6;
 }
@@ -162,6 +167,42 @@
   cursor: not-allowed;
   opacity: 0.4;
 }
+
+.user-block {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: bold;
+}
+
+.user-block a {
+  text-decoration: none;
+  color: #fff;
+  transition: color var(--transition-duration);
+}
+
+.user-block a:hover {
+  color: var(--accent-color);
+}
+
+.login-btn,
+.logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.login-btn:hover,
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.user-nick {
+  border-bottom: 1px dashed #fff;
+  cursor: pointer;
+}
+
 
 /* === БУРГЕР === */
 .burger {

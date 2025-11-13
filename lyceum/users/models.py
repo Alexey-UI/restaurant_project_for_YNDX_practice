@@ -7,7 +7,11 @@ import time
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import UserManager as DjangoUserManager
+from django.core.mail import send_mail
+from django.core.signing import dumps
 from django.db import models
+from django.urls import reverse
+from django.utils import timezone
 
 
 BaseUser = get_user_model()
@@ -26,6 +30,46 @@ class UserManager(DjangoUserManager):
 
 
 class Profile(models.Model):
+
+    attempts_count = models.PositiveIntegerField(default=0)
+    last_failed_attempt = models.DateTimeField(null=True, blank=True)
+
+    def increment_attempt(self):
+        self.attempts_count = (self.attempts_count or 0) + 1
+        self.last_failed_attempt = timezone.now()
+        self.save(update_fields=['attempts_count', 'last_failed_attempt'])
+
+        max_attempts = getattr(settings, 'MAX_AUTH_ATTEMPTS', 5)
+        if self.attempts_count >= int(max_attempts):
+            user = self.user
+            user.is_active = False
+            user.save(update_fields=['is_active'])
+            self.send_lock_email()
+
+    def reset_attempts(self):
+        if self.attempts_count != 0:
+            self.attempts_count = 0
+            self.save(update_fields=['attempts_count'])
+
+    def send_lock_email(self):
+        user = self.user
+        token = dumps({'user_id': user.pk}, salt='unlock-account')
+        uid = user.pk
+        link = reverse('users:activate_unlock', args=[uid, token])
+        subject = 'Восстановление доступа'
+        message = (
+            'Ваш аккаунт был временно заблокирован диактивирован из-за '
+            'неудачных попыток входа.\n\n'
+            f'Для восстановления доступа перейдите по ссылке:\n{link}\n\n'
+            'Ссылка действительна 7 дней.'
+        )
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', None),
+            recipient_list=[user.email] if user.email else [],
+            fail_silently=False,
+        )
 
     def user_avatar_upload_to(self, filename):
         return f'avatars/user_{self.user_id}/{time.time()}_{filename}'

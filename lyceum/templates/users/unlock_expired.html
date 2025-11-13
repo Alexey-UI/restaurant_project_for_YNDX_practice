@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Ссылка устарела{% endblock %}
+
+{% block content %}
+<section style="text-align: center; margin-top: 80px;">
+  <h1 style="color:#c0392b;"> Ссылка устарела</h1>
+  <p>Срок действия ссылки для восстановления доступа истёк.</p>
+  <p>Запросите новую ссылку через 
+    <a href="{% url 'login' %}" style="color:#0055cc;">страницу входа</a>.
+  </p>
+</section>
+{% endblock %}

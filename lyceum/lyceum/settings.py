@@ -1,9 +1,11 @@
 import os
 from pathlib import Path
+import sys
 
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy
 from dotenv import load_dotenv
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -19,6 +21,7 @@ ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
 
 ALLOW_REVERSE = os.getenv('DJANGO_ALLOW_REVERSE', 'True') in TRUTHY_VALUES
 
+IS_TESTING = any(arg in sys.argv for arg in ('test', 'pytest'))
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -54,12 +57,11 @@ MIDDLEWARE = [
     'users.middleware.UserProxyMiddleware',
 ]
 
-if DEBUG:
+INTERNAL_IPS = ['127.0.0.1']
+
+if DEBUG and not IS_TESTING:
     INSTALLED_APPS += ['debug_toolbar']
-    MIDDLEWARE = [
-        'debug_toolbar.middleware.DebugToolbarMiddleware',
-    ] + MIDDLEWARE
-    INTERNAL_IPS = ['127.0.0.1']
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 
 ROOT_URLCONF = 'lyceum.urls'
 
@@ -187,3 +189,10 @@ if DEBUG:
 else:
     temp = os.getenv('DJANGO_DEFAULT_USER_IS_ACTIVE', 'False').lower()
     DEFAULT_USER_IS_ACTIVE = temp in TRUTHY_VALUES
+
+MAX_AUTH_ATTEMPTS = os.getenv('DJANGO_MAX_AUTH_ATTEMPTS', '5')
+
+AUTHENTICATION_BACKENDS = [
+    'users.backends.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]

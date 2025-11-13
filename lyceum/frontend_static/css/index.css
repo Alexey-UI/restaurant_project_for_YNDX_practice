@@ -25,7 +25,7 @@
   }
 
   .nav {
-    padding-right: 80px;
+    padding-right: 30px;
   }
 
   .contacts {
@@ -40,7 +40,7 @@
   }
 
   .nav {
-    padding-right: 80px;
+    padding-right: 20px;
   }
 
   .contacts {
@@ -174,7 +174,7 @@
 }
 
 /* --- 400px --- */
-@media (max-width: 400px) {
+/* @media (max-width: 400px) {
   .hero-text h1 {
     font-size: 1.6rem;
   }
@@ -186,4 +186,4 @@
   .nav a {
     font-size: 0.9rem;
   }
-}
+} */

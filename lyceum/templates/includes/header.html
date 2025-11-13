@@ -105,7 +105,18 @@
         </button>
       </form>
     </div>
-
+    {% if request.user.is_authenticated %}
+      <div class="user-block">
+        <a href="/auth/profile" class="user-nick">
+          {{ request.user.username|slice:":10" }}
+        </a>
+        <a href="/auth/logout" class="logout-btn">{% trans "Выйти" %}</a>
+      </div>
+    {% else %}
+      <div class="user-block">
+        <a href="/auth/login" class="login-btn">{% trans "Войти" %}</a>
+      </div>
+    {% endif %}
     <div class="contacts">
       <a href="{{ feedback_url }}">
         <div class="contacts-text">{% trans "Связаться с нами" %}</div>

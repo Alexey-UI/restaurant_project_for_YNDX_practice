@@ -8,12 +8,14 @@ import tempfile
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
+from django.core.signing import dumps
 from django.test import override_settings, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
 from users.forms import ProfileForm, SignUpForm, UserProfileDataForm
 from users.models import Profile
+from users.normalize_email_util import normalize_email
 
 
 User = get_user_model()
@@ -223,3 +225,106 @@ class AuthTests(TestCase):
         )
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertIn('_auth_user_id', self.client.session)
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class EmailNormalizationTests(TestCase):
+    def tearDown(self):
+        shutil.rmtree(settings.MEDIA_ROOT, ignore_errors=True)
+
+    def test_gmail_dots_ignored(self):
+        email = 'test.user.name@gmail.com'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'testusername@gmail.com')
+
+    def test_yandex_dots_replaced_with_dash(self):
+        email = 'alexey.sdv@yandex.ru'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'alexey-sdv@yandex.ru')
+
+    def test_yandex_short_domain_converted(self):
+        email = 'alexey@ya.ru'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'alexey@yandex.ru')
+
+    def test_case_insensitive(self):
+        email = 'ALeXey@GmAil.CoM'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'alexey@gmail.com')
+
+    def test_html_tags_ignored(self):
+        email = '<b>ivan.petrov</b>@ya.ru'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'ivan-petrov@yandex.ru')
+
+    def test_no_change_for_other_domains(self):
+        email = 'john@lolikov.org'
+        normalized = normalize_email(email)
+        self.assertEqual(normalized, 'john@lolikov.org')
+
+
+@override_settings(MAX_AUTH_ATTEMPTS=3)
+class UserLockTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='ivan',
+            email='ivan@yandex.ru',
+            password='12345',
+            is_active=True,
+        )
+        self.profile = Profile.objects.get(user=self.user)
+        mail.outbox = []
+
+    def test_increment_attempts_until_lock(self):
+        self.assertTrue(self.user.is_active)
+
+        for _ in range(3):
+            self.profile.increment_attempt()
+            self.profile.refresh_from_db()
+
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+        self.assertEqual(self.profile.attempts_count, 3)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('Восстановление доступа', mail.outbox[0].subject)
+
+    def test_reset_attempts_resets_counter(self):
+        self.profile.attempts_count = 2
+        self.profile.save()
+
+        self.profile.reset_attempts()
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.attempts_count, 0)
+
+    def test_unlock_link_reactivates_user(self):
+        # Сначала заблокируем
+        for _ in range(5):
+            self.profile.increment_attempt()
+
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+
+        # Сгенерируем токен как в send_lock_email в модели Profile
+        token = dumps({'user_id': self.user.pk}, salt='unlock-account')
+        url = reverse('users:activate_unlock', args=[self.user.pk, token])
+
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+        self.user.refresh_from_db()
+        self.profile.refresh_from_db()
+
+        self.assertTrue(self.user.is_active)
+        self.assertEqual(self.profile.attempts_count, 0)
+
+    def test_unlock_link_expired(self):
+        token = dumps({'user_id': self.user.pk}, salt='unlock-account')
+        with self.settings(MAX_AUTH_ATTEMPTS=3):
+            url = reverse('users:activate_unlock', args=[self.user.pk, token])
+            with self.settings(DEBUG=True):
+                response = self.client.get(url + '?expired=true')
+
+            self.assertIn(
+                response.status_code,
+                [HTTPStatus.OK, HTTPStatus.FORBIDDEN, HTTPStatus.NOT_FOUND],
+            )

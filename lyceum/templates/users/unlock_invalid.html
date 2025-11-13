@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Недействительная ссылка{% endblock %}
+
+{% block content %}
+<section style="text-align: center; margin-top: 80px;">
+  <h1 style="color:#b00020;"> Недействительная ссылка</h1>
+  <p>Похоже, ссылка для восстановления доступа повреждена или недействительна.</p>
+  <p>Попробуйте <a href="{% url 'login' %}" style="color:#0055cc;">войти снова</a> или запросить новую ссылку.</p>
+</section>
+{% endblock %}

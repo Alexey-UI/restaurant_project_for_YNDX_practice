@@ -20,6 +20,11 @@ urlpatterns = [
     ),
     path(
         'logout/',
+        views.logout_view,
+        name='logout',
+    ),
+    path(
+        'logout/',
         auth_views.LogoutView.as_view(
             template_name='users/logged_out.html',
         ),
@@ -74,4 +79,9 @@ urlpatterns = [
         name='user_detail',
     ),
     path('profile/', views.MyProfileView.as_view(), name='profile'),
+    path(
+        'activate-unlock/<int:uid>/<str:token>/',
+        views.activate_unlock_view,
+        name='activate_unlock',
+    ),
 ]
