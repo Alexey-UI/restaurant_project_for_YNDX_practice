@@ -2,7 +2,7 @@ __all__ = ()
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth import get_user_model, login, logout
+from django.contrib.auth import get_user_model, logout, views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
@@ -139,14 +139,16 @@ class MyProfileView(LoginRequiredMixin, View):
         )
 
 
-def login_view(request):
-    form = EmailOrUsernameAuthenticationForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        user = form.get_user()
-        login(request, user)
-        return redirect(reverse('homepage:main'))
+class CustomLoginView(views.LoginView):
+    template_name = 'users/login.html'
+    authentication_form = EmailOrUsernameAuthenticationForm
+    redirect_authenticated_user = True
 
-    return render(request, 'users/login.html', {'form': form})
+    def get_success_url(self):
+        return self.get_redirect_url() or reverse_lazy('homepage:main')
+
+
+views.LoginView = CustomLoginView
 
 
 def logout_view(request):

@@ -8,9 +8,6 @@ from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from users.models import Profile
 
 User = get_user_model()
-PROFILE_FIELD_BIRTHDAY = 'birthday'
-PROFILE_FIELD_IMAGE = 'image'
-PROFILE_FIELD_COFFEE = 'coffee_count'
 
 
 class SignUpForm(forms.ModelForm):
@@ -81,6 +78,10 @@ class ProfileForm(forms.ModelForm):
 class EmailOrUsernameAuthenticationForm(forms.Form):
     login = forms.CharField(label='логин или почта')
     password = forms.CharField(widget=forms.PasswordInput, label='пароль')
+
+    def __init__(self, *args, **kwargs):
+        self.request = kwargs.pop('request', None)
+        super().__init__(*args, **kwargs)
 
     def clean(self):
         cleaned_data = super().clean()

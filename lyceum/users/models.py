@@ -5,11 +5,23 @@ import time
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import UserManager as DjangoUserManager
 from django.db import models
 
-from users.managers import UserManager
 
 BaseUser = get_user_model()
+
+
+class UserManager(DjangoUserManager):
+
+    def get_queryset(self):
+        return super().get_queryset().select_related('profile')
+
+    def active(self):
+        return self.get_queryset().filter(is_active=True)
+
+    def by_mail(self, email: str):
+        return self.get_queryset().filter(email__iexact=email).first()
 
 
 class Profile(models.Model):
