@@ -1,11 +1,10 @@
 __all__ = ()
 
 from django.conf import settings
-from django.contrib.auth import get_user_model
 from django.contrib.auth.backends import ModelBackend
 from django.utils import timezone
 
-User = get_user_model()
+from users.models import User
 
 
 class EmailBackend(ModelBackend):
@@ -34,11 +33,11 @@ class EmailBackend(ModelBackend):
             return None
 
     def _get_user_by_email(self, email, password):
-        try:
-            user = User.objects.by_mail(email)
+        user = User.objects.by_mail(email)
+        if user:
             return self._check_credentials(user, password)
-        except User.DoesNotExist:
-            return None
+
+        return None
 
     def _check_credentials(self, user, password):
         if not self.user_can_authenticate(user):
@@ -49,7 +48,6 @@ class EmailBackend(ModelBackend):
         if user.check_password(password):
             profile.attempts_count = 0
             profile.save(update_fields=['attempts_count'])
-
             return user
 
         if profile:
