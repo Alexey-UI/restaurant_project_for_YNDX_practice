@@ -193,6 +193,6 @@ else:
 MAX_AUTH_ATTEMPTS = os.getenv('DJANGO_MAX_AUTH_ATTEMPTS', '5')
 
 AUTHENTICATION_BACKENDS = [
-    'users.backend.EmailBackend',
+    'users.backends.EmailBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]

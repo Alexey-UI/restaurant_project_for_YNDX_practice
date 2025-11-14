@@ -24,8 +24,7 @@ class EmailBackend(ModelBackend):
             if user:
                 return user
 
-        user = self._get_user_by_username(login, password)
-        return user
+        return self._get_user_by_username(login, password)
 
     def _get_user_by_username(self, username, password):
         try:
