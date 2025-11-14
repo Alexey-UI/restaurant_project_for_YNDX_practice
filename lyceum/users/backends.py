@@ -35,7 +35,7 @@ class EmailBackend(ModelBackend):
 
     def _get_user_by_email(self, email, password):
         try:
-            user = User.objects.get(email__iexact=email)
+            user = User.objects.by_mail(email)
             return self._check_credentials(user, password)
         except User.DoesNotExist:
             return None
@@ -53,7 +53,7 @@ class EmailBackend(ModelBackend):
             return user
 
         if profile:
-            profile.attempts_count += (profile.attempts_count or 0) + 1
+            profile.attempts_count = profile.attempts_count + 1
             profile.last_failed_attempt = timezone.now()
             profile.save(
                 update_fields=['attempts_count', 'last_failed_attempt'],
