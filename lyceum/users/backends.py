@@ -51,7 +51,7 @@ class EmailBackend(ModelBackend):
             return user
 
         if profile:
-            profile.attempts_count = profile.attempts_count + 1
+            profile.attempts_count += 1
             profile.last_failed_attempt = timezone.now()
             profile.save(
                 update_fields=['attempts_count', 'last_failed_attempt'],
