@@ -41,7 +41,10 @@ class FeedbackView(View):
             and files_form.is_valid()
         ):
             return self._process_valid_forms(
-                author_form, feedback_form, files_form, request,
+                author_form,
+                feedback_form,
+                files_form,
+                request,
             )
 
         return render(

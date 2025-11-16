@@ -1,10 +1,8 @@
 __all__ = ()
 
-from django.db.models import Prefetch
-from django.shortcuts import get_object_or_404, render
 from django.views.generic import DetailView, ListView
 
-from catalog.models import Item, ItemImages
+from catalog.models import Item
 
 
 class ItemListBaseView(ListView):

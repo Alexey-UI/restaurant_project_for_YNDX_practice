@@ -1,10 +1,10 @@
 from django.urls import path
 
 from homepage.views import (
-    MainPageView,
     CoffeeView,
-    EchoView,
     EchoSubmitView,
+    EchoView,
+    MainPageView,
 )
 
 app_name = 'homepage'
