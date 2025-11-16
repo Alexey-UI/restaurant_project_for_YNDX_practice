@@ -8,26 +8,29 @@ from django.conf import settings
 from django.core.exceptions import SuspiciousFileOperation
 from django.http import FileResponse, Http404
 from django.utils._os import safe_join
+from django.views import View
 
 
-def download_image(request, path):
-    file_path = Path(unquote(path))
+class DownloadImageView(View):
+    def get(self, request, path):
+        file_path = Path(unquote(path))
 
-    if file_path.is_absolute():
-        raise Http404('давай, отдыхай')
+        if file_path.is_absolute():
+            raise Http404('давай, отдыхай')
 
-    try:
-        full_path = safe_join(settings.MEDIA_ROOT, file_path)
-    except (ValueError, SuspiciousFileOperation):
-        raise Http404('давай, отдыхай')
+        try:
+            full_path = safe_join(settings.MEDIA_ROOT, file_path)
+        except (ValueError, SuspiciousFileOperation):
+            raise Http404('давай, отдыхай')
 
-    full_path = Path(full_path)
-    if not full_path.exists() or not full_path.is_file():
-        raise Http404('файла нема')
+        full_path = Path(full_path)
 
-    return FileResponse(
-        open(full_path, 'rb'),
-        content_type='image/jpg',
-        as_attachment=True,
-        filename=os.path.basename(file_path),
-    )
+        if not full_path.exists() or not full_path.is_file():
+            raise Http404('файла нема')
+
+        return FileResponse(
+            open(full_path, 'rb'),
+            content_type='image/jpg',
+            as_attachment=True,
+            filename=os.path.basename(file_path),
+        )

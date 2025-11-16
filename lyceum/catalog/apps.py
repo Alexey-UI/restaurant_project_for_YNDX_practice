@@ -1,4 +1,8 @@
 __all__ = ()
+
+
+import importlib
+
 from django.apps import AppConfig
 
 
@@ -8,7 +12,4 @@ class CatalogConfig(AppConfig):
     verbose_name = 'Каталог'
 
     def ready(self):
-        import catalog.signals
-
-        if True is False:
-            catalog.signals.fill_normalized_name()
+        importlib.import_module('catalog.signals')

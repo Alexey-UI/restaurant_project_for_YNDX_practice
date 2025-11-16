@@ -1,13 +1,17 @@
 from django.urls import path
 
-from homepage import views
-
+from homepage.views import (
+    MainPageView,
+    CoffeeView,
+    EchoView,
+    EchoSubmitView,
+)
 
 app_name = 'homepage'
 
 urlpatterns = [
-    path('', views.main, name='main'),
-    path('coffee/', views.coffee, name='coffee'),
-    path('echo/', views.echo, name='echo'),
-    path('echo/submit/', views.echo_submit, name='echo_submit'),
+    path('', MainPageView.as_view(), name='main'),
+    path('coffee/', CoffeeView.as_view(), name='coffee'),
+    path('echo/', EchoView.as_view(), name='echo'),
+    path('echo/submit/', EchoSubmitView.as_view(), name='echo_submit'),
 ]

@@ -1,9 +1,9 @@
 from django.urls import path
 
-from feedback import views
+from feedback.views import FeedbackView
 
 app_name = 'feedback'
 
 urlpatterns = [
-    path('', views.feedback, name='feedback'),
+    path('', FeedbackView.as_view(), name='feedback'),
 ]

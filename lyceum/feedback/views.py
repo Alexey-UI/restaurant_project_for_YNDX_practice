@@ -1,67 +1,84 @@
 __all__ = ()
 
+
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
+from django.views import View
 
 from feedback.forms import AuthorForm, FeedbackForm, FilesForm
 from feedback.models import FeedbackFile
 
 
-def _process_valid_forms(author_form, feedback_form, files_form, request):
-    files = files_form.cleaned_data.get('files', [])
+class FeedbackView(View):
+    template_name = 'feedback/feedback.html'
 
-    #  а это стандартный путь создания модели
-    author = author_form.save()
-    feedback = feedback_form.save(commit=False)
-    feedback.personal_data = author
-    feedback.save()
+    def get(self, request):
+        author_form = AuthorForm()
+        feedback_form = FeedbackForm()
+        files_form = FilesForm()
 
-    for f in files:
-        FeedbackFile.objects.create(feedback=feedback, file=f)
-
-    send_mail(
-        'Ваше обращение получено',
-        feedback.text,
-        settings.DJANGO_MAIL,
-        [author.mail],
-        fail_silently=False,
-    )
-
-    messages.success(request, 'Форма успешно отправлена.')
-    return redirect('feedback:feedback')
-
-
-def feedback(request):
-    # это надо, чтобы безопастно было
-    author_form = AuthorForm(request.POST or None)
-    feedback_form = FeedbackForm(request.POST or None)
-    files_form = FilesForm(request.POST or None, request.FILES or None)
-
-    if request.method == 'POST' and all(
-        [
-            author_form.is_valid(),
-            feedback_form.is_valid(),
-            files_form.is_valid(),
-        ],
-    ):
-        return _process_valid_forms(
-            author_form,
-            feedback_form,
-            files_form,
+        return render(
             request,
+            self.template_name,
+            {
+                'author_form': author_form,
+                'feedback_form': feedback_form,
+                'files_form': files_form,
+                'form': [author_form, feedback_form, files_form],
+            },
         )
 
-    forms = [author_form, feedback_form, files_form]
+    def post(self, request):
+        author_form = AuthorForm(request.POST)
+        feedback_form = FeedbackForm(request.POST)
+        files_form = FilesForm(request.POST, request.FILES)
 
-    return render(
+        if (
+            author_form.is_valid()
+            and feedback_form.is_valid()
+            and files_form.is_valid()
+        ):
+            return self._process_valid_forms(
+                author_form, feedback_form, files_form, request,
+            )
+
+        return render(
+            request,
+            self.template_name,
+            {
+                'author_form': author_form,
+                'feedback_form': feedback_form,
+                'files_form': files_form,
+                'form': [author_form, feedback_form, files_form],
+            },
+        )
+
+    def _process_valid_forms(
+        self,
+        author_form,
+        feedback_form,
+        files_form,
         request,
-        'feedback/feedback.html',
-        {
-            'author_form': author_form,
-            'feedback_form': feedback_form,
-            'files_form': files_form,
-            'form': forms,
-        },
-    )
+    ):
+        files = files_form.cleaned_data.get('files', [])
+
+        author = author_form.save()
+        feedback = feedback_form.save(commit=False)
+        feedback.personal_data = author
+        feedback.save()
+
+        for f in files:
+            FeedbackFile.objects.create(feedback=feedback, file=f)
+
+        send_mail(
+            'Ваше обращение получено',
+            feedback.text,
+            settings.DJANGO_MAIL,
+            [author.mail],
+            fail_silently=False,
+        )
+
+        messages.success(request, 'Форма успешно отправлена.')
+        return redirect('feedback:feedback')

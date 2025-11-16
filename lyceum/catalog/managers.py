@@ -66,6 +66,25 @@ class ItemQuerySet(models.QuerySet):
             updated_time__lt=F('created_time') + timedelta(seconds=1),
         )
 
+    def for_detail(self):
+        from catalog.models import ItemImages
+
+        images_qs = ItemImages.objects.only('image')
+        images_prefetch = Prefetch('images', queryset=images_qs)
+
+        return (
+            self.published()
+            .select_related('main_image')
+            .prefetch_related(images_prefetch)
+            .only(
+                'name',
+                'price',
+                'text',
+                'category__name',
+                'main_image__image',
+            )
+        )
+
 
 class ItemManager(models.Manager):
     def get_queryset(self):

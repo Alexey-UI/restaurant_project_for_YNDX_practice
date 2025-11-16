@@ -115,7 +115,7 @@ class Profile(models.Model):
         )
 
     def user_avatar_upload_to(self, filename):
-        return f'avatars/user_{self.user_id}/{time.time()}_{filename}'
+        return f'avatars/user_{self.user_id}/{int(time.time())}_{filename}'
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,

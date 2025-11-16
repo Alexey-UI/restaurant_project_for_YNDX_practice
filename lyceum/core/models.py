@@ -1,6 +1,7 @@
 __all__ = ()
 
 
+from django.contrib import admin
 from django.db import models
 from django.forms import ValidationError
 from django.utils.safestring import mark_safe
@@ -93,6 +94,7 @@ class ImageAbstractModel(models.Model):
 
         return f'Изображение для {item_name}'
 
+    @admin.display(description='Превью')
     def preview(self):
         if self.image:
             thumb = get_thumbnail(
@@ -106,5 +108,3 @@ class ImageAbstractModel(models.Model):
             )
 
         return '—'
-
-    preview.short_description = 'Превью'

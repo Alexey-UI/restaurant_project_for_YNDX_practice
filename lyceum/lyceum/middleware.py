@@ -23,9 +23,10 @@ class ReverseMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        ReverseMiddleware.counter += 1
         if not settings.ALLOW_REVERSE:
             return response
+
+        ReverseMiddleware.counter += 1
 
         if ReverseMiddleware.counter % 10 != 0:
             return response
@@ -36,6 +37,7 @@ class ReverseMiddleware:
             return response
 
         reversed_text = self.reverse_words(text)
-        response.content = reversed_text.encode('utf-8')
+        charset = response.charset or 'utf-8'
+        response.content = reversed_text.encode(charset)
 
         return response
