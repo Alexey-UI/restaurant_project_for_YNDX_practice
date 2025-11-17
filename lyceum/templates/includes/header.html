@@ -89,7 +89,7 @@
 						<ul class="dropdown-menu">
 							{% if celebrants %}
 								{% for user in celebrants %}
-									<li>{{ user.username }}: {{ user.email }}</li>
+									<li>{{ user.username }}{% if user.email %}: {{ user.email }}{% endif %}</li>
 								{% endfor %}
 							{% else %}
 								<li>Сегодня никого</li>
