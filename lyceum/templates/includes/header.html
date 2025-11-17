@@ -78,6 +78,24 @@
               <a href="{{ admin_login_url }}">{% trans "Админка" %}</a>
             {% endif %}
           </li>
+
+					<li class="dropdown">
+						<button class="dropdown-toggle">
+								<span class="dropdown-label">
+										Именинники
+								</span>
+								<span class="arrow">▼</span>
+						</button>
+						<ul class="dropdown-menu">
+							{% if celebrants %}
+								{% for user in celebrants %}
+									<li>{{ user.username }}{% if user.email %}: {{ user.email }}{% endif %}</li>
+								{% endfor %}
+							{% else %}
+								<li>Сегодня никого</li>
+							{% endif %}
+						</ul>
+					</li>
         {% endwith %}
       </ul>
     </nav>

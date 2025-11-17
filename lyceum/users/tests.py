@@ -1,5 +1,6 @@
 __all__ = ()
 
+import datetime
 from datetime import timedelta
 from http import HTTPStatus
 import shutil
@@ -9,10 +10,11 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.signing import dumps
-from django.test import override_settings, TestCase
+from django.test import override_settings, RequestFactory, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
+from users.context_processors import birthday_users
 from users.forms import ProfileForm, SignUpForm, UserProfileDataForm
 from users.models import Profile
 from users.normalize_email_util import normalize_email
@@ -328,3 +330,114 @@ class UserLockTests(TestCase):
                 response.status_code,
                 [HTTPStatus.OK, HTTPStatus.FORBIDDEN, HTTPStatus.NOT_FOUND],
             )
+
+
+class TestBirthdayProcessor(TestCase):
+    def setUp(self):
+        self.factory = RequestFactory()
+
+    def test_returns_birthday_user(self):
+        today = datetime.date.today()
+
+        user = User.objects.create_user(
+            username='ivan',
+            email='ivan@example.com',
+            password='12345',
+            is_active=True,
+        )
+
+        profile, created = Profile.objects.get_or_create(
+            user=user,
+            defaults={'birthday': today},
+        )
+        if not created:
+            profile.birthday = today
+            profile.save()
+
+        request = self.factory.get('/')
+        ctx = birthday_users(request)
+
+        self.assertEqual(
+            len(ctx['celebrants']),
+            1,
+            f'Ожидалось "1" значения для "celebrants" в контексте, '
+            f'но получили: {len(ctx["celebrants"])}',
+        )
+        self.assertEqual(
+            ctx['celebrants'][0]['username'],
+            user.username,
+            f'Ожидалось "{user.username}" для "celebrants" в контексте, '
+            f'но получили "{ctx["celebrants"][0]['username']}"',
+        )
+
+    def test_multiple_birthdays(self):
+        today = datetime.date.today()
+
+        user1 = User.objects.create_user(
+            'user1',
+            'a@example.com',
+            '123',
+            is_active=True,
+        )
+        user2 = User.objects.create_user(
+            'user2',
+            'b@example.com',
+            '123',
+            is_active=True,
+        )
+
+        Profile.objects.update_or_create(
+            user=user1,
+            defaults={'birthday': today},
+        )
+        Profile.objects.update_or_create(
+            user=user2,
+            defaults={'birthday': today},
+        )
+
+        request = self.factory.get('/')
+        ctx = birthday_users(request)
+        self.assertEqual(len(ctx['celebrants']), 2)
+
+    def test_inactive_user_not_in_celebrants(self):
+        today = datetime.date.today()
+
+        user = User.objects.create_user(
+            username='inactive',
+            email='inactive@example.com',
+            password='12345',
+            is_active=False,
+        )
+        Profile.objects.update_or_create(
+            user=user,
+            defaults={'birthday': today},
+        )
+
+        request = self.factory.get('/')
+        ctx = birthday_users(request)
+
+        self.assertEqual(
+            len(ctx['celebrants']),
+            0,
+            'Ожидалось что неактивные пользователи, не будут считаться',
+        )
+
+    def test_user_with_different_birthday_not_in_celebrants(self):
+        today = datetime.date.today()
+        other_day = today - datetime.timedelta(days=1)
+
+        user = User.objects.create_user(
+            'user',
+            'test@example.com',
+            '123',
+            is_active=True,
+        )
+        Profile.objects.update_or_create(
+            user=user,
+            defaults={'birthday': other_day},
+        )
+
+        request = self.factory.get('/')
+        ctx = birthday_users(request)
+
+        self.assertEqual(len(ctx['celebrants']), 0)
