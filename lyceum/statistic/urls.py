@@ -1,6 +1,7 @@
 __all__ = ()
 from django.urls import path
-from .views import UserStatisticsView, UserRatedItemsView, ItemStatisticsView
+
+from .views import ItemStatisticsView, UserRatedItemsView, UserStatisticsView
 
 app_name = 'statistic'
 

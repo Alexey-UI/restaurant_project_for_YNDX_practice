@@ -6,31 +6,55 @@ from catalog.models import Item
 
 
 class RatingManager(models.Manager):
+    def _get_extreme_rating(self, user_ratings, order_by):
+        return user_ratings.order_by(*order_by).first()
+
+    def _calculate_basic_stats(self, user_ratings):
+        return user_ratings.aggregate(
+            total_ratings=models.Count('id'),
+            avg_rating=models.Avg('value'),
+        )
+
+    def _build_rating_info(self, rating):
+        if not rating:
+            return {
+                'item': None,
+                'rating_value': None,
+                'rated_at': None,
+            }
+
+        return {
+            'item': rating.item,
+            'rating_value': rating.value,
+            'rated_at': rating.updated,
+        }
+
     def user_statistics(self, user):
-        """Статистика по пользователю"""
         user_ratings = self.filter(user=user)
 
         if not user_ratings.exists():
             return None
 
-        # Самый лучший товар (последний из лучших)
-        best_rating = user_ratings.order_by('-value', '-updated').first()
-
-        # Самый худший товар (последний из худших)
-        worst_rating = user_ratings.order_by('value', '-updated').first()
-
-        # Общая статистика
-        stats = user_ratings.aggregate(
-            total_ratings=models.Count('id'), avg_rating=models.Avg('value')
+        best_rating = self._get_extreme_rating(
+            user_ratings,
+            ['-value', '-updated'],
+        )
+        worst_rating = self._get_extreme_rating(
+            user_ratings,
+            ['value', '-updated'],
         )
 
+        stats = self._calculate_basic_stats(user_ratings)
+        best_info = self._build_rating_info(best_rating)
+        worst_info = self._build_rating_info(worst_rating)
+
         return {
-            'best_item': best_rating.item if best_rating else None,
-            'best_rating_value': best_rating.value if best_rating else None,
-            'best_rated_at': best_rating.updated if best_rating else None,
-            'worst_item': worst_rating.item if worst_rating else None,
-            'worst_rating_value': worst_rating.value if worst_rating else None,
-            'worst_rated_at': worst_rating.updated if worst_rating else None,
+            'best_item': best_info['item'],
+            'best_rating_value': best_info['rating_value'],
+            'best_rated_at': best_info['rated_at'],
+            'worst_item': worst_info['item'],
+            'worst_rating_value': worst_info['rating_value'],
+            'worst_rated_at': worst_info['rated_at'],
             'total_ratings': stats['total_ratings'],
             'average_rating': (
                 round(stats['avg_rating'], 2) if stats['avg_rating'] else None

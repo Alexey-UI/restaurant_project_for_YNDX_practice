@@ -1,11 +1,10 @@
 __all__ = (
-    "UserStatisticsView",
-    "UserRatedItemsView",
-    "ItemStatisticsView",
+    'UserStatisticsView',
+    'UserRatedItemsView',
+    'ItemStatisticsView',
 )
-from django.db.models import Avg, Count, Max, Min
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render
+from django.db.models import Avg, Max, Min
 from django.views.generic import ListView, TemplateView
 
 from catalog.models import Item
@@ -42,52 +41,64 @@ class ItemStatisticsView(ListView):
     context_object_name = 'items_stats'
     paginate_by = 20
 
-    def get_queryset(self):
-        items_with_ratings = Item.objects.filter(
+    def _get_items_with_ratings(self):
+        return Item.objects.filter(
             ratings__isnull=False,
         ).distinct()
 
+    def _calculate_item_stats(self, item):
+        ratings = item.ratings.all()
+
+        if not ratings.exists():
+            return None
+
+        aggregates = ratings.aggregate(
+            avg=Avg('value'),
+            max=Max('value'),
+            min=Min('value'),
+        )
+
+        last_max_rating = self._get_last_extreme_rating(
+            ratings,
+            aggregates['max'],
+        )
+        last_min_rating = self._get_last_extreme_rating(
+            ratings,
+            aggregates['min'],
+        )
+
+        return {
+            'item': item,
+            'avg_rating': (
+                round(aggregates['avg'], 2) if aggregates['avg'] else None
+            ),
+            'rating_count': ratings.count(),
+            'max_rating': aggregates['max'],
+            'min_rating': aggregates['min'],
+            'last_max_user': last_max_rating.user if last_max_rating else None,
+            'last_min_user': last_min_rating.user if last_min_rating else None,
+            'last_max_updated': (
+                last_max_rating.updated if last_max_rating else None
+            ),
+            'last_min_updated': (
+                last_min_rating.updated if last_min_rating else None
+            ),
+        }
+
+    def _get_last_extreme_rating(self, ratings, extreme_value):
+        return ratings.filter(value=extreme_value).order_by('-updated').first()
+
+    def _build_items_stats_list(self, items_with_ratings):
         items_stats = []
 
         for item in items_with_ratings:
-            ratings = item.ratings.all()
-
-            if not ratings.exists():
-                continue
-
-            avg_rating = ratings.aggregate(avg=Avg('value'))['avg']
-            rating_count = ratings.count()
-            max_rating = ratings.aggregate(max=Max('value'))['max']
-            min_rating = ratings.aggregate(min=Min('value'))['min']
-
-            last_max_rating = (
-                ratings.filter(value=max_rating).order_by('-updated').first()
-            )
-            last_min_rating = (
-                ratings.filter(value=min_rating).order_by('-updated').first()
-            )
-
-            items_stats.append(
-                {
-                    'item': item,
-                    'avg_rating': round(avg_rating, 2) if avg_rating else None,
-                    'rating_count': rating_count,
-                    'max_rating': max_rating,
-                    'min_rating': min_rating,
-                    'last_max_user': (
-                        last_max_rating.user if last_max_rating else None
-                    ),
-                    'last_min_user': (
-                        last_min_rating.user if last_min_rating else None
-                    ),
-                    'last_max_updated': (
-                        last_max_rating.updated if last_max_rating else None
-                    ),
-                    'last_min_updated': (
-                        last_min_rating.updated if last_min_rating else None
-                    ),
-                },
-            )
+            item_stats = self._calculate_item_stats(item)
+            if item_stats:
+                items_stats.append(item_stats)
 
         items_stats.sort(key=lambda x: x['avg_rating'] or 0, reverse=True)
         return items_stats
+
+    def get_queryset(self):
+        items_with_ratings = self._get_items_with_ratings()
+        return self._build_items_stats_list(items_with_ratings)
