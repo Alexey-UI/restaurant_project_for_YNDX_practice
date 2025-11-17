@@ -15,32 +15,82 @@
 </div> {% endcomment %}
 
 <div class="item-detail">
-  <div class="item-detail_info">
-    {% if item.main_image %}
-      <img src="{{ item.main_image.get_thumbnail_300 }}" alt="{{ item.name }}">
-      <a href="{% url 'download:download_image' item.main_image.image.name %}" 
-        class="btn btn-download" 
-        download>
-          📥 Скачать основное изображение
-      </a>
-    {% else %}
-      <img src="" alt="Нет изображения">
-    {% endif %}
-    <h1>{{ item.name }}</h1>
-    <p><strong>Теги:</strong>
-    {% for tag in item.tags.all %}
-      {{ tag.name }}{% if not forloop.last %}, {% endif %}
-    {% endfor %}
-    </p>
+  <div class="item-header">
+    <div class="item-main-image">
+      {% if item.main_image %}
+        <img src="{{ item.main_image.get_thumbnail_300 }}" alt="{{ item.name }}">
+        <a href="{% url 'download:download_image' item.main_image.image.name %}" 
+          class="btn-download"
+          download>
+            📥 Скачать
+        </a>
+      {% else %}
+        <img src="" alt="Нет изображения">
+      {% endif %}
+    </div>
+
+    <div class="item-main-info">
+      <h1>{{ item.name }}</h1>
+
+      <p class="tags">
+        <strong>Теги:</strong>
+        {% for tag in item.tags.all %}
+          <span class="tag">{{ tag.name }}</span>
+        {% endfor %}
+      </p>
+
+      <div class="rating-block">
+        <h2>Рейтинг</h2>
+        {% if rating_count %}
+          <p class="rating-summary">
+            ⭐ <strong>{{ rating_avg|default:"—" }}</strong>
+            ({{ rating_count }} {{ rating_count|pluralize:"оценка,оценки,оценок" }})
+          </p>
+        {% else %}
+          <p>Пока нет оценок</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+          <div class="my-rating">
+            <h3>Ваша оценка</h3>
+            {% if user_rating %}
+              <p>Вы оценили: <strong>{{ user_rating.value }}</strong></p>
+            {% else %}
+              <p>Вы ещё не оценивали.</p>
+            {% endif %}
+
+            <div class="rating-actions">
+              <form action="{% url 'rating:set-rating' item.id %}" method="post">
+                {% csrf_token %}
+                {{ rating_form.value }}
+                <button type="submit" class="btn-primary">Сохранить</button>
+              </form>
+
+              {% if user_rating %}
+                <form action="{% url 'rating:delete-rating' item.id %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-danger">Удалить</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <p><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы поставить оценку.</p>
+        {% endif %}
+      </div>
+    </div>
   </div>
-  <p>{{ item.text|striptags }}</p>
-  <h3>Дополнительные изображения:</h3>
+
+  <p class="item-description">{{ item.text|striptags }}</p>
+
+  <h3>Дополнительные изображения</h3>
+
   <div class="images-gallery">
     {% for img in item.images.all %}
-      <div class="image-item">
-        <img id="gallery-image" src="{{ img.image.url }}" alt="{{ item.name }}">
+      <div class="gallery-item">
+        <img src="{{ img.image.url }}" alt="">
         <a href="{% url 'download:download_image' img.image.name %}" 
-          class="btn btn-download" 
+          class="btn-download"
           download>
             📥
         </a>
@@ -49,7 +99,8 @@
       <p>Нет дополнительных изображений</p>
     {% endfor %}
   </div>
-  {% comment %} <p class="price">Цена: {{ item.price }} ₽</p> {% endcomment %}
-  <a href="{% url "catalog:item-list" %}">Назад в каталог</a>
+
+  <a href="{% url "catalog:item-list" %}" class="btn-back">Назад</a>
 </div>
+
 {% endblock %}

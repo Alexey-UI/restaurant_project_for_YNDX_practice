@@ -1,7 +1,7 @@
 [flake8]
 max-line-length = 79
 import-order-style = google
-application-import-names = about, catalog, core, download, feedback, homepage, lyceum, users
+application-import-names = about, catalog, core, download, feedback, homepage, lyceum, rating, users
 inline-quotes = single
 multiline-quotes = single
 docstring-quotes = single
