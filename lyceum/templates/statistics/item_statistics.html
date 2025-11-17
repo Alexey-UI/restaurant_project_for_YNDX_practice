@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Статистика по товарам" %}{% endblock %}
+ <link rel="stylesheet" href="{% static "css/statistic.css" %}">
+{% block content %}
+<section class="item-statistics">
+  <h1>{% trans "Статистика по товарам" %}</h1>
+  
+  {% if items_stats %}
+    <div class="catalog-grid">
+      {% for stat in items_stats %}
+        <div class="item-card stat-item">
+          <div class="rating-overview">
+            <span class="avg-rating">{{ stat.avg_rating }} ⭐</span>
+            <span class="rating-count">({{ stat.rating_count }} {% trans "оценок" %})</span>
+          </div>
+          
+          <a href="{% url 'catalog:item-detail' stat.item.id %}">
+            <h3>{{ stat.item.name }}</h3>
+            <p>{{ stat.item.text|striptags|truncatewords_html:15 }}</p>
+          </a>
+          
+          <div class="stat-details">
+            <div class="stat-row">
+              <span>{% trans "Макс. оценка:" %}</span>
+              <strong class="max-rating">{{ stat.max_rating }} ⭐</strong>
+            </div>
+            <div class="stat-row">
+              <span>{% trans "Мин. оценка:" %}</span>
+              <strong class="min-rating">{{ stat.min_rating }} ⭐</strong>
+            </div>
+            
+            {% if stat.last_max_user %}
+            <div class="user-stat">
+              <span>{% trans "Последняя макс. от:" %}</span>
+              <strong>{{ stat.last_max_user.username }}</strong>
+            </div>
+            {% endif %}
+            
+            {% if stat.last_min_user %}
+            <div class="user-stat">
+              <span>{% trans "Последняя мин. от:" %}</span>
+              <strong>{{ stat.last_min_user.username }}</strong>
+            </div>
+            {% endif %}
+          </div>
+          
+          <a href="{% url 'catalog:item-detail' stat.item.id %}" class="btn-view-item">
+            {% trans "Смотреть товар" %}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    
+    {% if is_paginated %}
+    <div class="pagination">
+      <span class="step-links">
+        {% if page_obj.has_previous %}
+          <a href="?page=1" class="btn-pagination">&laquo; {% trans "первая" %}</a>
+          <a href="?page={{ page_obj.previous_page_number }}" class="btn-pagination">{% trans "предыдущая" %}</a>
+        {% endif %}
+
+        <span class="current">
+          {% trans "Страница" %} {{ page_obj.number }} {% trans "из" %} {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="btn-pagination">{% trans "следующая" %}</a>
+          <a href="?page={{ page_obj.paginator.num_pages }}" class="btn-pagination">{% trans "последняя" %} &raquo;</a>
+        {% endif %}
+      </span>
+    </div>
+    {% endif %}
+    
+  {% else %}
+    <p>{% trans "Пока нет товаров с оценками." %}</p>
+  {% endif %}
+  
+  <div class="navigation">
+    <a href="{% url 'statistic:user-statistics' %}" class="btn btn-back">
+      ← {% trans "Назад к моей статистике" %}
+    </a>
+  </div>
+</section>
+
+{% endblock %}

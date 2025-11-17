@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Мои оцененные товары" %}{% endblock %}
+ <link rel="stylesheet" href="{% static "css/statistic.css" %}">
+{% block content %}
+<section class="rated-items">
+  <h1>{% trans "Мои оцененные товары" %}</h1>
+  
+  {% if rated_items %}
+    <div class="catalog-grid">
+      {% for rating in rated_items %}
+        <div class="item-card rated-item">
+          <div class="rating-badge rating-{{ rating.value }}">
+            {{ rating.value }} ⭐
+          </div>
+          <a href="{% url 'catalog:item-detail' rating.item.id %}">
+            <h3>{{ rating.item.name }}</h3>
+            <p>{{ rating.item.text|striptags|truncatewords_html:15 }}</p>
+            {% if rating.item.tags.all %}
+              <p class="item-tags">
+                <strong>{% trans "Теги:" %}</strong>
+                {% for tag in rating.item.tags.all %}
+                  <span class="tag">{{ tag.name }}</span>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+            <p class="rating-date">{% trans "Обновлено:" %} {{ rating.updated|date:"d.m.Y H:i" }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>{% trans "Вы еще не оценили ни одного товара." %}</p>
+  {% endif %}
+  
+  <div class="navigation">
+    <a href="{% url 'statistic:user-statistics' %}" class="btn btn-back">
+      ← {% trans "Назад к статистике" %}
+    </a>
+  </div>
+</section>
+
+{% endblock %}

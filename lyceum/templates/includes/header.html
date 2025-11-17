@@ -96,6 +96,12 @@
 							{% endif %}
 						</ul>
 					</li>
+  
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'statistic:user-statistics' %}">Моя статистика</a></li>
+            <li><a href="{% url 'statistic:user-rated-items' %}">Мои оценки</a></li>
+          {% endif %}
+            <li><a href="{% url 'statistic:item-statistics' %}">Статистика товаров</a></li>
         {% endwith %}
       </ul>
     </nav>

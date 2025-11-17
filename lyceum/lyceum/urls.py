@@ -17,6 +17,7 @@ urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
     path('feedback/', include('feedback.urls')),
     path('rating/', include('rating.urls')),
+    path('statistics/', include('statistic.urls')),
     path('', include('homepage.urls')),
 ]
 
