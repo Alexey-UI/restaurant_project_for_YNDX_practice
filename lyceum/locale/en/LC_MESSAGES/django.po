@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-31 13:45+0300\n"
+"POT-Creation-Date: 2025-11-18 00:34+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,60 +18,226 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\lyceum\settings.py:116
+#: lyceum/settings.py:127
 msgid "English"
 msgstr "English"
 
-#: .\lyceum\settings.py:117
+#: lyceum/settings.py:128
 msgid "Russian"
 msgstr "Russian"
 
-#: .\templates\catalog\item_list.html:4 .\templates\catalog\item_list.html:8
+#: templates/catalog/item_list.html:4
 msgid "Каталог блюд"
 msgstr "Catalog of dishes"
 
-#: .\templates\catalog\item_list.html:25
-msgid "Теги:"
-msgstr "Tags:"
-
-#: .\templates\catalog\item_list.html:38
+#: templates/catalog/item_list.html:24
 msgid "Товаров пока нет"
 msgstr "No products yet"
 
-#: .\templates\includes\footer.html:5
+#: templates/feedback/feedback.html:8
+msgid "Обратная связь"
+msgstr "Feedback"
+
+#: templates/feedback/feedback.html:28
+msgid "Ваши данные"
+msgstr "Your details"
+
+#: templates/feedback/feedback.html:52
+msgid "Содержание обращения"
+msgstr "Message content"
+
+#: templates/feedback/feedback.html:66
+msgid "Файлы (по желанию)"
+msgstr "Files (optional)"
+
+#: templates/feedback/feedback.html:80
+msgid "Отправить"
+msgstr "Send"
+
+#: templates/feedback/feedback.html:81
+msgid "Очистить"
+msgstr "Clear"
+
+#: templates/feedback/feedback.html:86
+msgid "Мы ответим на указанный вами e-mail."
+msgstr "We will reply to the email you provided.
+
+#: templates/includes/footer.html:5
 #, fuzzy
 #| msgid "Ресторан грузинской кухни. Права вообще не защищены."
 msgid ". Ресторан грузинской кухни. Права вообще не защищены."
 msgstr "Georgian cuisine restaurant. No rights are protected at all."
 
-#: .\templates\includes\header.html:29 .\templates\includes\header.html:31
+#: templates/includes/header.html:30 templates/includes/header.html:32
 msgid "Главная"
 msgstr "Home"
 
-#: .\templates\includes\header.html:37 .\templates\includes\header.html:39
+#: templates/includes/header.html:38 templates/includes/header.html:40
 msgid "О нас"
 msgstr "About"
 
-#: .\templates\includes\header.html:45 .\templates\includes\header.html:47
+#: templates/includes/header.html:46 templates/includes/header.html:48
 msgid "Каталог"
 msgstr "Catalog"
 
-#: .\templates\includes\header.html:53 .\templates\includes\header.html:55
+#: templates/includes/header.html:56 templates/includes/header.html:62
+#: templates/includes/header.html:68
 msgid "Новинки"
 msgstr "New arrivals"
 
-#: .\templates\includes\header.html:61 .\templates\includes\header.html:63
+#: templates/includes/header.html:58 templates/includes/header.html:69
 msgid "Пятница"
 msgstr "Friday"
 
-#: .\templates\includes\header.html:69 .\templates\includes\header.html:71
+#: templates/includes/header.html:60 templates/includes/header.html:70
 msgid "Непроверенное"
 msgstr "Unverified"
 
-#: .\templates\includes\header.html:77 .\templates\includes\header.html:79
+#: templates/includes/header.html:76 templates/includes/header.html:78
 msgid "Админка"
 msgstr "Admin panel"
 
-#: .\templates\includes\header.html:112
+#: templates/includes/header.html:119
+msgid "Выйти"
+msgstr "Log out"
+
+#: templates/includes/header.html:123
+msgid "Войти"
+msgstr ""
+
+#: templates/includes/header.html:128
 msgid "Связаться с нами"
 msgstr "Contact us"
+
+#: templates/includes/item_card.html:9
+#: templates/statistics/user_rated_items.html:22
+msgid "Теги:"
+msgstr "Tags:"
+
+#: templates/statistics/item_statistics.html:4
+#: templates/statistics/item_statistics.html:8
+#: templates/statistics/user_statistics.html:55
+msgid "Статистика по товарам"
+msgstr "Item statistics"
+
+#: templates/statistics/item_statistics.html:16
+msgid "оценок"
+msgstr "ratings"
+
+#: templates/statistics/item_statistics.html:26
+msgid "Макс. оценка:"
+msgstr "Max rating:"
+
+#: templates/statistics/item_statistics.html:30
+msgid "Мин. оценка:"
+msgstr "Min rating:"
+
+#: templates/statistics/item_statistics.html:36
+msgid "Последняя макс. от:"
+msgstr "Last max from:"
+
+#: templates/statistics/item_statistics.html:43
+msgid "Последняя мин. от:"
+msgstr "Last min from:"
+
+#: templates/statistics/item_statistics.html:50
+msgid "Смотреть товар"
+msgstr "View item"
+
+#: templates/statistics/item_statistics.html:60
+msgid "первая"
+msgstr "first"
+
+#: templates/statistics/item_statistics.html:61
+msgid "предыдущая"
+msgstr "previous"
+
+#: templates/statistics/item_statistics.html:65
+#, fuzzy
+#| msgid "Пятница"
+msgid "Страница"
+msgstr "Friday"
+
+#: templates/statistics/item_statistics.html:65
+msgid "из"
+msgstr "of"
+
+#: templates/statistics/item_statistics.html:69
+msgid "следующая"
+msgstr "next"
+
+#: templates/statistics/item_statistics.html:70
+msgid "последняя"
+msgstr "last"
+
+#: templates/statistics/item_statistics.html:77
+msgid "Пока нет товаров с оценками."
+msgstr "No items with ratings yet."
+
+#: templates/statistics/item_statistics.html:82
+msgid "Назад к моей статистике"
+msgstr "Back to my statistics"
+
+#: templates/statistics/user_rated_items.html:4
+#: templates/statistics/user_rated_items.html:8
+#: templates/statistics/user_statistics.html:52
+msgid "Мои оцененные товары"
+msgstr "My rated items"
+
+#: templates/statistics/user_rated_items.html:28
+msgid "Обновлено:"
+msgstr "Updated:"
+
+#: templates/statistics/user_rated_items.html:34
+msgid "Вы еще не оценили ни одного товара."
+msgstr "You haven't rated any items yet."
+
+#: templates/statistics/user_rated_items.html:39
+msgid "Назад к статистике"
+msgstr "Back to statistics"
+
+#: templates/statistics/user_statistics.html:4
+#: templates/statistics/user_statistics.html:8
+msgid "Моя статистика"
+msgstr "My statistics"
+
+#: templates/statistics/user_statistics.html:13
+msgid "Общая статистика"
+msgstr "General statistics"
+
+#: templates/statistics/user_statistics.html:15
+msgid "Количество оценок:"
+msgstr "Number of ratings:"
+
+#: templates/statistics/user_statistics.html:16
+msgid "Средняя оценка:"
+msgstr "Average rating:"
+
+#: templates/statistics/user_statistics.html:21
+msgid "Лучший товар"
+msgstr "Best item"
+
+#: templates/statistics/user_statistics.html:25
+#: templates/statistics/user_statistics.html:38
+msgid "Оценка:"
+msgstr "Rating:"
+
+#: templates/statistics/user_statistics.html:26
+#: templates/statistics/user_statistics.html:39
+msgid "Оценен:"
+msgstr "Rated:"
+
+#: templates/statistics/user_statistics.html:28
+#: templates/statistics/user_statistics.html:41
+msgid "Нет оценок"
+msgstr "No ratings"
+
+#: templates/statistics/user_statistics.html:34
+msgid "Худший товар"
+msgstr "Worst item"
+
+#: templates/statistics/user_statistics.html:47
+#, fuzzy
+#| msgid "Товаров пока нет"
+msgid "У вас пока нет оценок."
+msgstr "No products yet"

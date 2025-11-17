@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'feedback.apps.FeedbackConfig',
     'users.apps.UsersConfig',
     'rating.apps.RatingConfig',
+    'statistic.apps.StatisticConfig',
     # допы
     'django_ckeditor_5',
     'django_cleanup.apps.CleanupConfig',

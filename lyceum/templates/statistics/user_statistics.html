@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Моя статистика" %}{% endblock %}
+ <link rel="stylesheet" href="{% static "css/statistic.css" %}">
+{% block content %}
+<section class="statistics">
+  <h1>{% trans "Моя статистика" %}</h1>
+  
+  {% if user_stats %}
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h2>{% trans "Общая статистика" %}</h2>
+        <div class="stat-details">
+          <p>{% trans "Количество оценок:" %} <strong>{{ user_stats.total_ratings }}</strong></p>
+          <p>{% trans "Средняя оценка:" %} <strong>{{ user_stats.average_rating|default:"—" }} ⭐</strong></p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <h2>{% trans "Лучший товар" %}</h2>
+        <div class="stat-details">
+          {% if user_stats.best_item %}
+            <h3>{{ user_stats.best_item.name }}</h3>
+            <p>{% trans "Оценка:" %} {{ user_stats.best_rating_value }} ⭐</p>
+            <p>{% trans "Оценен:" %} {{ user_stats.best_rated_at|date:"d.m.Y H:i" }}</p>
+          {% else %}
+            <p>{% trans "Нет оценок" %}</p>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <h2>{% trans "Худший товар" %}</h2>
+        <div class="stat-details">
+          {% if user_stats.worst_item %}
+            <h3>{{ user_stats.worst_item.name }}</h3>
+            <p>{% trans "Оценка:" %} {{ user_stats.worst_rating_value }} ⭐</p>
+            <p>{% trans "Оценен:" %} {{ user_stats.worst_rated_at|date:"d.m.Y H:i" }}</p>
+          {% else %}
+            <p>{% trans "Нет оценок" %}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p>{% trans "У вас пока нет оценок." %}</p>
+  {% endif %}
+  
+  <div class="statistics-navigation">
+    <a href="{% url 'statistic:user-rated-items' %}" class="btn btn-primary">
+      {% trans "Мои оцененные товары" %}
+    </a>
+    <a href="{% url 'statistic:item-statistics' %}" class="btn btn-secondary">
+      {% trans "Статистика по товарам" %}
+    </a>
+  </div>
+</section>
+
+{% endblock %}
