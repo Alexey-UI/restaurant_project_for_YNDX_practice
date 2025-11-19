@@ -2,8 +2,15 @@ __all__ = ()
 
 import re
 
+from django.contrib.auth.models import UserManager
+
 
 def normalize_email(email: str) -> str:
+    if not email:
+        return email
+
+    email = UserManager.normalize_email(email)
+
     email = email.strip().lower()
     local, _, domain = email.partition('@')
 

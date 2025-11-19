@@ -2,12 +2,11 @@ __all__ = ()
 
 from http import HTTPStatus
 
-from django.db.models import Prefetch
 from django.http import HttpResponse, HttpResponseNotAllowed
 from django.shortcuts import render
 from django.views import View
 
-from catalog.models import Item, Tag
+from catalog.models import Item
 from homepage.forms import EchoForm
 
 
@@ -43,28 +42,22 @@ class MainPageView(View):
     template_name = 'homepage/homepage.html'
 
     def get(self, request):
-        base_qs = Item.objects.filter(is_on_main=True, is_published=True)
-        optimized_qs = base_qs.select_related('category', 'main_image')
-        tags_qs = Prefetch('tags', queryset=Tag.objects.only('name'))
-
-        items = (
-            optimized_qs.prefetch_related(tags_qs)
-            .only(
-                'id',
-                'name',
-                'price',
-                'text',
-                'category__name',
-                'main_image__image',
-            )
-            .order_by('name')
-        )
-
+        items = Item.objects.on_main().order_by('name')
         return render(request, self.template_name, {'items': items})
 
 
 class CoffeeView(View):
     def get(self, request):
+        if not request.user.is_authenticated:
+            return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+
+        profile = request.user.profile
+        profile.coffee_count += 1
+        profile.save(update_fields=['coffee_count'])
+
+        return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+
+    def post(self, request):
         if not request.user.is_authenticated:
             return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
 

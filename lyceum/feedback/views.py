@@ -4,6 +4,7 @@ __all__ = ()
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
+from django.db import transaction
 from django.shortcuts import redirect, render
 from django.views import View
 
@@ -67,21 +68,28 @@ class FeedbackView(View):
     ):
         files = files_form.cleaned_data.get('files', [])
 
-        author = author_form.save()
-        feedback = feedback_form.save(commit=False)
-        feedback.personal_data = author
-        feedback.save()
+        try:
+            with transaction.atomic():
+                author = author_form.save()
 
-        for f in files:
-            FeedbackFile.objects.create(feedback=feedback, file=f)
+                feedback = feedback_form.save(commit=False)
+                feedback.personal_data = author
+                feedback.save()
 
-        send_mail(
-            'Ваше обращение получено',
-            feedback.text,
-            settings.DJANGO_MAIL,
-            [author.mail],
-            fail_silently=False,
-        )
+                for f in files:
+                    FeedbackFile.objects.create(feedback=feedback, file=f)
 
-        messages.success(request, 'Форма успешно отправлена.')
-        return redirect('feedback:feedback')
+            send_mail(
+                'Ваше обращение получено',
+                feedback.text,
+                settings.DJANGO_MAIL,
+                [author.mail],
+                fail_silently=False,
+            )
+
+            messages.success(request, 'Форма успешно отправлена.')
+            return redirect('feedback:feedback')
+
+        except Exception:
+            messages.error(request, 'Произошла ошибка при отправке формы.')
+            return redirect('feedback:feedback')

@@ -367,7 +367,7 @@ class TestBirthdayProcessor(TestCase):
             ctx['celebrants'][0]['username'],
             user.username,
             f'Ожидалось "{user.username}" для "celebrants" в контексте, '
-            f'но получили "{ctx["celebrants"][0]['username']}"',
+            f'но получили "{ctx["celebrants"][0]["username"]}"',
         )
 
     def test_multiple_birthdays(self):

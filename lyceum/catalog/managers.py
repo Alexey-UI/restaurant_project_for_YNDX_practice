@@ -1,10 +1,10 @@
 __all__ = ()
 
 from datetime import timedelta
-from random import randint
+from random import sample
 
 from django.db import models
-from django.db.models import F, Max, Min, Prefetch
+from django.db.models import F, Prefetch
 from django.utils import timezone
 
 
@@ -45,14 +45,13 @@ class ItemQuerySet(models.QuerySet):
         week_ago = timezone.now() - timedelta(days=7)
         items = self.published().filter(created_time__gte=week_ago)
 
-        ids = items.aggregate(min_id=Min('id'), max_id=Max('id'))
-        min_id, max_id = ids['min_id'], ids['max_id']
+        item_ids = list(items.values_list('id', flat=True))
 
-        if min_id is None:
+        if not item_ids:
             return self.none()
 
-        random_ids = {randint(min_id, max_id) for _ in range(5)}
-        return items.filter(id__in=random_ids)[:5]
+        selected_ids = sample(item_ids, min(5, len(item_ids)))
+        return items.filter(id__in=selected_ids)
 
     def friday_items(self):
         return (

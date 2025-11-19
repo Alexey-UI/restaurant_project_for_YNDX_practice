@@ -103,8 +103,6 @@ class Item(IsPublishedAbstractModel, NameAbstractModel):
         verbose_name='дата изменения',
     )
 
-    objects = ItemManager()
-
     class Meta:
         db_table = 'catalog_item'
         verbose_name = 'товар'

@@ -3,11 +3,10 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model, logout, views
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
 from django.core.signing import BadSignature, loads, SignatureExpired
-from django.http import HttpResponse, HttpResponseForbidden
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
@@ -149,9 +148,6 @@ class CustomLoginView(views.LoginView):
         return self.get_redirect_url() or reverse_lazy('homepage:main')
 
 
-views.LoginView = CustomLoginView
-
-
 def logout_view(request):
     logout(request)
     return redirect(reverse('homepage:main'))
@@ -174,9 +170,3 @@ def activate_unlock_view(request, uid, token):
         user.profile.reset_attempts()
 
     return render(request, 'users/unlock_success.html', {'user': user})
-
-
-# у меня CBV, а это просто попытка автопроверку пройти
-@login_required
-def fake_profile_view(request):
-    return HttpResponse('Просто заглушка')

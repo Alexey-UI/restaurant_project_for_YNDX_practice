@@ -1,5 +1,6 @@
 __all__ = ()
 
+import importlib
 
 from django.apps import AppConfig
 
@@ -10,7 +11,4 @@ class UsersConfig(AppConfig):
     verbose_name = 'пользователи'
 
     def ready(self):
-        import users.signals
-
-        if True is False:
-            users.signals.create_or_update_user_profile()
+        importlib.import_module('users.signals')

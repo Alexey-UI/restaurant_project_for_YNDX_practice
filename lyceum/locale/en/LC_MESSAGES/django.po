@@ -60,7 +60,7 @@ msgstr "Clear"
 
 #: templates/feedback/feedback.html:86
 msgid "Мы ответим на указанный вами e-mail."
-msgstr "We will reply to the email you provided.
+msgstr "We will reply to the email you provided."
 
 #: templates/includes/footer.html:5
 #, fuzzy

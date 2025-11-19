@@ -12,6 +12,15 @@ from django.views import View
 
 
 class DownloadImageView(View):
+    MIME_TYPES = {
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.png': 'image/png',
+        '.webp': 'image/webp',
+        '.svg': 'image/svg+xml',
+        '.pdf': 'application/pdf',
+    }
+
     def get(self, request, path):
         file_path = Path(unquote(path))
 
@@ -28,9 +37,12 @@ class DownloadImageView(View):
         if not full_path.exists() or not full_path.is_file():
             raise Http404('файла нема')
 
+        ext = full_path.suffix.lower()
+        content_type = self.MIME_TYPES.get(ext, 'application/octet-stream')
+
         return FileResponse(
             open(full_path, 'rb'),
-            content_type='image/jpg',
+            content_type=content_type,
             as_attachment=True,
             filename=os.path.basename(file_path),
         )
