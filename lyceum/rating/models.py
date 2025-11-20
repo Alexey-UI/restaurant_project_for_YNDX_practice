@@ -63,6 +63,13 @@ class RatingManager(models.Manager):
 
 
 class Rating(models.Model):
+    class RatingValue(models.IntegerChoices):
+        ONE = 1
+        TWO = 2
+        THREE = 3
+        FOUR = 4
+        FIVE = 5
+
     objects = RatingManager()
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -75,6 +82,7 @@ class Rating(models.Model):
         related_name='ratings',
     )
     value = models.PositiveSmallIntegerField(
+        choices=RatingValue.choices,
         validators=[MinValueValidator(1), MaxValueValidator(5)],
         verbose_name='оценка',
         help_text='Оценка от 1 до 5',

@@ -1,11 +1,15 @@
 from django import forms
 
-POSSIBLE_RATINGS = [(i, str(i)) for i in range(1, 6)]
+from rating.models import Rating
 
 
-class RatingForm(forms.Form):
-    value = forms.ChoiceField(
-        choices=POSSIBLE_RATINGS,
-        label='ваша оценка',
-        required=True,
-    )
+class RatingForm(forms.ModelForm):
+    class Meta:
+        model = Rating
+        fields = ['value']
+        widgets = {
+            'value': forms.RadioSelect(choices=Rating.RatingValue.choices),
+        }
+        labels = {
+            'value': 'Ваша оценка',
+        }

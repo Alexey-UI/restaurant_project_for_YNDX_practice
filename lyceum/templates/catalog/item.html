@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ item.name }}{% endblock %}
 
@@ -33,43 +33,43 @@
       <h1>{{ item.name }}</h1>
 
       <p class="tags">
-        <strong>Теги:</strong>
+        <strong>{% trans "Теги:" %}</strong>
         {% for tag in item.tags.all %}
           <span class="tag">{{ tag.name }}</span>
         {% endfor %}
       </p>
 
       <div class="rating-block">
-        <h2>Рейтинг</h2>
+        <h2>{% trans "Рейтинг" %}</h2>
         {% if rating_count %}
           <p class="rating-summary">
             ⭐ <strong>{{ rating_avg|default:"—" }}</strong>
             ({{ rating_count }} {{ rating_count|pluralize:"оценка,оценки,оценок" }})
           </p>
         {% else %}
-          <p>Пока нет оценок</p>
+          <p>{% trans "Пока нет оценок" %}</p>
         {% endif %}
 
         {% if user.is_authenticated %}
           <div class="my-rating">
-            <h3>Ваша оценка</h3>
+            <h3>{% trans "Ваша оценка" %}</h3>
             {% if user_rating %}
-              <p>Вы оценили: <strong>{{ user_rating.value }}</strong></p>
+              <p>{% trans "Вы оценили:" %}<strong>{{ user_rating.value }}</strong></p>
             {% else %}
-              <p>Вы ещё не оценивали.</p>
+              <p>{% trans "Вы ещё не оценивали" %}.</p>
             {% endif %}
 
             <div class="rating-actions">
               <form action="{% url 'rating:set-rating' item.id %}" method="post">
                 {% csrf_token %}
                 {{ rating_form.value }}
-                <button type="submit" class="btn-primary">Сохранить</button>
+                <button type="submit" class="btn-primary">{% trans "Сохранить" %}</button>
               </form>
 
               {% if user_rating %}
                 <form action="{% url 'rating:delete-rating' item.id %}" method="post">
                   {% csrf_token %}
-                  <button type="submit" class="btn-danger">Удалить</button>
+                  <button type="submit" class="btn-danger">{% trans "Удалить" %}</button>
                 </form>
               {% endif %}
             </div>

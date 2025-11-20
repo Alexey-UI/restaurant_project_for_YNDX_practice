@@ -337,7 +337,7 @@ class TestBirthdayProcessor(TestCase):
         self.factory = RequestFactory()
 
     def test_returns_birthday_user(self):
-        today = datetime.date.today()
+        today = timezone.localdate()
 
         user = User.objects.create_user(
             username='ivan',
@@ -371,7 +371,7 @@ class TestBirthdayProcessor(TestCase):
         )
 
     def test_multiple_birthdays(self):
-        today = datetime.date.today()
+        today = timezone.localdate()
 
         user1 = User.objects.create_user(
             'user1',
@@ -423,7 +423,7 @@ class TestBirthdayProcessor(TestCase):
         )
 
     def test_user_with_different_birthday_not_in_celebrants(self):
-        today = datetime.date.today()
+        today = timezone.localdate()
         other_day = today - datetime.timedelta(days=1)
 
         user = User.objects.create_user(
