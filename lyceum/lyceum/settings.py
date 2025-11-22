@@ -56,6 +56,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'lyceum.middleware.ReverseMiddleware',
+    'timezone.middleware.TimezoneMiddleware',
     'users.middleware.UserProxyMiddleware',
 ]
 

@@ -18,6 +18,7 @@ urlpatterns = [
     path('feedback/', include('feedback.urls')),
     path('rating/', include('rating.urls')),
     path('statistics/', include('statistic.urls')),
+    path('timezone/', include('timezone.urls')),
     path('', include('homepage.urls')),
 ]
 

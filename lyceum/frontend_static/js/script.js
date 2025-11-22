@@ -148,4 +148,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (diffHours <= 24) {
         document.getElementById("year").textContent = clientDate.getFullYear();
     }
+
+    fetch("{% url 'set_timezone' %}", {
+        method: 'POST',
+        headers: {
+            'Content-Type': "application/json",
+            'X-CSRFToken': "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
+    });
 });
