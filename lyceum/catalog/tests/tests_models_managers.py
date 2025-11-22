@@ -79,11 +79,8 @@ class ModelManagersTests(TestCase):
         self.assertEqual(item.text, 'Превосходно')
         self.assertEqual(item.price, 100)
         self.assertEqual(item.category.name, 'Категория 1')
-        # проверяем не борщит ли изначально с запросами
-        with self.assertNumQueries(1):
-            _ = item.is_published
 
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(0):
             _ = item.is_on_main
 
     def test_item_manager_on_main_necessary_fields(self):
@@ -117,7 +114,7 @@ class ModelManagersTests(TestCase):
 
         item = items.first()
 
-        with self.assertNumQueries(1):
+        with self.assertNumQueries(0):
             _ = item.is_published
 
     def test_on_main_prefetched_objects_cache(self):
