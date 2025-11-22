@@ -47,7 +47,7 @@ class MainPageView(View):
 
 
 class CoffeeView(View):
-    def get(self, request):
+    def _handle(self, request):
         if not request.user.is_authenticated:
             return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
 
@@ -56,13 +56,9 @@ class CoffeeView(View):
         profile.save(update_fields=['coffee_count'])
 
         return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+
+    def get(self, request):
+        return self._handle(request)
 
     def post(self, request):
-        if not request.user.is_authenticated:
-            return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
-
-        profile = request.user.profile
-        profile.coffee_count += 1
-        profile.save(update_fields=['coffee_count'])
-
-        return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+        return self._handle(request)
