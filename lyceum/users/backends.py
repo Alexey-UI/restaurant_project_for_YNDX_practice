@@ -1,8 +1,6 @@
 __all__ = ()
 
-from django.conf import settings
 from django.contrib.auth.backends import ModelBackend
-from django.utils import timezone
 
 from users.models import User
 
@@ -46,22 +44,11 @@ class EmailBackend(ModelBackend):
         profile = getattr(user, 'profile', None)
 
         if user.check_password(password):
-            profile.attempts_count = 0
-            profile.save(update_fields=['attempts_count'])
-            return user
+            if profile:
+                profile.register_success()
+                return user
 
         if profile:
-            profile.attempts_count += 1
-            profile.last_failed_attempt = timezone.now()
-            profile.save(
-                update_fields=['attempts_count', 'last_failed_attempt'],
-            )
-
-            max_attempts = int(getattr(settings, 'MAX_AUTH_ATTEMPTS', 5))
-
-            if profile.attempts_count >= max_attempts:
-                user.is_active = False
-                user.save(update_fields=['is_active'])
-                profile.send_lock_email()
+            profile.register_failure()
 
         return None

@@ -58,6 +58,12 @@ class Profile(models.Model):
     attempts_count = models.PositiveIntegerField(default=0)
     last_failed_attempt = models.DateTimeField(null=True, blank=True)
 
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='profile',
+    )
+
     def increment_attempt(self):
         self.attempts_count = (self.attempts_count or 0) + 1
         self.last_failed_attempt = timezone.now()
@@ -65,15 +71,22 @@ class Profile(models.Model):
 
         max_attempts = getattr(settings, 'MAX_AUTH_ATTEMPTS', 5)
         if self.attempts_count >= int(max_attempts):
-            user = self.user
-            user.is_active = False
-            user.save(update_fields=['is_active'])
-            self.send_lock_email()
+            self.lock_account()
 
-    def reset_attempts(self):
+    def register_success(self):
         if self.attempts_count != 0:
             self.attempts_count = 0
             self.save(update_fields=['attempts_count'])
+
+    def register_failure(self):
+        self.increment_attempt()
+
+    def lock_account(self):
+        user = self.user
+        if user.is_active:
+            user.is_active = False
+            user.save(update_fields=['is_active'])
+            self.send_lock_email()
 
     def send_lock_email(self):
         user = self.user
@@ -98,11 +111,6 @@ class Profile(models.Model):
     def user_avatar_upload_to(self, filename):
         return f'avatars/user_{self.user_id}/{int(time.time())}_{filename}'
 
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name='profile',
-    )
     birthday = models.DateField(blank=True, null=True)
     image = models.ImageField(
         upload_to=user_avatar_upload_to,
