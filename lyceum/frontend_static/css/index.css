@@ -6,54 +6,15 @@
 /* === АДАПТИВ === */
 
 @media (max-width: 1500px) {
-  .nav-ul {
-    gap: 130px;
-  }
-
-  .nav {
-    padding-right: 170px;
-  }
-
-  .contacts {
-    padding-left: 80px;
-  }
 }
 
 @media (max-width: 1420px) {
   .nav-ul {
-    gap: 80px;
+    gap: 1rem;
   }
 
   .nav {
     padding-right: 30px;
-  }
-
-  .contacts {
-    padding-left: 40px;
-  }
-}
-
-/* --- 1300px --- */
-@media (max-width: 1300px) {
-  .nav-ul {
-    gap: 50px;
-  }
-
-  .nav {
-    padding-right: 20px;
-  }
-
-  .contacts {
-    padding-left: 40px;
-  }
-
-  .header__inner {
-    gap: 70px;
-  }
-
-  .hero-container {
-    gap: 60px;
-    padding: 0 60px;
   }
 
   .contacts-text {
@@ -61,12 +22,20 @@
   }
 }
 
-/* --- 992px --- */
-@media (max-width: 1150px) {
-  .nav-ul {
-    gap: 40px;
+/* --- 1300px --- */
+@media (max-width: 1300px) {
+  .nav {
+    padding-right: 20px;
   }
 
+  .hero-container {
+    gap: 60px;
+    padding: 0 60px;
+  }
+}
+
+/* --- 992px --- */
+@media (max-width: 1150px) {
   .hero-container {
     flex-direction: column;
     align-items: flex-start;
@@ -90,18 +59,9 @@
     width: 240px;
     height: 300px;
   }
-}
-
-/* --- 768px --- */
-@media (max-width: 768px) {
-
-  .body {
-    width: 100%;
-  }
 
   .burger {
     display: flex;
-    padding-left: 100px;
   }
 
   .nav {
@@ -129,13 +89,29 @@
     padding: 15px 20px;
   }
 
-  .contacts {
-    display: none;
+  .dropdown-menu {
+    background: rgb(73, 61, 45);
+  }
+}
+
+/* --- 768px --- */
+@media (max-width: 768px) {
+
+  .body {
+    width: 100%;
   }
 }
 
 /* --- 576px --- */
 @media (max-width: 576px) {
+  .contacts{
+    display: none;
+  }
+
+  .user-nick{
+    display: none;
+  }
+
   .nav-ul {
     flex-direction: column;
     align-items: flex-start;
