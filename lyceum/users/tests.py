@@ -5,6 +5,7 @@ from datetime import timedelta
 from http import HTTPStatus
 import shutil
 import tempfile
+import uuid
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -339,20 +340,19 @@ class TestBirthdayProcessor(TestCase):
     def test_returns_birthday_user(self):
         today = timezone.localdate()
 
+        username = f'user_{uuid.uuid4().hex[:6]}'
+        email = f'{username}@example.com'
+
         user = User.objects.create_user(
-            username='ivan',
-            email='ivan@example.com',
-            password='12345',
+            username=username,
+            email=email,
+            password='12313',
             is_active=True,
         )
 
-        profile, created = Profile.objects.get_or_create(
-            user=user,
-            defaults={'birthday': today},
-        )
-        if not created:
-            profile.birthday = today
-            profile.save()
+        profile = user.profile
+        profile.birthday = today
+        profile.save()
 
         request = self.factory.get('/')
         ctx = birthday_users(request)
