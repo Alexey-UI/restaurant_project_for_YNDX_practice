@@ -72,24 +72,34 @@ class ItemStatisticsView(ListView):
         last_max_rating = max(
             (r for r in ratings if r.value == item.max_rating),
             key=lambda r: r.updated,
-            default=None
+            default=None,
         )
         last_min_rating = max(
             (r for r in ratings if r.value == item.min_rating),
             key=lambda r: r.updated,
-            default=None
+            default=None,
         )
 
         return {
             'item': item,
-            'avg_rating': round(item.avg_rating, 2) if item.avg_rating else None,
+            'avg_rating': (
+                round(item.avg_rating, 2) if item.avg_rating else None
+            ),
             'rating_count': item.rating_count,
             'max_rating': item.max_rating,
             'min_rating': item.min_rating,
-            'last_max_user': last_max_rating.user if last_max_rating else None,
-            'last_min_user': last_min_rating.user if last_min_rating else None,
-            'last_max_updated': last_max_rating.updated if last_max_rating else None,
-            'last_min_updated': last_min_rating.updated if last_min_rating else None,
+            'last_max_user': (
+                last_max_rating.user if last_max_rating else None
+            ),
+            'last_min_user': (
+                last_min_rating.user if last_min_rating else None
+            ),
+            'last_max_updated': (
+                last_max_rating.updated if last_max_rating else None
+            ),
+            'last_min_updated': (
+                last_min_rating.updated if last_min_rating else None
+            ),
         }
 
     def _get_last_extreme_rating(self, ratings, extreme_value):

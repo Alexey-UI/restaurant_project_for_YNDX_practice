@@ -1,5 +1,5 @@
-import json
 from http import HTTPStatus
+import json
 
 from django.test import Client, TestCase
 from django.urls import reverse
