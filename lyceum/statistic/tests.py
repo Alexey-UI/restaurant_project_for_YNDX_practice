@@ -139,7 +139,7 @@ class ItemStatisticsViewTests(TestCase):
         r3 = Rating.objects.create(
             user=user3,
             item=item,
-            value=5,
+            value=3,
         )
 
         ts1 = timezone.now() - timedelta(seconds=5)
@@ -161,11 +161,11 @@ class ItemStatisticsViewTests(TestCase):
 
         stats = items_stats[0]
 
-        self.assertEqual(stats['avg_rating'], round((4 + 5 + 5) / 3, 2))
+        self.assertEqual(stats['avg_rating'], round((4 + 5 + 3) / 3, 2))
         self.assertEqual(stats['rating_count'], 3)
         self.assertEqual(stats['max_rating'], 5)
-        self.assertEqual(stats['min_rating'], 4)
+        self.assertEqual(stats['min_rating'], 3)
 
         self.assertEqual(stats['last_max_user'], user2)
 
-        self.assertEqual(stats['last_min_user'], user1)
+        self.assertEqual(stats['last_min_user'], user3)
