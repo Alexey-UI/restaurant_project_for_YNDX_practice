@@ -12,18 +12,13 @@ class ItemQuerySet(models.QuerySet):
     def published(self):
         from catalog.models import Tag
 
+        tags_qs = Tag.objects.filter(is_published=True).only('name')
+        tags_prefetch = Prefetch('tags', queryset=tags_qs)
+
         return (
             self.filter(is_published=True, category__is_published=True)
             .select_related('category')
-            .prefetch_related(
-                Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only('name', 'text', 'price', 'category__name')
+            .prefetch_related(tags_prefetch)
         )
 
     def on_main(self):
@@ -68,7 +63,7 @@ class ItemQuerySet(models.QuerySet):
     def for_detail(self):
         from catalog.models import ItemImages
 
-        images_qs = ItemImages.objects.only('image')
+        images_qs = ItemImages.objects.only('image', 'item_id')
         images_prefetch = Prefetch('images', queryset=images_qs)
 
         return (
