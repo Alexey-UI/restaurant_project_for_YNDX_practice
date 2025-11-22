@@ -36,34 +36,24 @@ msgid "Рейтинг"
 msgstr "Rating"
 
 #: .\templates\catalog\item.html:51
-#, fuzzy
-#| msgid "Товаров пока нет"
 msgid "Пока нет оценок"
-msgstr "No products yet"
+msgstr "No ratings yet"
 
 #: .\templates\catalog\item.html:56
-#, fuzzy
-#| msgid "Макс. оценка:"
 msgid "Ваша оценка"
-msgstr "Max rating:"
+msgstr "Your rating:"
 
 #: .\templates\catalog\item.html:58
-#, fuzzy
-#| msgid "Нет оценок"
 msgid "Вы оценили:"
-msgstr "No ratings"
+msgstr "You rated"
 
 #: .\templates\catalog\item.html:60
-#, fuzzy
-#| msgid "Вы еще не оценили ни одного товара."
 msgid "Вы ещё не оценивали"
-msgstr "You haven't rated any items yet."
+msgstr "You haven't rated yet."
 
 #: .\templates\catalog\item.html:67
-#, fuzzy
-#| msgid "Пятница"
 msgid "Сохранить"
-msgstr "Friday"
+msgstr "Save"
 
 #: .\templates\catalog\item.html:73
 msgid "Удалить"
@@ -106,8 +96,6 @@ msgid "Мы ответим на указанный вами e-mail."
 msgstr "We will reply to the email you provided."
 
 #: .\templates\includes\footer.html:5
-#, fuzzy
-#| msgid "Ресторан грузинской кухни. Права вообще не защищены."
 msgid ". Ресторан грузинской кухни. Права вообще не защищены."
 msgstr "Georgian cuisine restaurant. No rights are protected at all."
 
@@ -191,10 +179,8 @@ msgid "предыдущая"
 msgstr "previous"
 
 #: .\templates\statistics\item_statistics.html:65
-#, fuzzy
-#| msgid "Пятница"
 msgid "Страница"
-msgstr "Friday"
+msgstr "Page"
 
 #: .\templates\statistics\item_statistics.html:65
 msgid "из"
@@ -278,4 +264,4 @@ msgstr "Worst item"
 #, fuzzy
 #| msgid "Товаров пока нет"
 msgid "У вас пока нет оценок."
-msgstr "No products yet"
+msgstr "You don't have any grades yet"

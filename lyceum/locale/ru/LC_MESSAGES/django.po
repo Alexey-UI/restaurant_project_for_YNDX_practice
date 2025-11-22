@@ -35,41 +35,31 @@ msgstr "Теги:"
 
 #: .\templates\catalog\item.html:44
 msgid "Рейтинг"
-msgstr ""
+msgstr "Рейтинг"
 
 #: .\templates\catalog\item.html:51
-#, fuzzy
-#| msgid "Товаров пока нет"
 msgid "Пока нет оценок"
-msgstr "Товаров пока нет"
+msgstr "Пока нет оценок"
 
 #: .\templates\catalog\item.html:56
-#, fuzzy
-#| msgid "Макс. оценка:"
 msgid "Ваша оценка"
-msgstr "Макс. оценка:"
+msgstr "Ваша оценка"
 
 #: .\templates\catalog\item.html:58
-#, fuzzy
-#| msgid "Нет оценок"
 msgid "Вы оценили:"
-msgstr "Нет оценок"
+msgstr "Вы оценили:"
 
 #: .\templates\catalog\item.html:60
-#, fuzzy
-#| msgid "Вы еще не оценили ни одного товара."
 msgid "Вы ещё не оценивали"
-msgstr "Вы еще не оценили ни одного товара."
+msgstr "Вы ещё не оценивали"
 
 #: .\templates\catalog\item.html:67
-#, fuzzy
-#| msgid "Пятница"
 msgid "Сохранить"
-msgstr "Пятница"
+msgstr "Сохранить"
 
 #: .\templates\catalog\item.html:73
 msgid "Удалить"
-msgstr ""
+msgstr "Удалить"
 
 #: .\templates\catalog\item_list.html:4
 msgid "Каталог блюд"
@@ -108,8 +98,6 @@ msgid "Мы ответим на указанный вами e-mail."
 msgstr "Мы ответим на указанный вами e-mail."
 
 #: .\templates\includes\footer.html:5
-#, fuzzy
-#| msgid "Ресторан грузинской кухни. Права вообще не защищены."
 msgid ". Ресторан грузинской кухни. Права вообще не защищены."
 msgstr "Ресторан грузинской кухни. Права вообще не защищены."
 
@@ -157,10 +145,8 @@ msgstr "Связаться с нами"
 #: .\templates\statistics\item_statistics.html:4
 #: .\templates\statistics\item_statistics.html:8
 #: .\templates\statistics\user_statistics.html:55
-#, fuzzy
-#| msgid "Список товаров"
 msgid "Статистика по товарам"
-msgstr "Список товаров"
+msgstr "Статистика по товарам"
 
 #: .\templates\statistics\item_statistics.html:16
 msgid "оценок"
@@ -183,10 +169,8 @@ msgid "Последняя мин. от:"
 msgstr "Последняя мин. от:"
 
 #: .\templates\statistics\item_statistics.html:50
-#, fuzzy
-#| msgid "Список товаров"
 msgid "Смотреть товар"
-msgstr "Список товаров"
+msgstr "Смотреть товар"
 
 #: .\templates\statistics\item_statistics.html:60
 msgid "первая"
@@ -196,11 +180,9 @@ msgstr "первая"
 msgid "предыдущая"
 msgstr "предыдущая"
 
-#: .\templates\statistics\item_statistics.html:65
-#, fuzzy
-#| msgid "Пятница"
+#: .\templates\statistics\item_statistics
 msgid "Страница"
-msgstr "Пятница"
+msgstr "Страница"
 
 #: .\templates\statistics\item_statistics.html:65
 msgid "из"
@@ -258,10 +240,8 @@ msgid "Средняя оценка:"
 msgstr "Средняя оценка:"
 
 #: .\templates\statistics\user_statistics.html:21
-#, fuzzy
-#| msgid "Список товаров"
 msgid "Лучший товар"
-msgstr "Список товаров"
+msgstr "Лучший товар"
 
 #: .\templates\statistics\user_statistics.html:25
 #: .\templates\statistics\user_statistics.html:38
@@ -279,16 +259,12 @@ msgid "Нет оценок"
 msgstr "Нет оценок"
 
 #: .\templates\statistics\user_statistics.html:34
-#, fuzzy
-#| msgid "Список товаров"
 msgid "Худший товар"
-msgstr "Список товаров"
+msgstr "Худший товар"
 
 #: .\templates\statistics\user_statistics.html:47
-#, fuzzy
-#| msgid "Товаров пока нет"
 msgid "У вас пока нет оценок."
-msgstr "Товаров пока нет"
+msgstr "У вас пока нет оценок."
 
 #~ msgid "О проекте"
 #~ msgstr "О проекте"
