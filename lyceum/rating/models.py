@@ -30,7 +30,10 @@ class RatingManager(models.Manager):
         }
 
     def user_statistics(self, user):
-        user_ratings = self.filter(user=user)
+        user_ratings = (
+            self.filter(user=user)
+            .select_related('item')
+        )
 
         if not user_ratings.exists():
             return None
