@@ -294,7 +294,7 @@ class UserLockTests(TestCase):
         self.profile.attempts_count = 2
         self.profile.save()
 
-        self.profile.reset_attempts()
+        self.profile.register_success()
         self.profile.refresh_from_db()
         self.assertEqual(self.profile.attempts_count, 0)
 

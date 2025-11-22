@@ -167,6 +167,6 @@ def activate_unlock_view(request, uid, token):
     user.is_active = True
     user.save(update_fields=['is_active'])
     if hasattr(user, 'profile'):
-        user.profile.reset_attempts()
+        user.profile.register_success()
 
     return render(request, 'users/unlock_success.html', {'user': user})
