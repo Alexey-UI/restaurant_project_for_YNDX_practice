@@ -183,5 +183,130 @@
     "item": 9,
     "image": "items/gallery/kharcho_BDe2e6q.jpg"
   }
-}
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "1234",
+    "last_login": "2024-01-20T14:25:00Z",
+    "is_superuser": false,
+    "username": "ivanov",
+    "first_name": "Иван",
+    "last_name": "Иванов",
+    "email": "ivan@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2024-01-10T09:15:00Z"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "1234",
+    "last_login": "2024-01-20T14:25:00Z",
+    "is_superuser": false,
+    "username": "petrov",
+    "first_name": "Петр",
+    "last_name": "Петров",
+    "email": "petrov@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2024-01-10T09:15:00Z"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "1234",
+    "last_login": "2024-01-20T14:25:00Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Админ",
+    "last_name": "Админов",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2024-01-10T09:15:00Z"
+  }
+},
+{
+    "model": "users.profile",
+    "pk": 1,
+    "fields": {
+      "user_id": 1,
+      "birthday": "1990-05-15",
+      "coffee_count": 42,
+      "attempts_count": 0,
+      "last_failed_attempt": null
+    }
+  },
+  {
+    "model": "users.profile",
+    "pk": 2,
+    "fields": {
+      "user_id": 2,
+      "birthday": "1995-08-22",
+      "coffee_count": 15,
+      "attempts_count": 2,
+      "last_failed_attempt": "2024-01-19T08:30:00Z"
+    }
+  },
+  {
+    "model": "users.profile",
+    "pk": 3,
+    "fields": {
+      "user_id": 3,
+      "birthday": "1988-12-10",
+      "coffee_count": 28,
+      "attempts_count": 1,
+      "last_failed_attempt": "2024-01-15T14:20:00Z"
+    }
+  },
+  {
+    "model": "rating.rating",
+    "pk": 2,
+    "fields": {
+      "value": 4,
+      "created": "2024-01-17T14:30:00Z",
+      "updated": "2024-01-17T14:30:00Z",
+      "item_id": 7,
+      "user_id": 3
+    }
+  },
+  {
+    "model": "rating.rating",
+    "pk": 3,
+    "fields": {
+      "value": 3,
+      "created": "2024-01-18T09:15:00Z",
+      "updated": "2024-01-18T09:15:00Z",
+      "item_id": 8,
+      "user_id": 2
+    }
+  },
+  {
+    "model": "rating.rating",
+    "pk": 4,
+    "fields": {
+      "value": 5,
+      "created": "2024-01-19T16:45:00Z",
+      "updated": "2024-01-19T16:45:00Z",
+      "item_id": 9,
+      "user_id": 3
+    }
+  },
+  {
+    "model": "rating.rating",
+    "pk": 5,
+    "fields": {
+      "value": 2,
+      "created": "2024-01-20T13:20:00Z",
+      "updated": "2024-01-20T13:20:00Z",
+      "item_id": 8,
+      "user_id": 1
+    }
+  }
 ]
