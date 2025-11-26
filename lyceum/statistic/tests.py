@@ -169,3 +169,49 @@ class ItemStatisticsViewTests(TestCase):
         self.assertEqual(stats['last_max_user'], user2)
 
         self.assertEqual(stats['last_min_user'], user3)
+
+
+class UserStatisticsEmptyTests(TestCase):
+    def test_user_statistics_empty(self):
+        user = User.objects.create_user(username='u1', password='123')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('statistic:user-statistics'))
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+        stats = response.context.get('user_stats')
+        self.assertIsNone(stats, 'user_stats должен быть пустым тут')
+
+        self.assertContains(response, 'У вас пока нет оценок.')
+
+
+class UserRatedItemsEmptyTests(TestCase):
+    def test_no_rated_items(self):
+        user = User.objects.create_user(username='u1', password='123')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('statistic:user-rated-items'))
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+        items = list(response.context['rated_items'])
+        self.assertEqual(items, [], 'rated_items тоже должен быть пустым тут')
+
+        self.assertContains(response, 'Вы еще не оценили ни одного товара.')
+
+
+class ItemStatisticsEmptyTests(TestCase):
+    def test_no_item_statistics(self):
+        user = User.objects.create_user(username='u1', password='123')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('statistic:item-statistics'))
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+        stats = response.context.get('items_stats')
+        self.assertEqual(
+            stats,
+            [],
+            'items_stats должен быть пустым списком при отсутствии оценок',
+        )
+
+        self.assertContains(response, 'Пока нет товаров с оценками.')
