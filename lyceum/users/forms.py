@@ -89,25 +89,18 @@ class EmailOrUsernameAuthenticationForm(forms.Form):
         password = cleaned_data.get('password')
 
         if login and password:
-            user = self._authenticate_user(login, password)
-            if not user:
-                raise forms.ValidationError('Неверные логин или пароль.')
+            user = authenticate(
+                request=self.request,
+                username=login,
+                password=password,
+            )
+
+            if user is None:
+                raise forms.ValidationError('Неверные логин или пароль')
 
             self.user = user
 
         return cleaned_data
-
-    def _authenticate_user(self, login, password):
-        user = authenticate(username=login, password=password)
-        if user:
-            return user
-
-        try:
-            username = User.objects.get(email__iexact=login).username
-        except User.DoesNotExist:
-            return None
-
-        return authenticate(username=username, password=password)
 
     def get_user(self):
         return getattr(self, 'user', None)
