@@ -5,28 +5,20 @@
 
 /* === АДАПТИВ === */
 
-@media (max-width: 1500px) {
+@media (max-width: 1900px) {
+  .contacts-text {
+    display: none;
+  }
 }
 
 @media (max-width: 1420px) {
   .nav-ul {
     gap: 1rem;
   }
-
-  .nav {
-    padding-right: 30px;
-  }
-
-  .contacts-text {
-    display: none;
-  }
 }
 
 /* --- 1300px --- */
 @media (max-width: 1300px) {
-  .nav {
-    padding-right: 20px;
-  }
 
   .hero-container {
     gap: 60px;
