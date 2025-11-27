@@ -261,7 +261,6 @@ msgid "Худший товар"
 msgstr "Worst item"
 
 #: .\templates\statistics\user_statistics.html:47
-#, fuzzy
 #| msgid "Товаров пока нет"
 msgid "У вас пока нет оценок."
-msgstr "You don't have any grades yet"
+msgstr "You don't have any ratings yet"
