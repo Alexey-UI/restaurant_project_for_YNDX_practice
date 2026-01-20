@@ -178,7 +178,6 @@ LOCALE_PATHS = [
     BASE_DIR / 'lyceum' / 'locale',
 ]
 
-
 LOGIN_URL = reverse_lazy('users:login')
 LOGIN_REDIRECT_URL = reverse_lazy('users:profile')
 LOGOUT_REDIRECT_URL = reverse_lazy('users:login')
